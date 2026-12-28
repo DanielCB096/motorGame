@@ -2,7 +2,7 @@
 //!
 //! Ventana + loop, entrada de teclado (WASD y flechas) y mando (stick izquierdo + cruceta),
 //! y un sprite que se mueve por la pantalla sin salirse de la ventana.
-//! Sin enemigos, disparos ni HUD: eso llega en el tranche 2.
+//! Sin enemigos, disparos ni HUD todavía: eso llega en el tranche 2.
 
 use bevy::prelude::*;
 

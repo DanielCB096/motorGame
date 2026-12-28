@@ -10,7 +10,7 @@ Plan completo en [`PLAN.md`](PLAN.md).
 
 | Tranche | Estado |
 | --- | --- |
-| **1 · Base** (ventana, loop, input teclado/mando, sprite que se mueve sin salir de la ventana) | En curso — código escrito, compilando |
+| **1 · Base** (ventana, loop, input teclado/mando, sprite que se mueve sin salir de la ventana) | **Implementado y medido** el 28-dic-2026 — evidencia en [`evidencia/tranche1/RESULTADOS.md`](evidencia/tranche1/RESULTADOS.md). Pendiente de visto bueno de Dani para pasar al tranche 2 |
 | 2 · Núcleo 2D | Pendiente |
 | 3 · Juego de prueba cerrado | Pendiente |
 | 4 · Herramientas y datos | Pendiente |
@@ -42,7 +42,9 @@ Plan completo en [`PLAN.md`](PLAN.md).
    cd motorGame
    cargo run
    ```
-   La primera vez descarga los crates (~80 s) y compila Bevy en frío (ver tiempos en `evidencia/`). Después de la primera compilación, los cambios en `src/main.rs` recompilan en pocos segundos.
+   La primera vez descarga los crates (~80 s) y compila Bevy en frío: **10 min 35 s** medidos en la PC de Dani (i5-13420H, 8 GB RAM, 12 hilos). Después, un cambio en `src/main.rs` tardó **2 min 15 s** (casi todo es el enlazado de MSVC del binario debug de 169 MB).
+   - `cargo run` define `CARGO_MANIFEST_DIR`, y Bevy resuelve `assets/` con esa variable.
+   - Si ejecutas `target\debug\arena-bevy.exe` directamente, Bevy busca `assets/` junto al `.exe`: copia la carpeta `assets\` al lado del ejecutable o define `BEVY_ASSET_ROOT=C:\ruta\al\proyecto`. El script de evidencia define `CARGO_MANIFEST_DIR` al lanzarlo.
 
 ## Controles (tranche 1)
 
@@ -68,7 +70,20 @@ motorGame/
 
 ## Evidencia del tranche 1
 
-(pendiente de completar cuando termine la compilación y la prueba en la PC de Dani)
+Todo en [`evidencia/tranche1/`](evidencia/tranche1/RESULTADOS.md):
+
+- **Capturas:** `01_inicio.png` … `07_flecha_abajo.png` (ventana 1280×720 lógicos; 1600×900 físicos por escala 125 %) y `movimiento.gif` (20 fotogramas durante `D` y `D+W`).
+- **Compilación en frío:** 636,7 s (10 min 35 s), 0 warnings, 0 errores. `cargo fetch`: 79,4 s.
+- **Compilación en caliente:** 136,3 s (2 min 15 s), 0 warnings, 0 errores (dominada por `link.exe`).
+- **FPS:** título de ventana y consola cada segundo; 16 muestras: mín. 36,7 (arranque), máx. 80,6, media 64,4; mayoría 55–65 FPS con VSync, build debug, Vulkan sobre Intel UHD.
+- **Consola:** 0 ERROR / 0 WARN en la ejecución final (`consola_ejecucion.log`).
+- **Entrada:** WASD y flechas verificados con teclado real (`keybd_event`), posiciones del sprite medidas en cada captura; topes derecho y superior comprobados. Mando implementado pero sin probar con mando físico.
+- **Reproducir:** `cargo build` y `python tools/evidencia_tranche1.py` (requiere Pillow).
+
+## Ideas para después del tranche 1 (a decidir con datos)
+
+- El enlazado en caliente tarda ~2 min por el binario debug de 169 MB. Se puede probar `rust-lld` como enlazador, `split-debuginfo` o perfiles de optimización para dependencias; medir antes/después.
+- Hacer que el `.exe` encuentre `assets/` también al lanzarlo a pelo (copiar assets o configurar `AssetPlugin`/`BEVY_ASSET_ROOT`), y más adelante empaquetar assets embebidos si conviene para el release.
 
 ## Notas de la PC de Dani (referencia de rendimiento)
 

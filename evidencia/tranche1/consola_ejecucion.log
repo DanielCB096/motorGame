@@ -1,0 +1,23 @@
+[2m2026-12-28T23:53:16.585058Z[0m [32m INFO[0m [2mbevy_diagnostic::system_information_diagnostics_plugin::internal[0m[2m:[0m SystemInfo { os: "Windows 11 Home Single Language", kernel: "26300", cpu: "13th Gen Intel(R) Core(TM) i5-13420H", core_count: "8", memory: "7.7 GiB" }
+[2m2026-12-28T23:53:16.772451Z[0m [32m INFO[0m [2mbevy_render::renderer[0m[2m:[0m AdapterInfo { name: "Intel(R) UHD Graphics", vendor: 32902, device: 42920, device_type: IntegratedGpu, device_pci_bus_id: "", driver: "Intel Corporation", driver_info: "101.7088", backend: Vulkan, subgroup_min_size: 8, subgroup_max_size: 32, transient_saves_memory: Some(false), limit_bucket: None }
+[2m2026-12-28T23:53:17.302898Z[0m [32m INFO[0m [2mbevy_pbr::cluster[0m[2m:[0m GPU clustering is supported on this device.
+[2m2026-12-28T23:53:17.303053Z[0m [32m INFO[0m [2mbevy_render::batching::gpu_preprocessing[0m[2m:[0m GPU preprocessing is fully supported on this device.
+[2m2026-12-28T23:53:17.307058Z[0m [32m INFO[0m [2mbevy_winit::system[0m[2m:[0m Creating new window Arena Bevy · Tranche 1 (69v0)
+[2m2026-12-28T23:53:18.627814Z[0m [32m INFO[0m [2marena_bevy[0m[2m:[0m FPS: 36.7
+[2m2026-12-28T23:53:19.632154Z[0m [32m INFO[0m [2marena_bevy[0m[2m:[0m FPS: 57.7
+[2m2026-12-28T23:53:20.638409Z[0m [32m INFO[0m [2marena_bevy[0m[2m:[0m FPS: 68.9
+[2m2026-12-28T23:53:21.642861Z[0m [32m INFO[0m [2marena_bevy[0m[2m:[0m FPS: 74.8
+[2m2026-12-28T23:53:22.642339Z[0m [32m INFO[0m [2marena_bevy[0m[2m:[0m FPS: 72.7
+[2m2026-12-28T23:53:23.645959Z[0m [32m INFO[0m [2marena_bevy[0m[2m:[0m FPS: 73.6
+[2m2026-12-28T23:53:24.653280Z[0m [32m INFO[0m [2marena_bevy[0m[2m:[0m FPS: 80.6
+[2m2026-12-28T23:53:25.667207Z[0m [32m INFO[0m [2marena_bevy[0m[2m:[0m FPS: 71.0
+[2m2026-12-28T23:53:26.681934Z[0m [32m INFO[0m [2marena_bevy[0m[2m:[0m FPS: 60.1
+[2m2026-12-28T23:53:27.702940Z[0m [32m INFO[0m [2marena_bevy[0m[2m:[0m FPS: 58.3
+[2m2026-12-28T23:53:28.702583Z[0m [32m INFO[0m [2marena_bevy[0m[2m:[0m FPS: 65.6
+[2m2026-12-28T23:53:29.711758Z[0m [32m INFO[0m [2marena_bevy[0m[2m:[0m FPS: 60.2
+[2m2026-12-28T23:53:30.724147Z[0m [32m INFO[0m [2marena_bevy[0m[2m:[0m FPS: 57.5
+[2m2026-12-28T23:53:31.736171Z[0m [32m INFO[0m [2marena_bevy[0m[2m:[0m FPS: 64.4
+[2m2026-12-28T23:53:32.739111Z[0m [32m INFO[0m [2marena_bevy[0m[2m:[0m FPS: 63.7
+[2m2026-12-28T23:53:33.748533Z[0m [32m INFO[0m [2marena_bevy[0m[2m:[0m FPS: 65.2
+[2m2026-12-28T23:53:34.563784Z[0m [32m INFO[0m [2mbevy_window::system[0m[2m:[0m No windows are open, exiting
+[2m2026-12-28T23:53:34.563986Z[0m [32m INFO[0m [2mbevy_winit::system[0m[2m:[0m Closing window 69v0

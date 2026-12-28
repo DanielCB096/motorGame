@@ -114,7 +114,10 @@ def main():
     log_path = os.path.join(SALIDA, "consola_ejecucion.log")
     log = open(log_path, "wb")
     t0 = time.time()
-    proc = subprocess.Popen([EXE], cwd=RAIZ, stdout=log, stderr=subprocess.STDOUT)
+    # Bevy resuelve assets/ contra CARGO_MANIFEST_DIR si existe (lo que hace `cargo run`);
+    # al lanzar el .exe a pelo busca assets/ junto al ejecutable, así que lo definimos aquí.
+    entorno = dict(os.environ, CARGO_MANIFEST_DIR=RAIZ)
+    proc = subprocess.Popen([EXE], cwd=RAIZ, env=entorno, stdout=log, stderr=subprocess.STDOUT)
     resumen = {"pid": proc.pid}
     try:
         hwnd = None
@@ -166,7 +169,7 @@ def main():
         kdown("D")
         kdown("S")
         time.sleep(2.6)
-        capturar(hwnd, "04_limite_esquina_inferior_derecha.png")
+        capturar(hwnd, "04_teclado_ds_derecha_bajando.png")
         kup("S")
         kup("D")
 
@@ -174,7 +177,7 @@ def main():
         kdown("W")
         kdown("A")
         time.sleep(2.8)
-        capturar(hwnd, "05_limite_esquina_superior_izquierda.png")
+        capturar(hwnd, "05_teclado_wa_tope_superior.png")
         kup("W")
         kup("A")
 
