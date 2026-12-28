@@ -6,6 +6,8 @@ cada tranche se cierra con evidencia y no se pasa al siguiente sin indicación d
 
 Plan completo en [`PLAN.md`](PLAN.md).
 
+> **¿Vas a continuar en otro equipo?** Sigue la guía paso a paso de [`INSTRUCCIONES.md`](INSTRUCCIONES.md): requisitos, instalación de Rust y Build Tools, clonar, `cargo run`, reproducir la evidencia y problemas comunes.
+
 ## Estado
 
 | Tranche | Estado |
