@@ -1,12 +1,14 @@
-//! Arena Bevy — Tranche 5 · 3D y empaque
+//! Arena Bevy — Tranche 6 · Arena 3D jugable
 //!
-//! Sobre el juego cerrado y configurable del tranche 4: escena 3D mínima
-//! (cámara, modelo, luces y movimiento) accesible desde el menú, build release
-//! de Windows y soporte WebAssembly. La configuración TOML y los sprites se
-//! mantienen; en Wasm se usan los valores por defecto embebidos y el récord se
-//! queda en 0 (no hay sistema de archivos síncrono en el navegador).
+//! Sobre el juego configurable y la escena 3D del tranche 5: arena 3D jugable
+//! con oleadas, disparo y apuntado, colisiones, HUD, pausa, derrota y reintento.
+//! Reutiliza los recursos de partida (vida, oleada, puntaje, récord) y la
+//! configuración TOML del modo 2D. En Wasm se usan los valores por defecto
+//! embebidos y el récord se queda en 0 (no hay sistema de archivos síncrono en
+//! el navegador).
 //!
-//! La física sigue siendo propia (sin Rapier): distancias y segmentos en 2D.
+//! La física sigue siendo propia (sin Rapier): distancias y segmentos en el
+//! plano de juego, tanto en 2D como en 3D.
 
 use std::collections::HashSet;
 use std::fs;
@@ -74,11 +76,16 @@ const VARIACION_VELOCIDAD_DEFECTO: f32 = 0.10;
 
 const INTERVALO_FPS: f32 = 1.0;
 
-// Escena 3D mínima
-const VELOCIDAD_3D: f32 = 7.5; // unidades por segundo
-const LIMITE_X_3D: f32 = 10.5;
-const LIMITE_Z_3D: f32 = 8.0;
+// Arena 3D: 30 px de la arena 2D equivalen a 1 unidad 3D.
+const ESCALA_3D: f32 = 1.0 / 30.0;
+const MITAD_ANCHO_3D: f32 = MITAD_ANCHO_ARENA * ESCALA_3D;
+const MITAD_ALTO_3D: f32 = MITAD_ALTO_ARENA * ESCALA_3D;
 const ALTURA_NAVE_3D: f32 = 0.35;
+const ALTURA_ENEMIGO_3D: f32 = 0.42;
+const ALTURA_PROYECTIL_3D: f32 = 0.62;
+const ALTURA_PARTICULA_3D: f32 = 0.5;
+const CAMARA_3D_POSICION: Vec3 = Vec3::new(0.0, 30.0, 28.0);
+const CAMARA_3D_OBJETIVO: Vec3 = Vec3::new(0.0, 0.0, -0.4);
 
 // ---------------------------------------------------------------------------
 // Audio y guardado
@@ -470,6 +477,7 @@ enum EstadoJuego {
     Jugando,
     Derrota,
     Escena3d,
+    Derrota3d,
 }
 
 /// La pausa es un subestado de `Jugando`: no dispara `OnEnter(Jugando)` y por
@@ -527,7 +535,6 @@ enum Pantalla {
     Menu,
     Pausa,
     Derrota,
-    Escena3d,
 }
 
 #[derive(Component, Clone, Copy)]
@@ -731,6 +738,16 @@ struct SpritesJuego {
     enemigo: Handle<Image>,
     proyectil: Handle<Image>,
     particula: Handle<Image>,
+}
+
+#[derive(Resource)]
+struct RecursosArena3d {
+    cubo: Handle<Mesh>,
+    esfera_proyectil: Handle<Mesh>,
+    esfera_particula: Handle<Mesh>,
+    material_enemigo: Handle<StandardMaterial>,
+    material_proyectil: Handle<StandardMaterial>,
+    material_particula: Handle<StandardMaterial>,
 }
 
 // ---------------------------------------------------------------------------
@@ -1010,7 +1027,7 @@ fn main() {
             DefaultPlugins
                 .set(WindowPlugin {
                     primary_window: Some(Window {
-                        title: "Arena Bevy · Tranche 5".into(),
+                        title: "Arena Bevy · Tranche 6".into(),
                         resolution: (ANCHO_VENTANA, ALTO_VENTANA).into(),
                         ..default()
                     }),
@@ -1036,7 +1053,7 @@ fn main() {
         )
         .add_systems(
             OnEnter(EstadoJuego::Escena3d),
-            (iniciar_escena_3d, activar_camara_3d).chain(),
+            (iniciar_arena_3d, activar_camara_3d).chain(),
         )
         .add_systems(Update, controlar_entrada.in_set(FaseUpdate::Entrada))
         .add_systems(
@@ -1058,9 +1075,19 @@ fn main() {
         )
         .add_systems(
             Update,
-            (mover_nave_3d, seguir_camara_3d)
+            (
+                mover_nave_3d,
+                apuntar_y_disparar_3d,
+                mover_proyectiles_3d,
+                mover_enemigos_3d,
+                colisiones_proyectil_enemigo_3d,
+                colisiones_enemigo_jugador_3d,
+                gestionar_oleadas_3d,
+                animar_particulas_3d,
+            )
                 .chain()
                 .run_if(in_state(EstadoJuego::Escena3d))
+                .run_if(partida_sin_pausa)
                 .in_set(FaseUpdate::Simulacion),
         )
         .add_systems(
@@ -1111,7 +1138,9 @@ fn iniciar(
             is_active: false,
             ..default()
         },
-        Transform::from_xyz(0.0, 6.0, 11.0).looking_at(Vec3::ZERO, Vec3::Y),
+        // Cámara cenital inclinada fija: muestra toda la arena 3D y conserva
+        // la correspondencia entre pantalla, ratón y plano de juego.
+        Transform::from_translation(CAMARA_3D_POSICION).looking_at(CAMARA_3D_OBJETIVO, Vec3::Y),
     ));
 
     // Suelo y bordes de la arena (cámara cenital fija, 1 unidad = 1 píxel lógico).
@@ -1171,7 +1200,7 @@ fn iniciar(
         config.datos.sprites.particula
     );
     info!(
-        "Arena Bevy · Tranche 5 · menu listo | record {} | archivo {}",
+        "Arena Bevy · Tranche 6 · menu listo | record {} | archivo {}",
         record.maximo,
         record.ruta.display()
     );
@@ -1319,7 +1348,7 @@ fn crear_interfaz(commands: &mut Commands) {
                 sombra,
             ));
             menu.spawn((
-                Text::new("Tranche 5 - Arena 2D + escena 3D"),
+                Text::new("Tranche 6 - Arena 2D + arena 3D"),
                 TextFont::from_font_size(24.0),
                 TextColor(Color::srgb(0.60, 0.78, 0.93)),
                 sombra,
@@ -1332,7 +1361,7 @@ fn crear_interfaz(commands: &mut Commands) {
                 CampoTexto::RecordMenu,
             ));
             boton_ui!(menu, "JUGAR", AccionBoton::Jugar);
-            boton_ui!(menu, "ESCENA 3D", AccionBoton::Escena3d);
+            boton_ui!(menu, "ARENA 3D", AccionBoton::Escena3d);
             menu.spawn((
                 Text::new(""),
                 TextFont::from_font_size(19.0),
@@ -1341,48 +1370,15 @@ fn crear_interfaz(commands: &mut Commands) {
                 CampoTexto::AvisoMenu,
             ));
             menu.spawn((
-                Text::new("WASD/flechas: mover  |  raton: apuntar  |  clic izq. o Espacio: disparar\nElimina oleadas cada vez mas grandes y consigue la mayor puntuacion\nEsc/P: pausa  |  Mando: stick izquierdo/derecho, Sur o Start"),
+                Text::new("WASD/flechas: mover  |  raton: apuntar  |  clic izq. o Espacio: disparar\nElige JUGAR (2D) o ARENA 3D: elimina oleadas y consigue la mayor puntuacion\nEsc/P: pausa  |  Mando: stick izquierdo/derecho, Sur o Start"),
                 TextFont::from_font_size(19.0),
                 TextColor(Color::srgb(0.72, 0.79, 0.90)),
                 sombra,
             ));
             menu.spawn((
-                Text::new("Enter / Espacio: jugar  |  3: escena 3D"),
+                Text::new("Enter / Espacio: jugar 2D  |  3: arena 3D"),
                 TextFont::from_font_size(21.0),
                 TextColor(Color::srgb(0.95, 0.97, 1.0)),
-                sombra,
-            ));
-        });
-
-    // --- Escena 3D ---
-    commands
-        .spawn((
-            Pantalla::Escena3d,
-            Node {
-                display: Display::None,
-                position_type: PositionType::Absolute,
-                left: Val::Px(0.0),
-                top: Val::Px(0.0),
-                width: Val::Percent(100.0),
-                height: Val::Percent(100.0),
-                flex_direction: FlexDirection::Column,
-                justify_content: JustifyContent::SpaceBetween,
-                align_items: AlignItems::Center,
-                padding: UiRect::all(Val::Px(22.0)),
-                ..default()
-            },
-        ))
-        .with_children(|escena| {
-            escena.spawn((
-                Text::new("ESCENA 3D"),
-                TextFont::from_font_size(44.0),
-                TextColor(Color::srgb(1.0, 0.82, 0.42)),
-                sombra,
-            ));
-            escena.spawn((
-                Text::new("WASD/Flechas o stick: mover la nave  |  Esc / M: volver al menu"),
-                TextFont::from_font_size(20.0),
-                TextColor(Color::srgb(0.82, 0.88, 0.97)),
                 sombra,
             ));
         });
@@ -1576,12 +1572,38 @@ fn activar_camara_3d(
     }
 }
 
-fn iniciar_escena_3d(
+#[allow(clippy::too_many_arguments)]
+fn iniciar_arena_3d(
     mut commands: Commands,
+    config: Res<ConfigJuego>,
+    antiguas: Query<Entity, With<EntidadEscena3d>>,
     mut meshes: ResMut<Assets<Mesh>>,
     mut materiales: ResMut<Assets<StandardMaterial>>,
+    mut salud: ResMut<SaludJugador>,
+    mut puntaje: ResMut<Puntaje>,
+    mut oleada: ResMut<Oleada>,
+    mut aparicion: ResMut<Aparicion>,
+    mut cadencia: ResMut<CadenciaDisparo>,
+    mut pausa: ResMut<Pausa>,
+    mut record: ResMut<Record>,
+    mut azar: ResMut<Azar>,
 ) {
+    // Reintentar desde Derrota3d vuelve a entrar en Escena3d: se limpia la
+    // arena anterior y se reinician los mismos recursos que usa la partida 2D.
+    for entidad in &antiguas {
+        commands.entity(entidad).despawn();
+    }
+    *salud = SaludJugador::nueva(config.datos.jugador.vida);
+    *puntaje = Puntaje::default();
+    *oleada = Oleada::nueva(&config.datos, &mut azar);
+    *aparicion = Aparicion::nueva(&config.datos.enemigos);
+    *cadencia = CadenciaDisparo::nueva(config.datos.jugador.intervalo_disparo);
+    pausa.activa = false;
+    record.nuevo_en_partida = false;
+
     let cubo = meshes.add(Cuboid::new(1.0, 1.0, 1.0));
+    let esfera_proyectil = meshes.add(Sphere::new(0.17));
+    let esfera_particula = meshes.add(Sphere::new(0.085));
     let oro = materiales.add(StandardMaterial {
         base_color: Color::srgb(0.96, 0.68, 0.22),
         metallic: 0.35,
@@ -1616,12 +1638,40 @@ fn iniciar_escena_3d(
         perceptual_roughness: 0.35,
         ..default()
     });
+    let material_enemigo = materiales.add(StandardMaterial {
+        base_color: Color::srgb(0.95, 0.22, 0.18),
+        metallic: 0.2,
+        perceptual_roughness: 0.4,
+        ..default()
+    });
+    let material_proyectil = materiales.add(StandardMaterial {
+        base_color: Color::srgb(0.25, 0.92, 1.0),
+        unlit: true,
+        ..default()
+    });
+    let material_particula = materiales.add(StandardMaterial {
+        base_color: Color::srgb(1.0, 0.55, 0.18),
+        unlit: true,
+        ..default()
+    });
+    commands.insert_resource(RecursosArena3d {
+        cubo: cubo.clone(),
+        esfera_proyectil: esfera_proyectil.clone(),
+        esfera_particula: esfera_particula.clone(),
+        material_enemigo,
+        material_proyectil,
+        material_particula,
+    });
 
     // Modelo de la nave: un padre Nave3D con piezas (primitivas) hijas.
     commands
         .spawn((
             EntidadEscena3d,
             Nave3D,
+            Jugador {
+                radio: config.datos.jugador.radio * ESCALA_3D,
+                enfriamiento_golpe: 0.0,
+            },
             Transform::from_xyz(0.0, ALTURA_NAVE_3D, 0.0),
             Visibility::default(),
         ))
@@ -1657,19 +1707,57 @@ fn iniciar_escena_3d(
             ));
         });
 
-    // Suelo, cuatro balizas y luces para dar profundidad y sombras.
+    // Suelo con margen, borde visible de la arena y cuatro balizas en las esquinas.
     commands.spawn((
         EntidadEscena3d,
         Mesh3d(cubo.clone()),
         MeshMaterial3d(suelo),
-        Transform::from_xyz(0.0, -0.15, 0.0).with_scale(Vec3::new(36.0, 0.3, 30.0)),
+        Transform::from_xyz(0.0, -0.15, 0.0).with_scale(Vec3::new(
+            MITAD_ANCHO_3D * 2.0 + 4.0,
+            0.3,
+            MITAD_ALTO_3D * 2.0 + 4.0,
+        )),
     ));
-    for (x, z) in [(-7.0, -4.0), (7.0, -4.0), (-7.0, 4.0), (7.0, 4.0)] {
+    for (x, z, escala) in [
+        (
+            0.0,
+            MITAD_ALTO_3D,
+            Vec3::new(MITAD_ANCHO_3D * 2.0, 0.06, 0.14),
+        ),
+        (
+            0.0,
+            -MITAD_ALTO_3D,
+            Vec3::new(MITAD_ANCHO_3D * 2.0, 0.06, 0.14),
+        ),
+        (
+            MITAD_ANCHO_3D,
+            0.0,
+            Vec3::new(0.14, 0.06, MITAD_ALTO_3D * 2.0),
+        ),
+        (
+            -MITAD_ANCHO_3D,
+            0.0,
+            Vec3::new(0.14, 0.06, MITAD_ALTO_3D * 2.0),
+        ),
+    ] {
         commands.spawn((
             EntidadEscena3d,
             Mesh3d(cubo.clone()),
             MeshMaterial3d(baliza.clone()),
-            Transform::from_xyz(x, 0.8, z).with_scale(Vec3::new(0.55, 1.6, 0.55)),
+            Transform::from_xyz(x, 0.06, z).with_scale(escala),
+        ));
+    }
+    for (x, z) in [
+        (-(MITAD_ANCHO_3D + 0.6), -(MITAD_ALTO_3D + 0.6)),
+        (-(MITAD_ANCHO_3D + 0.6), MITAD_ALTO_3D + 0.6),
+        (MITAD_ANCHO_3D + 0.6, -(MITAD_ALTO_3D + 0.6)),
+        (MITAD_ANCHO_3D + 0.6, MITAD_ALTO_3D + 0.6),
+    ] {
+        commands.spawn((
+            EntidadEscena3d,
+            Mesh3d(cubo.clone()),
+            MeshMaterial3d(baliza.clone()),
+            Transform::from_xyz(x, 0.9, z).with_scale(Vec3::new(0.34, 1.8, 0.34)),
         ));
     }
     commands.spawn((
@@ -1679,20 +1767,23 @@ fn iniciar_escena_3d(
             shadow_maps_enabled: true,
             ..default()
         },
-        Transform::from_xyz(5.0, 9.0, 4.0).looking_at(Vec3::ZERO, Vec3::Y),
+        Transform::from_xyz(6.0, 18.0, 8.0).looking_at(Vec3::ZERO, Vec3::Y),
     ));
     commands.spawn((
         EntidadEscena3d,
         PointLight {
             color: Color::srgb(0.35, 0.72, 1.0),
-            intensity: 1_200_000.0,
-            range: 28.0,
+            intensity: 1_800_000.0,
+            range: 40.0,
             shadow_maps_enabled: false,
             ..default()
         },
-        Transform::from_xyz(-5.0, 4.0, -5.0),
+        Transform::from_xyz(-8.0, 7.0, -8.0),
     ));
-    info!("Escena 3D lista: camara, modelo de nave con primitivas, luces y suelo");
+    info!(
+        "Arena 3D iniciada: oleada {} con {} enemigos",
+        oleada.numero, oleada.total
+    );
 }
 
 fn rotacion_hacia_3d(direccion: Vec3) -> Quat {
@@ -1704,12 +1795,21 @@ fn rotacion_hacia_3d(direccion: Vec3) -> Quat {
     }
 }
 
+/// Pasa un punto del plano de la arena 2D (píxeles) al plano XZ de la arena 3D.
+fn posicion_3d_desde_2d(punto: Vec2) -> Vec3 {
+    Vec3::new(punto.x * ESCALA_3D, ALTURA_ENEMIGO_3D, -punto.y * ESCALA_3D)
+}
+
 fn mover_nave_3d(
     tiempo: Res<Time>,
     teclas: Res<ButtonInput<KeyCode>>,
     mandos: Query<&Gamepad>,
-    mut nave: Single<&mut Transform, With<Nave3D>>,
+    config: Res<ConfigJuego>,
+    mut nave: Single<(&mut Transform, &mut Jugador), With<Nave3D>>,
 ) {
+    let dt = tiempo.delta_secs();
+    nave.1.enfriamiento_golpe = (nave.1.enfriamiento_golpe - dt).max(0.0);
+
     let mut direccion = Vec3::ZERO;
     if teclas.pressed(KeyCode::KeyW) || teclas.pressed(KeyCode::ArrowUp) {
         direccion.z -= 1.0;
@@ -1735,25 +1835,417 @@ fn mover_nave_3d(
     }
 
     if let Some(dir) = direccion.try_normalize() {
-        let desplazamiento = dir * VELOCIDAD_3D * tiempo.delta_secs();
-        nave.translation += desplazamiento;
-        nave.rotation = rotacion_hacia_3d(dir);
+        let desplazamiento = dir * config.datos.jugador.velocidad * ESCALA_3D * dt;
+        nave.0.translation += desplazamiento;
+        nave.0.rotation = rotacion_hacia_3d(dir);
     }
-    nave.translation.x = nave.translation.x.clamp(-LIMITE_X_3D, LIMITE_X_3D);
-    nave.translation.z = nave.translation.z.clamp(-LIMITE_Z_3D, LIMITE_Z_3D);
-    nave.translation.y = ALTURA_NAVE_3D;
+    let max_x = MITAD_ANCHO_3D - nave.1.radio;
+    let max_z = MITAD_ALTO_3D - nave.1.radio;
+    nave.0.translation.x = nave.0.translation.x.clamp(-max_x, max_x);
+    nave.0.translation.z = nave.0.translation.z.clamp(-max_z, max_z);
+    nave.0.translation.y = ALTURA_NAVE_3D;
+}
+
+/// Disparo 3D: ratón o stick derecho apuntan con un rayo al plano de juego;
+/// Espacio, Sur o RT usan apuntado asistido al enemigo más cercano.
+#[allow(clippy::too_many_arguments, clippy::type_complexity)]
+fn apuntar_y_disparar_3d(
+    tiempo: Res<Time>,
+    teclas: Res<ButtonInput<KeyCode>>,
+    raton: Res<ButtonInput<MouseButton>>,
+    mut eventos_cursor: MessageReader<CursorMoved>,
+    mut puntero: ResMut<Puntero>,
+    mandos: Query<&Gamepad>,
+    ventana: Single<&Window>,
+    camara: Single<(&Camera, &GlobalTransform), With<Camara3dJuego>>,
+    mut jugador: Single<(&mut Transform, &Jugador), With<Nave3D>>,
+    enemigos: Query<&Transform, (With<Enemigo>, With<EntidadEscena3d>, Without<Nave3D>)>,
+    mut cadencia: ResMut<CadenciaDisparo>,
+    mut commands: Commands,
+    audio: Res<RecursosAudio>,
+    config: Res<ConfigJuego>,
+    arena: Res<RecursosArena3d>,
+) {
+    for evento in eventos_cursor.read() {
+        puntero.ultima_posicion = Some(evento.position);
+    }
+
+    let posicion = Vec2::new(jugador.0.translation.x, jugador.0.translation.z);
+
+    // El cursor se proyecta sobre el plano horizontal de la nave.
+    let dir_cursor = ventana
+        .cursor_position()
+        .or(puntero.ultima_posicion)
+        .and_then(|cursor| {
+            let rayo = camara.0.viewport_to_world(camara.1, cursor).ok()?;
+            let distancia = rayo.intersect_plane(
+                Vec3::new(0.0, ALTURA_NAVE_3D, 0.0),
+                InfinitePlane3d::new(Vec3::Y),
+            )?;
+            let punto = rayo.get_point(distancia);
+            (Vec2::new(punto.x, punto.z) - posicion).try_normalize()
+        });
+
+    let dir_auto = enemigos
+        .iter()
+        .map(|tf| Vec2::new(tf.translation.x, tf.translation.z) - posicion)
+        .filter(|delta| delta.length_squared() > 0.0)
+        .min_by(|a, b| a.length_squared().total_cmp(&b.length_squared()))
+        .and_then(|delta| delta.try_normalize());
+
+    let pide_auto = teclas.pressed(KeyCode::Space);
+    let mut dir_stick = None;
+    let mut boton_sur = false;
+    let mut gatillo_derecho = false;
+    for mando in &mandos {
+        let stick = mando.right_stick();
+        if stick.length() > ZONA_MUERTA_MANDO {
+            // El stick apunta hacia arriba (eje Y positivo); en la arena 3D
+            // "arriba" en pantalla es -Z.
+            dir_stick = Vec2::new(stick.x, -stick.y).try_normalize();
+        }
+        boton_sur |= mando.pressed(GamepadButton::South);
+        gatillo_derecho |= mando.get(GamepadButton::RightTrigger2).unwrap_or(0.0) > 0.5;
+    }
+
+    let autoapuntar = (pide_auto || boton_sur || gatillo_derecho) && dir_auto.is_some();
+    let disparando = autoapuntar || dir_stick.is_some() || raton.pressed(MouseButton::Left);
+
+    if let Some(dir) = dir_auto
+        .filter(|_| autoapuntar)
+        .or(dir_stick)
+        .or(dir_cursor)
+    {
+        jugador.0.rotation = rotacion_hacia_3d(Vec3::new(dir.x, 0.0, dir.y));
+    }
+
+    if !disparando {
+        cadencia.0.reset();
+        return;
+    }
+
+    cadencia.0.tick(tiempo.delta());
+    if !cadencia.0.just_finished() {
+        return;
+    }
+
+    let direccion = if autoapuntar {
+        dir_auto
+    } else if let Some(dir) = dir_stick {
+        Some(dir)
+    } else {
+        dir_cursor
+    };
+    let Some(direccion) = direccion else {
+        return;
+    };
+
+    let boca = config.datos.jugador.distancia_boca * ESCALA_3D;
+    let origen = Vec3::new(
+        jugador.0.translation.x + direccion.x * boca,
+        ALTURA_PROYECTIL_3D,
+        jugador.0.translation.z + direccion.y * boca,
+    );
+    commands.spawn((
+        EntidadEscena3d,
+        Proyectil {
+            velocidad: direccion * config.datos.jugador.velocidad_proyectil * ESCALA_3D,
+            radio: config.datos.proyectil.radio * ESCALA_3D,
+        },
+        Mesh3d(arena.esfera_proyectil.clone()),
+        MeshMaterial3d(arena.material_proyectil.clone()),
+        Transform::from_translation(origen),
+    ));
+    commands.spawn((
+        AudioPlayer::new(audio.disparo.clone()),
+        PlaybackSettings::DESPAWN.with_volume(Volume::Linear(VOLUMEN_DISPARO)),
+    ));
+}
+
+fn mover_proyectiles_3d(
+    mut commands: Commands,
+    tiempo: Res<Time>,
+    mut proyectiles: Query<(Entity, &Proyectil, &mut Transform), With<EntidadEscena3d>>,
+) {
+    let dt = tiempo.delta_secs();
+    for (entidad, proyectil, mut tf) in &mut proyectiles {
+        tf.translation.x += proyectil.velocidad.x * dt;
+        tf.translation.z += proyectil.velocidad.y * dt;
+        if tf.translation.x.abs() > MITAD_ANCHO_3D + 1.0
+            || tf.translation.z.abs() > MITAD_ALTO_3D + 1.0
+        {
+            commands.entity(entidad).despawn();
+        }
+    }
 }
 
 #[allow(clippy::type_complexity)]
-fn seguir_camara_3d(
+fn mover_enemigos_3d(
     tiempo: Res<Time>,
-    nave: Single<&Transform, (With<Nave3D>, Without<Camara3dJuego>)>,
-    mut camara: Single<&mut Transform, (With<Camara3dJuego>, Without<Nave3D>)>,
+    jugador: Single<&Transform, (With<Nave3D>, Without<Enemigo>)>,
+    mut enemigos: Query<(&mut Transform, &Enemigo), (With<EntidadEscena3d>, Without<Nave3D>)>,
 ) {
-    let objetivo = nave.translation + Vec3::new(0.0, 5.2, 10.5);
-    let suavizado = 1.0 - (-4.5 * tiempo.delta_secs()).exp();
-    camara.translation = camara.translation.lerp(objetivo, suavizado);
-    camara.look_at(nave.translation + Vec3::new(0.0, 0.5, -1.0), Vec3::Y);
+    let dt = tiempo.delta_secs();
+    let jugador_pos = Vec2::new(jugador.translation.x, jugador.translation.z);
+    for (mut tf, enemigo) in &mut enemigos {
+        let pos = Vec2::new(tf.translation.x, tf.translation.z);
+        let Some(dir) = (jugador_pos - pos).try_normalize() else {
+            continue;
+        };
+        tf.translation.x += dir.x * enemigo.velocidad * dt;
+        tf.translation.z += dir.y * enemigo.velocidad * dt;
+    }
+}
+
+fn crear_particulas_3d(
+    commands: &mut Commands,
+    azar: &mut Azar,
+    posicion: Vec3,
+    cantidad: u32,
+    duracion: f32,
+    arena: &RecursosArena3d,
+) {
+    for i in 0..cantidad {
+        let angulo =
+            (i as f32 / cantidad.max(1) as f32) * std::f32::consts::TAU + azar.rango(-0.35, 0.35);
+        let velocidad = azar.rango(70.0, 210.0) * ESCALA_3D;
+        commands.spawn((
+            EntidadEscena3d,
+            Particula {
+                velocidad: Vec2::from_angle(angulo) * velocidad,
+                vida: duracion,
+                duracion,
+            },
+            Mesh3d(arena.esfera_particula.clone()),
+            MeshMaterial3d(arena.material_particula.clone()),
+            Transform::from_translation(Vec3::new(posicion.x, ALTURA_PARTICULA_3D, posicion.z)),
+        ));
+    }
+}
+
+fn animar_particulas_3d(
+    tiempo: Res<Time>,
+    mut commands: Commands,
+    mut particulas: Query<(Entity, &mut Particula, &mut Transform), With<EntidadEscena3d>>,
+) {
+    let dt = tiempo.delta_secs();
+    for (entidad, mut particula, mut tf) in &mut particulas {
+        particula.vida -= dt;
+        if particula.vida <= 0.0 {
+            commands.entity(entidad).despawn();
+            continue;
+        }
+        particula.velocidad *= (1.0 - 2.2 * dt).max(0.0);
+        tf.translation.x += particula.velocidad.x * dt;
+        tf.translation.z += particula.velocidad.y * dt;
+        let proporcion = (particula.vida / particula.duracion).clamp(0.0, 1.0);
+        tf.scale = Vec3::splat(0.55 + 0.65 * proporcion);
+    }
+}
+
+#[allow(clippy::too_many_arguments)]
+fn gestionar_oleadas_3d(
+    mut commands: Commands,
+    tiempo: Res<Time>,
+    mut oleada: ResMut<Oleada>,
+    mut aparicion: ResMut<Aparicion>,
+    mut puntaje: ResMut<Puntaje>,
+    mut azar: ResMut<Azar>,
+    mut record: ResMut<Record>,
+    config: Res<ConfigJuego>,
+    arena: Res<RecursosArena3d>,
+    jugador: Single<&Transform, With<Nave3D>>,
+) {
+    if oleada.por_generar == 0 && oleada.vivos == 0 {
+        let bonus = u64::from(oleada.numero) * config.datos.enemigos.bonus_por_oleada;
+        puntaje.0 += bonus;
+        record.anotar(puntaje.0);
+        info!(
+            "Oleada {} superada: +{} puntos (total {})",
+            oleada.numero, bonus, puntaje.0
+        );
+        oleada.numero = oleada.numero.saturating_add(1);
+        oleada.total = config.datos.total_enemigos_oleada(oleada.numero);
+        oleada.por_generar = oleada.total;
+        oleada.inicio_perimetro = azar.flotante();
+        aparicion.pausa.reset();
+        aparicion.cadencia.reset();
+        info!("Oleada {}: {} enemigos", oleada.numero, oleada.total);
+        return;
+    }
+
+    aparicion.pausa.tick(tiempo.delta());
+    if !aparicion.pausa.is_finished() {
+        return;
+    }
+    aparicion.cadencia.tick(tiempo.delta());
+    if !aparicion.cadencia.just_finished() {
+        return;
+    }
+    if oleada.por_generar == 0 || oleada.vivos >= config.datos.enemigos.max_activos {
+        return;
+    }
+
+    let indice = oleada.total.saturating_sub(oleada.por_generar);
+    let base = oleada.inicio_perimetro + (indice as f32 + 0.5) / oleada.total.max(1) as f32;
+    let jitter = azar.rango(-0.3, 0.3) / oleada.total.max(1) as f32;
+    let mut avance = base + jitter;
+    let jugador_pos = Vec2::new(jugador.translation.x, jugador.translation.z);
+    let mut posicion = posicion_3d_desde_2d(posicion_en_perimetro(avance));
+    for _ in 0..6 {
+        if Vec2::new(posicion.x, posicion.z).distance(jugador_pos)
+            >= DISTANCIA_APARICION_MINIMA * ESCALA_3D
+        {
+            break;
+        }
+        avance += 0.23;
+        posicion = posicion_3d_desde_2d(posicion_en_perimetro(avance));
+    }
+
+    commands.spawn((
+        EntidadEscena3d,
+        Enemigo {
+            velocidad: config.datos.velocidad_enemigo(oleada.numero, &mut azar) * ESCALA_3D,
+            radio: config.datos.enemigos.radio * ESCALA_3D,
+            dano: config.datos.enemigos.dano,
+        },
+        Mesh3d(arena.cubo.clone()),
+        MeshMaterial3d(arena.material_enemigo.clone()),
+        Transform::from_translation(posicion)
+            .with_rotation(Quat::from_rotation_y(std::f32::consts::FRAC_PI_4))
+            .with_scale(Vec3::new(0.66, 0.30, 0.66)),
+    ));
+
+    oleada.por_generar -= 1;
+    oleada.vivos += 1;
+    oleada.pico_vivos = oleada.pico_vivos.max(oleada.vivos);
+
+    if oleada.vivos >= 100 && !oleada.hito_cien_anunciado {
+        oleada.hito_cien_anunciado = true;
+        info!(
+            "HITO: {} enemigos activos simultaneos en la oleada {}",
+            oleada.vivos, oleada.numero
+        );
+    }
+    if oleada.por_generar == 0 {
+        info!(
+            "Oleada {} desplegada: {} enemigos en pantalla (activos: {})",
+            oleada.numero, oleada.total, oleada.vivos
+        );
+    }
+}
+
+#[allow(clippy::too_many_arguments)]
+fn colisiones_proyectil_enemigo_3d(
+    mut commands: Commands,
+    tiempo: Res<Time>,
+    proyectiles: Query<(Entity, &Proyectil, &Transform), With<EntidadEscena3d>>,
+    enemigos: Query<(Entity, &Enemigo, &Transform), With<EntidadEscena3d>>,
+    mut oleada: ResMut<Oleada>,
+    mut puntaje: ResMut<Puntaje>,
+    mut record: ResMut<Record>,
+    mut azar: ResMut<Azar>,
+    audio: Res<RecursosAudio>,
+    config: Res<ConfigJuego>,
+    arena: Res<RecursosArena3d>,
+) {
+    let dt = tiempo.delta_secs();
+    let mut impactados = HashSet::new();
+    let mut posiciones_bajas = Vec::new();
+
+    for (entidad_proyectil, proyectil, tf) in &proyectiles {
+        let actual = Vec2::new(tf.translation.x, tf.translation.z);
+        let anterior = actual - proyectil.velocidad * dt;
+        for (entidad_enemigo, enemigo, tf_enemigo) in &enemigos {
+            if impactados.contains(&entidad_enemigo) {
+                continue;
+            }
+            let centro = Vec2::new(tf_enemigo.translation.x, tf_enemigo.translation.z);
+            if distancia_segmento_a_punto(anterior, actual, centro)
+                <= proyectil.radio + enemigo.radio
+            {
+                impactados.insert(entidad_enemigo);
+                posiciones_bajas.push(tf_enemigo.translation);
+                commands.entity(entidad_enemigo).despawn();
+                commands.entity(entidad_proyectil).despawn();
+                break;
+            }
+        }
+    }
+
+    if !impactados.is_empty() {
+        let bajas = impactados.len() as u32;
+        oleada.vivos = oleada.vivos.saturating_sub(bajas);
+        puntaje.0 += u64::from(bajas) * config.datos.enemigos.puntos_por_baja;
+        record.anotar(puntaje.0);
+        for posicion in posiciones_bajas {
+            crear_particulas_3d(
+                &mut commands,
+                &mut azar,
+                posicion,
+                config.datos.enemigos.particulas_por_baja,
+                config.datos.enemigos.duracion_particula,
+                &arena,
+            );
+        }
+        commands.spawn((
+            AudioPlayer::new(audio.impacto.clone()),
+            PlaybackSettings::DESPAWN.with_volume(Volume::Linear(VOLUMEN_IMPACTO)),
+        ));
+    }
+}
+
+#[allow(clippy::too_many_arguments, clippy::type_complexity)]
+fn colisiones_enemigo_jugador_3d(
+    mut commands: Commands,
+    mut salud: ResMut<SaludJugador>,
+    mut siguiente: ResMut<NextState<EstadoJuego>>,
+    oleada: Res<Oleada>,
+    puntaje: Res<Puntaje>,
+    record: Res<Record>,
+    audio: Res<RecursosAudio>,
+    config: Res<ConfigJuego>,
+    mut jugador: Single<(&Transform, &mut Jugador), With<Nave3D>>,
+    enemigos: Query<(&Transform, &Enemigo), (With<EntidadEscena3d>, Without<Jugador>)>,
+) {
+    let pos_jugador = Vec2::new(jugador.0.translation.x, jugador.0.translation.z);
+    let radio_jugador = jugador.1.radio;
+    let mut golpe = None;
+
+    for (tf_enemigo, enemigo) in &enemigos {
+        let distancia = pos_jugador.distance(Vec2::new(
+            tf_enemigo.translation.x,
+            tf_enemigo.translation.z,
+        ));
+        if distancia <= radio_jugador + enemigo.radio {
+            golpe = Some(enemigo.dano);
+            break;
+        }
+    }
+
+    let Some(dano) = golpe else {
+        return;
+    };
+    if jugador.1.enfriamiento_golpe > 0.0 {
+        return;
+    }
+
+    jugador.1.enfriamiento_golpe = config.datos.jugador.enfriamiento_golpe;
+    salud.actual = (salud.actual - dano).max(0);
+    info!("Impacto 3D: vida {}/{}", salud.actual, salud.maxima);
+    commands.spawn((
+        AudioPlayer::new(audio.impacto.clone()),
+        PlaybackSettings::DESPAWN
+            .with_volume(Volume::Linear(VOLUMEN_IMPACTO))
+            .with_speed(0.65),
+    ));
+    if salud.actual == 0 {
+        siguiente.set(EstadoJuego::Derrota3d);
+        info!(
+            "Derrota 3D: oleada {}, puntaje {}, record {}",
+            oleada.numero, puntaje.0, record.maximo
+        );
+    }
 }
 
 fn controlar_entrada(
@@ -1803,8 +2295,23 @@ fn controlar_entrada(
             }
         }
         EstadoJuego::Escena3d => {
-            if teclas.just_pressed(KeyCode::Escape) || teclas.just_pressed(KeyCode::KeyM) {
+            let estaba_pausada = pausa.activa;
+            if teclas.just_pressed(KeyCode::Escape)
+                || teclas.just_pressed(KeyCode::KeyP)
+                || mando_start
+            {
+                pausa.activa = !pausa.activa;
+            } else if estaba_pausada && teclas.just_pressed(KeyCode::KeyM) {
                 siguiente.set(EstadoJuego::Menu);
+            }
+        }
+        EstadoJuego::Derrota3d => {
+            if teclas.just_pressed(KeyCode::KeyR)
+                || teclas.just_pressed(KeyCode::Enter)
+                || teclas.just_pressed(KeyCode::NumpadEnter)
+                || mando_confirmar
+            {
+                siguiente.set(EstadoJuego::Escena3d);
             }
         }
     }
@@ -1830,8 +2337,20 @@ fn al_activar_boton(
         (EstadoJuego::Jugando, AccionBoton::VolverAlMenu) if pausa.activa => {
             siguiente.set(EstadoJuego::Menu);
         }
+        (EstadoJuego::Escena3d, AccionBoton::Reanudar) if pausa.activa => {
+            pausa.activa = false;
+        }
+        (EstadoJuego::Escena3d, AccionBoton::VolverAlMenu) if pausa.activa => {
+            siguiente.set(EstadoJuego::Menu);
+        }
         (EstadoJuego::Derrota, AccionBoton::Reintentar) => siguiente.set(EstadoJuego::Jugando),
         (EstadoJuego::Derrota, AccionBoton::VolverAlMenu) => siguiente.set(EstadoJuego::Menu),
+        (EstadoJuego::Derrota3d, AccionBoton::Reintentar) => {
+            siguiente.set(EstadoJuego::Escena3d);
+        }
+        (EstadoJuego::Derrota3d, AccionBoton::VolverAlMenu) => {
+            siguiente.set(EstadoJuego::Menu);
+        }
         _ => {}
     }
 }
@@ -1910,7 +2429,9 @@ fn apuntar_y_disparar(
     mut puntero: ResMut<Puntero>,
     mandos: Query<&Gamepad>,
     ventana: Single<&Window>,
-    camara: Single<(&Camera, &GlobalTransform)>,
+    // Desde el tranche 5 hay dos cámaras (2D y 3D). Sin este filtro, `Single`
+    // deja de ser único y Bevy omite el sistema de disparo 2D.
+    camara: Single<(&Camera, &GlobalTransform), With<Camara2dJuego>>,
     mut jugador: Single<(&mut Transform, &mut Sprite), (With<Jugador>, Without<Enemigo>)>,
     enemigos: Query<&Transform, (With<Enemigo>, Without<Jugador>)>,
     mut cadencia: ResMut<CadenciaDisparo>,
@@ -2335,12 +2856,27 @@ fn actualizar_pantallas(
 ) {
     for (pantalla, mut nodo) in &mut pantallas {
         let mostrar = match pantalla {
-            Pantalla::Hud => matches!(estado.get(), EstadoJuego::Jugando | EstadoJuego::Derrota),
-            Pantalla::Pista => matches!(estado.get(), EstadoJuego::Jugando | EstadoJuego::Derrota),
+            Pantalla::Hud => matches!(
+                estado.get(),
+                EstadoJuego::Jugando
+                    | EstadoJuego::Escena3d
+                    | EstadoJuego::Derrota
+                    | EstadoJuego::Derrota3d
+            ),
+            Pantalla::Pista => matches!(
+                estado.get(),
+                EstadoJuego::Jugando
+                    | EstadoJuego::Escena3d
+                    | EstadoJuego::Derrota
+                    | EstadoJuego::Derrota3d
+            ),
             Pantalla::Menu => *estado.get() == EstadoJuego::Menu,
-            Pantalla::Pausa => *estado.get() == EstadoJuego::Jugando && pausa.activa,
-            Pantalla::Derrota => *estado.get() == EstadoJuego::Derrota,
-            Pantalla::Escena3d => *estado.get() == EstadoJuego::Escena3d,
+            Pantalla::Pausa => {
+                matches!(estado.get(), EstadoJuego::Jugando | EstadoJuego::Escena3d) && pausa.activa
+            }
+            Pantalla::Derrota => {
+                matches!(estado.get(), EstadoJuego::Derrota | EstadoJuego::Derrota3d)
+            }
         };
         let deseado = if mostrar {
             Display::Flex
@@ -2387,7 +2923,9 @@ fn actualizar_textos(
                 oleada.numero, puntaje.0, record.maximo
             ),
             CampoTexto::NuevoRecord => {
-                if record.nuevo_en_partida && *estado.get() == EstadoJuego::Derrota {
+                if record.nuevo_en_partida
+                    && matches!(estado.get(), EstadoJuego::Derrota | EstadoJuego::Derrota3d)
+                {
                     "NUEVO RECORD".into()
                 } else {
                     String::new()
@@ -2456,7 +2994,9 @@ fn mostrar_fps(
         let nombre_estado = match (*estado.get(), pausa.activa) {
             (EstadoJuego::Menu, _) => "menu",
             (EstadoJuego::Derrota, _) => "derrota",
-            (EstadoJuego::Escena3d, _) => "escena3d",
+            (EstadoJuego::Derrota3d, _) => "derrota3d",
+            (EstadoJuego::Escena3d, true) => "pausa3d",
+            (EstadoJuego::Escena3d, false) => "escena3d",
             (EstadoJuego::Jugando, true) => "pausa",
             (EstadoJuego::Jugando, false) => "jugando",
         };
@@ -2477,23 +3017,37 @@ fn mostrar_fps(
     // El título resume el estado (lo usa también la evidencia, sin OCR).
     let titulo = match (*estado.get(), pausa.activa) {
         (EstadoJuego::Menu, _) => format!(
-            "Arena Bevy · Tranche 5 · MENU · RECORD {} · {:.0} FPS",
+            "Arena Bevy · Tranche 6 · MENU · RECORD {} · {:.0} FPS",
             record.maximo, contador.ultimo
         ),
         (EstadoJuego::Jugando, true) => format!(
-            "Arena Bevy · Tranche 5 · PAUSA · O{} E{} · {:.0} FPS",
+            "Arena Bevy · Tranche 6 · PAUSA · O{} E{} · {:.0} FPS",
             oleada.numero, oleada.vivos, contador.ultimo
         ),
         (EstadoJuego::Jugando, false) => format!(
-            "Arena Bevy · Tranche 5 · O{} E{} · {:.0} FPS",
+            "Arena Bevy · Tranche 6 · O{} E{} · {:.0} FPS",
             oleada.numero, oleada.vivos, contador.ultimo
         ),
-        (EstadoJuego::Escena3d, _) => format!(
-            "Arena Bevy · Tranche 5 · ESCENA 3D · {:.0} FPS",
-            contador.ultimo
+        (EstadoJuego::Escena3d, true) => format!(
+            "Arena Bevy · Tranche 6 · PAUSA 3D · O{} E{} · {:.0} FPS",
+            oleada.numero, oleada.vivos, contador.ultimo
+        ),
+        (EstadoJuego::Escena3d, false) => format!(
+            "Arena Bevy · Tranche 6 · 3D O{} E{} · {:.0} FPS",
+            oleada.numero, oleada.vivos, contador.ultimo
         ),
         (EstadoJuego::Derrota, _) => format!(
-            "Arena Bevy · Tranche 5 · DERROTA · {} pts · RECORD {}{}",
+            "Arena Bevy · Tranche 6 · DERROTA · {} pts · RECORD {}{}",
+            puntaje.0,
+            record.maximo,
+            if record.nuevo_en_partida {
+                " · NUEVO RECORD"
+            } else {
+                ""
+            }
+        ),
+        (EstadoJuego::Derrota3d, _) => format!(
+            "Arena Bevy · Tranche 6 · DERROTA 3D · {} pts · RECORD {}{}",
             puntaje.0,
             record.maximo,
             if record.nuevo_en_partida {
@@ -2519,7 +3073,11 @@ fn guardar_record_si_toca(
         return;
     }
     record.espera -= tiempo.delta_secs();
-    let forzar = *estado.get() != EstadoJuego::Jugando || pausa.activa;
+    let jugando_activo =
+        matches!(estado.get(), EstadoJuego::Jugando | EstadoJuego::Escena3d) && !pausa.activa;
+    // En 3D también se aplica el debounce mientras se juega; en pausa, derrota
+    // o menú se fuerza la escritura.
+    let forzar = !jugando_activo;
     if record.espera > 0.0 && !forzar {
         return;
     }
@@ -2747,6 +3305,26 @@ mod pruebas {
                 (morro - direccion).length() < 1e-4,
                 "{direccion:?} -> {morro:?}"
             );
+        }
+    }
+
+    #[test]
+    fn arena_3d_conserva_la_escala_y_los_limites_de_la_arena_2d() {
+        assert!((MITAD_ANCHO_3D * 2.0 - ANCHO_ARENA * ESCALA_3D).abs() < 0.001);
+        assert!((MITAD_ALTO_3D * 2.0 - ALTO_ARENA * ESCALA_3D).abs() < 0.001);
+        let centro = posicion_3d_desde_2d(Vec2::ZERO);
+        assert_eq!(centro.x, 0.0);
+        assert_eq!(centro.z, 0.0);
+        assert_eq!(centro.y, ALTURA_ENEMIGO_3D);
+        // El eje Y de la arena 2D (arriba) se convierte en -Z (lejos de la cámara).
+        assert_eq!(
+            posicion_3d_desde_2d(Vec2::new(30.0, 60.0)).z,
+            -60.0 * ESCALA_3D
+        );
+        for i in 0..100 {
+            let p = posicion_3d_desde_2d(posicion_en_perimetro(i as f32 / 100.0));
+            assert!(p.x.abs() <= MITAD_ANCHO_3D + 0.001, "{p:?}");
+            assert!(p.z.abs() <= MITAD_ALTO_3D + 0.001, "{p:?}");
         }
     }
 

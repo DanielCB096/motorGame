@@ -34,20 +34,23 @@ NOMBRE = "arena-bevy-windows"
 DESTINO = os.path.join(DIST, NOMBRE)
 ZIP = os.path.join(DIST, NOMBRE + ".zip")
 
-LEEME = """ARENA BEVY - Tranches 1 a 5 (Windows x64, build release)
+LEEME = """ARENA BEVY - Tranches 1 a 6 (Windows x64, build release)
 
 Ejecuta arena-bevy.exe. Deja la carpeta assets junto al ejecutable.
 
 Contenido:
-  - Arena 2D por oleadas: WASD/flechas para mover, raton para apuntar,
-    clic izquierdo o Espacio para disparar, Esc/P para pausar.
-  - Menu principal con botones JUGAR y ESCENA 3D (o Enter/Espacio y tecla 3).
-  - Escena 3D minima: WASD/flechas o stick para mover la nave,
-    Esc/M para volver al menu.
-  - El record se guarda en arena_bevy_record.json junto al ejecutable.
-  - Las oleadas y el balance se leen de assets/datos/partidas.toml.
+  - Arena 2D y arena 3D jugables, ambas por oleadas. En las dos: WASD/flechas
+    para mover, raton o stick derecho para apuntar, clic izquierdo / Espacio /
+    Sur o RT para disparar, y Esc/P/Start para pausar.
+  - Menu principal con botones JUGAR (2D) y ARENA 3D (o Enter/Espacio y tecla 3).
+    En la arena 3D la camara es cenital inclinada y fija; se juega en el plano XZ
+    con la misma mecanica de oleadas, vidas, puntos, pausa y derrota.
+  - El record es comun para 2D y 3D y se guarda en arena_bevy_record.json junto
+    al ejecutable (en navegador no se persiste).
+  - Las oleadas, vidas, dano, velocidad, puntos y sprites se leen de
+    assets/datos/partidas.toml; el TOML afecta tambien a la arena 3D.
 
-Mandos: mando Xbox/estandar con stick izquierdo/derecho y botones A/Sur/Start
+Mandos: mando Xbox/estandar con stick izquierdo/derecho y botones A/Sur/Start/RT
 (implementado y compilado; no se ha probado con un mando fisico).
 
 Esta carpeta se genera con: cargo build --release

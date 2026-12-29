@@ -33,6 +33,15 @@ Decidido con Dani el 28 dic 2026: motor en **Rust con Bevy** (Blood queda solo c
 - Rendimiento nativo con VSync: 60,0 FPS de media en 2D y 59,4 (debug) / 60,0 (release) en 3D; 16 pruebas unitarias, `fmt`/`clippy` limpios.
 - **Estado:** tranche 5 pendiente del visto bueno de Dani. Es el último tranche del plan original; no hay tranche 6 definido.
 
+## Tranche 6 · Arena 3D jugable — implementado y medido (29-dic-2026; evidencia en `evidencia/tranche6/RESULTADOS.md`)
+- Fase nueva elegida por Dani como opción 1 tras cerrar el plan original: convertir la escena 3D en una arena jugable.
+- Cámara 3D cenital inclinada fija; reutiliza vida, oleadas, puntaje, récord, configuración TOML, HUD, pausa y estados. Enemigos, disparo con ratón o apuntado asistido, colisiones en el plano XZ, partículas, pausa, derrota y reintento.
+- E2E debug 40,4 s y release empaquetado sin `CARGO_MANIFEST_DIR` 39,4 s: 0 `ERROR`/0 `WARN`, código 0; 2D con 120 puntos/14 partículas y 3D con hasta 180 puntos/21 partículas (debug) y 170/28 (release); config de prueba: oleada 1→2, derrota 3D con 300 puntos, récord 300/NUEVO RECORD y reintento.
+- FPS con VSync: 2D 60,0 de media; 3D 59,9 de media en debug/release. Release T6 187,35 MiB (ZIP 45,78 MiB), +0,30 MiB sobre T5; sitio Wasm 121,95 MiB.
+- 17 pruebas unitarias, `fmt`/`clippy` limpios. Wasm en Chrome headless (SwiftShader): flujo completo hasta pausa 3D y menú con 0 errores de consola, 13 enemigos y 20 puntos visibles en logs; FPS 4–6 solo por software.
+- **Bugfix:** se corrigió el disparo 2D que el `Single` de cámara de T5 omitía al existir dos cámaras; verificado con puntos y partículas en el E2E 2D.
+- **Estado:** pendiente de visto bueno de Dani. No hay tranche 7 definido; no empezar sin indicación.
+
 ## Riesgos a vigilar
 - Tiempos de compilación de Bevy en la PC de Dani (medir en tranche 1).
 - Versión de Bevy: fijar una y no actualizar a mitad de tranche.

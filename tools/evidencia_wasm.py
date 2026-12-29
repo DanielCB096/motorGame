@@ -1,4 +1,4 @@
-"""Prueba automática del sitio WebAssembly del tranche 5 en Chrome/Edge headless.
+"""Prueba automática del sitio WebAssembly del tranche 6 en Chrome/Edge headless.
 
 Requisitos:
   - Sitio ya empaquetado en dist/arena-bevy-wasm (python tools/empaquetar_wasm.py)
@@ -6,14 +6,14 @@ Requisitos:
   - Chrome o Edge instalado (o ARENA_BEVY_CHROME con la ruta del navegador)
 
 Levanta un servidor HTTP local, abre el sitio en Chrome/Edge headless por
-DevTools Protocol y recorre: menú -> partida 2D -> pausa -> menú -> escena 3D
--> mover la nave con W+D -> volver al menú. Guarda capturas del canvas, un GIF
-de la escena 3D, el título de la página, los logs/FPS que emite Bevy en la
-consola del navegador y cualquier ERROR/WARN de consola.
+DevTools Protocol y recorre: menú -> partida 2D -> pausa -> menú -> arena 3D
+-> mover la nave con W+D -> disparar con Espacio -> pausa 3D -> menú. Guarda
+capturas del canvas, un GIF de la arena 3D, el título de la página, los logs/FPS
+que emite Bevy en la consola del navegador y cualquier ERROR/WARN de consola.
 
 Uso (desde la raíz):
     python tools/evidencia_wasm.py
-Salida: evidencia/tranche5/wasm/
+Salida: evidencia/tranche6/wasm/
 """
 from __future__ import annotations
 
@@ -41,7 +41,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 import evidencia_tranche3 as ev3  # noqa: E402
 
 SITIO = os.path.join(ROOT, "dist", "arena-bevy-wasm")
-SALIDA = os.path.join(ROOT, "evidencia", "tranche5", "wasm")
+SALIDA = os.path.join(ROOT, "evidencia", "tranche6", "wasm")
 PERFIL = os.path.join(ROOT, ".t", "chrome_wasm_profile")
 
 
@@ -371,28 +371,29 @@ def main():
             cdp.bombear(0.9)
             estados.append({"paso": "menu_tras_2d", **estado_pagina()})
 
-            # 3 -> escena 3D.
+            # 3 -> arena 3D jugable.
             tecla("3", "Digit3", 51, "3")
-            cdp.bombear(2.3)
-            capturar("04_escena3d_wasm.png")
+            cdp.bombear(1.5)
+            img_3d_inicio = capturar("04_arena3d_wasm.png")
             estados.append({"paso": "3d", **estado_pagina()})
 
-            # Mantener W+D y capturar la nave moviéndose (y fotogramas para el GIF).
-            for key, code, vk in (("w", "KeyW", 87), ("d", "KeyD", 68)):
+            # En SwiftShader (4-6 FPS) cada captura y cada segundo real cuentan:
+            # se mueve y dispara una ráfaga corta y se pausa inmediatamente.
+            teclas = (
+                ("w", "KeyW", 87, "w"),
+                ("d", "KeyD", 68, "d"),
+                (" ", "Space", 32, " "),
+            )
+            for key, code, vk, texto in teclas:
                 cdp.llamar(
                     "Input.dispatchKeyEvent",
                     {
                         "type": "keyDown", "key": key, "code": code,
-                        "windowsVirtualKeyCode": vk, "nativeVirtualKeyCode": vk, "text": key,
+                        "windowsVirtualKeyCode": vk, "nativeVirtualKeyCode": vk, "text": texto,
                     },
                 )
-            for i in range(5):
-                cdp.bombear(0.32)
-                capturar(f"wasm_3d_frame_{i + 1}.png")
-                frames_gif.append(Image.open(
-                    os.path.join(SALIDA, f"wasm_3d_frame_{i + 1}.png")
-                ).resize((640, 360)))
-            for key, code, vk in (("w", "KeyW", 87), ("d", "KeyD", 68)):
+            cdp.bombear(0.6)
+            for key, code, vk, _ in teclas:
                 cdp.llamar(
                     "Input.dispatchKeyEvent",
                     {
@@ -400,9 +401,21 @@ def main():
                         "windowsVirtualKeyCode": vk, "nativeVirtualKeyCode": vk,
                     },
                 )
-            estados.append({"paso": "3d_movida", **estado_pagina()})
+            cdp.bombear(0.15)
+            img_3d_combate = capturar("05_combate_3d_wasm.png")
+            estados.append({"paso": "3d_combate", **estado_pagina()})
+            frames_gif.extend(
+                img.resize((640, 360)) for img in (img_3d_inicio, img_3d_combate)
+            )
+
+            # Esc -> pausa 3D; M -> menú.
             tecla("Escape", "Escape", 27)
-            cdp.bombear(0.9)
+            cdp.bombear(1.5)
+            capturar("06_pausa3d_wasm.png")
+            estados.append({"paso": "pausa3d", **estado_pagina()})
+            tecla("m", "KeyM", 77, "m")
+            cdp.bombear(1.5)
+            capturar("07_menu_final_wasm.png")
             estados.append({"paso": "menu_final", **estado_pagina()})
             cdp.llamar("Browser.close", timeout=5)
     except Exception as e:
@@ -424,9 +437,23 @@ def main():
     resumen["errores_consola"] = errores
     resumen["avisos_consola"] = avisos
     resumen["fps_por_estado"] = {
-        estado: stats_fps(fps, estado) for estado in ("menu", "jugando", "pausa", "escena3d")
+        estado: stats_fps(fps, estado)
+        for estado in ("menu", "jugando", "pausa", "escena3d", "pausa3d")
     }
+    resumen["enemigos_max_3d"] = max(
+        (r["enemigos"] for r in fps if r["estado"] == "escena3d"), default=0
+    )
+    resumen["puntos_max_3d"] = max(
+        (r["puntos"] for r in fps if r["estado"] == "escena3d"), default=0
+    )
     resumen["fps_muestras"] = fps
+    indice_pausa3d = max(
+        (i for i, r in enumerate(fps) if r["estado"] == "pausa3d"), default=-1
+    )
+    resumen["pausa3d_en_logs"] = indice_pausa3d >= 0
+    resumen["menu_tras_pausa3d_en_logs"] = any(
+        r["estado"] == "menu" for r in fps[indice_pausa3d + 1 :]
+    ) if indice_pausa3d >= 0 else False
     resumen["consola_mensajes"] = logs
     resumen["wasm"] = {}
     for ruta in ("arena_bevy.js", "arena_bevy_bg.wasm", "index.html"):
@@ -453,15 +480,24 @@ def main():
         pasos = {e.get("paso") for e in estados}
         if errores:
             resumen["error"] = f"La consola del navegador contiene {len(errores)} error(es)"
-        elif not {"menu", "2d", "pausa", "3d", "3d_movida", "menu_final"} <= pasos:
+        elif not {
+            "menu", "2d", "pausa", "3d", "3d_combate", "pausa3d", "menu_final"
+        } <= pasos:
             resumen["error"] = "No se completaron todos los estados esperados"
         elif not resumen.get("gif_escena3d"):
             resumen["error"] = "No se generó el GIF de la escena 3D"
+        elif not resumen.get("pausa3d_en_logs"):
+            resumen["error"] = "No se observó el estado de pausa 3D en los logs del juego"
+        elif not resumen.get("menu_tras_pausa3d_en_logs"):
+            resumen["error"] = "No se observó el menú después de la pausa 3D"
+        elif resumen.get("enemigos_max_3d", 0) < 1:
+            resumen["error"] = "No se observaron enemigos en la arena 3D"
     with open(os.path.join(SALIDA, "resumen.json"), "w", encoding="utf-8") as f:
         json.dump(resumen, f, ensure_ascii=False, indent=2)
     claves = (
         "error", "navegador_version", "modo", "duracion_total_s", "estados",
-        "fps_por_estado", "gif_escena3d", "capturas", "errores_consola",
+        "fps_por_estado", "enemigos_max_3d", "puntos_max_3d", "pausa3d_en_logs",
+        "menu_tras_pausa3d_en_logs", "gif_escena3d", "capturas", "errores_consola",
         "avisos_consola", "wasm",
     )
     print(json.dumps({k: resumen.get(k) for k in claves}, ensure_ascii=False, indent=2))

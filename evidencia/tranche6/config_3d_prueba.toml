@@ -1,0 +1,40 @@
+# Configuración de prueba del tranche 6 para la arena 3D:
+# oleada 1 = 8 enemigos, oleada 2 = 12, vida 100, 20 de daño por contacto,
+# 25 puntos por baja y bonus de 100 al superar la oleada.
+# Se lanza el MISMO ejecutable con ARENA_BEVY_CONFIG_FILE apuntando aquí.
+
+version = 1
+
+[jugador]
+vida = 100
+velocidad = 360.0
+radio = 18.0
+intervalo_disparo = 0.10
+velocidad_proyectil = 950.0
+distancia_boca = 30.0
+enfriamiento_golpe = 0.35
+
+[proyectil]
+radio = 6.0
+
+[enemigos]
+radio = 14.0
+dano = 20
+puntos_por_baja = 25
+bonus_por_oleada = 100
+max_activos = 50
+intervalo_aparicion = 0.04
+pausa_entre_oleadas = 0.6
+variacion_velocidad = 0.0
+particulas_por_baja = 7
+duracion_particula = 0.6
+
+[oleadas]
+enemigos = [8, 12, 18]
+velocidad = [110.0, 110.0, 110.0]
+
+[sprites]
+jugador = "sprites/jugador.png"
+enemigo = "sprites/enemigo.png"
+proyectil = "sprites/proyectil.png"
+particula = "sprites/particula.png"
