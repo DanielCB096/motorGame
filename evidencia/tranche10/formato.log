@@ -1,0 +1,4 @@
+﻿Comando: cargo fmt --check
+Salida estandar/error:
+
+Codigo de salida: 0

@@ -1,7 +1,7 @@
 # Arena Bevy — motor de videojuegos en Rust + Bevy
 
 Motor de videojuegos en **Rust con Bevy** (2D y 3D, empezando por 2D).
-Juego de prueba: **arena de disparos 2D**, **arena 3D jugable** por oleadas y **mini juegos de plataformas 2D y 3D** de un nivel, todos accesibles desde el menú. Se trabaja por tranches jugables; cada tranche se cierra con evidencia y no se pasa al siguiente sin indicación de Dani.
+Juego de prueba: **arena de disparos 2D**, **arena 3D jugable** por oleadas y **mini juegos de plataformas 2D y 3D** de un nivel, todos accesibles desde el menú. El jugador de las plataformas 3D es un caballero glTF CC0 animado desde el Tranche 10. Se trabaja por tranches jugables; cada tranche se cierra con evidencia y no se pasa al siguiente sin indicación de Dani.
 
 Plan completo en [`PLAN.md`](PLAN.md).
 
@@ -19,16 +19,17 @@ Plan completo en [`PLAN.md`](PLAN.md).
 | **6 · Arena 3D jugable** (oleadas, enemigos, disparo, colisiones, HUD, pausa, derrota, reintento y récord en 3D) | **Implementado y medido** el 29-dic-2026 — evidencia en [`evidencia/tranche6/RESULTADOS.md`](evidencia/tranche6/RESULTADOS.md) |
 | **7 · Modularizar `main.rs`** (módulos por responsabilidad, sin cambios de comportamiento) | **Implementado y medido** el 29-dic-2026 — evidencia en [`evidencia/tranche7/RESULTADOS.md`](evidencia/tranche7/RESULTADOS.md) |
 | **8 · Mini juego de plataformas** (un nivel, gravedad, salto, 5 monedas, meta, fin, pausa, récord de mejor tiempo separado) | **Implementado y medido** el 29-dic-2026 — evidencia en [`evidencia/tranche8/RESULTADOS.md`](evidencia/tranche8/RESULTADOS.md) |
-| **9 · Plataformas 3D** (mismo nivel en 3D, cámara fija inclinada, luces/sombras, física compartida, récord propio y tecla 4) | **Implementado y medido** el 29-dic-2026 — evidencia en [`evidencia/tranche9/RESULTADOS.md`](evidencia/tranche9/RESULTADOS.md). Pendiente de visto bueno de Dani |
+| **9 · Plataformas 3D** (mismo nivel en 3D, cámara fija inclinada, luces/sombras, física compartida, récord propio y tecla 4) | **Implementado y medido** el 29-dic-2026 — evidencia en [`evidencia/tranche9/RESULTADOS.md`](evidencia/tranche9/RESULTADOS.md). Aprobado; dio paso al Tranche 10 |
+| **10 · Jugador glTF CC0** (Knight animado en plataformas 3D, `Idle`/`Running_A`/`Jump_Idle`, carga perezosa e interruptor para volver al cubo) | **Implementado y medido** el 29-dic-2026 — evidencia en [`evidencia/tranche10/RESULTADOS.md`](evidencia/tranche10/RESULTADOS.md). Pendiente de visto bueno de Dani |
 
 ## Versiones fijadas
 
-- **Rust:** 1.101.0 (`stable-x86_64-pc-windows-msvc` en la PC de Dani, instalado con rustup). Para el build release y Wasm de las evidencias de los tranches 5, 6, 7, 8 y 9 se usó `stable-x86_64-pc-windows-gnu` en el PC de evidencia; el código es el mismo.
+- **Rust:** 1.101.0 (`stable-x86_64-pc-windows-msvc` en la PC de Dani, instalado con rustup). Para el build release y Wasm de las evidencias de los tranches 5, 6, 7, 8, 9 y 10 se usó `stable-x86_64-pc-windows-gnu` en el PC de evidencia; el código es el mismo.
 - **Bevy:** 0.20.1 (última estable al 28-dic-2026, publicada el 28-oct-2026; MSRV 1.97.1). Se dejan las **features por defecto** (`2d`, `3d`, `ui`, `audio`) para no reconfigurar el motor a mitad de camino; incluye `bevy_gilrs` para mando y render 3D. No actualizar de versión hasta terminar un tranche.
 - **Compilador MSVC:** Visual Studio Build Tools 2026 (MSVC 14.51) + Windows SDK 10.0.26100.0.
-- **Dependencias directas:** en el tranche 4 se añadieron `serde = "1.0"` (con `derive`) y `toml = "1.2"` a `Cargo.toml`. Las versiones resueltas (`serde 1.0.230`, `toml 1.2.3+spec-1.1.0`) ya estaban en `Cargo.lock`; **no se añadió ningún crate nuevo** (las mismas 576 crates de registro + el paquete raíz). **Los tranches 5, 6, 7, 8 y 9 no modificaron `Cargo.toml` ni `Cargo.lock`.**
+- **Dependencias directas:** en el tranche 4 se añadieron `serde = "1.0"` (con `derive`) y `toml = "1.2"` a `Cargo.toml`. Las versiones resueltas (`serde 1.0.230`, `toml 1.2.3+spec-1.1.0`) ya estaban en `Cargo.lock`; **no se añadió ningún crate nuevo** (las mismas 576 crates de registro + el paquete raíz). **Los tranches 5, 6, 7, 8, 9 y 10 no modificaron `Cargo.toml` ni `Cargo.lock`.**
 - **Herramientas de Wasm:** target de Rust `wasm32-unknown-unknown` y CLI `wasm-bindgen` **0.2.131**, la misma versión que `Cargo.lock`. No son dependencias del juego ni se guardan en el repositorio.
-- Las evidencias de los tranches 2–9 se generaron en otro PC Windows (Ryzen 7 5700X + RTX 4060) sin el workload C++ de Visual Studio, con el objetivo `x86_64-pc-windows-gnu` de Rust 1.101.0. El proyecto sigue siendo el mismo y en la PC de Dani se compila con MSVC como siempre. Detalles en [`evidencia/tranche9/RESULTADOS.md`](evidencia/tranche9/RESULTADOS.md) y en los informes anteriores.
+- Las evidencias de los tranches 2–10 se generaron en otro PC Windows (Ryzen 7 5700X + RTX 4060) sin el workload C++ de Visual Studio, con el objetivo `x86_64-pc-windows-gnu` de Rust 1.101.0. El proyecto sigue siendo el mismo y en la PC de Dani se compila con MSVC como siempre. Detalles en [`evidencia/tranche10/RESULTADOS.md`](evidencia/tranche10/RESULTADOS.md) y en los informes anteriores.
 
 ## Continuar en otro equipo (Windows)
 
@@ -49,11 +50,11 @@ Plan completo en [`PLAN.md`](PLAN.md).
    cd motorGame
    cargo run
    ```
-   La primera vez descarga los crates (~80 s) y compila Bevy en frío: **10 min 35 s** medidos en la PC de Dani (i5-13420H, 8 GB RAM, 12 hilos). Después, un cambio en `src/main.rs` tardó **2 min 15 s** en la PC de Dani (casi todo es el enlazado de MSVC del binario debug de 169 MB). En el PC de evidencia (Ryzen 7 5700X, Rust GNU) el release de Windows tardó **5 min 56 s** en frío y **16,7 s** incremental; Wasm **4 min 41 s** en frío y **9,4 s** incremental; debug incremental **13,8 s** (T5/T6). En el Tranche 7 fueron debug **14,1 s**, release **15,3 s** y Wasm **8,9 s**; en el Tranche 8, debug **19,6 s** tras los cambios, release **18,2 s** y Wasm **9,4 s**; en el Tranche 9, debug **13,8 s**, release **16,9 s** y Wasm **10,5 s** incrementales. Ver [`evidencia/tranche9/RESULTADOS.md`](evidencia/tranche9/RESULTADOS.md).
+   La primera vez descarga los crates (~80 s) y compila Bevy en frío: **10 min 35 s** medidos en la PC de Dani (i5-13420H, 8 GB RAM, 12 hilos). Después, un cambio en `src/main.rs` tardó **2 min 15 s** en la PC de Dani (casi todo es el enlazado de MSVC del binario debug de 169 MB). En el PC de evidencia (Ryzen 7 5700X, Rust GNU) el release de Windows tardó **5 min 56 s** en frío y **16,7 s** incremental; Wasm **4 min 41 s** en frío y **9,4 s** incremental; debug incremental **13,8 s** (T5/T6). En el Tranche 7 fueron debug **14,1 s**, release **15,3 s** y Wasm **8,9 s**; en el Tranche 8, debug **19,6 s** tras los cambios, release **18,2 s** y Wasm **9,4 s**; en el Tranche 9, debug **13,8 s**, release **16,9 s** y Wasm **10,5 s**; en el Tranche 10, debug **15,9 s**, release **20,1 s** y Wasm **12,3 s** incrementales. Ver [`evidencia/tranche10/RESULTADOS.md`](evidencia/tranche10/RESULTADOS.md).
    - **Resolución de assets:** el juego busca `assets/` en este orden: `BEVY_ASSET_ROOT`, `CARGO_MANIFEST_DIR/assets`, `assets/` junto al `.exe` y `assets/` del proyecto fijado al compilar (fallback de desarrollo). `cargo run` define `CARGO_MANIFEST_DIR`. Para el paquete release, deja la carpeta `assets/` **junto al `.exe`**; no hace falta ninguna variable de entorno.
    - Tiempos de los tranches 2–4 en el PC de evidencia (GNU): ver [`tranche2/RESULTADOS.md`](evidencia/tranche2/RESULTADOS.md), [`tranche3/RESULTADOS.md`](evidencia/tranche3/RESULTADOS.md) y [`tranche4/RESULTADOS.md`](evidencia/tranche4/RESULTADOS.md). No son comparables 1:1 con los de MSVC de la PC de Dani.
 
-## Configuración y assets (tranche 4, vigente en los tranches 5, 6, 7, 8 y 9)
+## Configuración y assets (tranche 4, vigente en los tranches 5 a 10)
 
 **`assets/datos/partidas.toml`** contiene la configuración de las partidas 2D y 3D. Se lee **al arrancar**; para aplicar cambios basta editar el TOML y volver a lanzar el juego, **sin recompilar**. En Wasm no se lee este archivo: se usan los valores por defecto embebidos (idénticos al TOML por defecto).
 
@@ -63,7 +64,8 @@ Plan completo en [`PLAN.md`](PLAN.md).
 - `[oleadas]`: `enemigos = [...]` y `velocidad = [...]`, una entrada por oleada (por defecto 7: 20, 35, 50, 65, 80, 95, 110 enemigos y 80, 86, 92, 98, 104, 110, 116 px/s). Más allá de la lista se extrapola con la diferencia entre las dos últimas entradas.
 - `[sprites]`: rutas relativas a `assets/` para `jugador`, `enemigo`, `proyectil` y `particula`. En 3D los sprites siguen usándose para el HUD/2D; la arena 3D usa primitivas con materiales propios.
 - `[plataformas]` (opcional, T8): `gravedad`, `velocidad`, `velocidad_salto`, `ancho_jugador`, `alto_jugador`, `ancho_nivel`, `alto_nivel`, `suelo`, `bloques = [...]`, `monedas = [...]`, `meta` e `inicio`. Los rectángulos usan `{ x, y, ancho, alto }` y los puntos `{ x, y }`. Si un TOML antiguo no trae la sección se usan los valores por defecto; los TOML de T4/T6 siguen siendo válidos. Por defecto: 6 bloques, 5 monedas, 1 meta y coordenadas centradas en 1280×720.
-- `[plataformas_3d]` (opcional, T9): los mismos parámetros de juego para el nivel 3D, con `fondo_jugador`, `fondo_nivel`, `alto_nivel` y cajas `{ x, y, z, ancho, alto, fondo }`; monedas, meta e inicio llevan `z`. `#[serde(default)]` mantiene válidos los TOML anteriores. El nivel 3D usa 6 cajas, 5 monedas y meta visible; la cámara fija inclinada de `mundo3d.rs` encuadra todo el nivel.
+- `[plataformas_3d]` (opcional, T9–T10): los mismos parámetros de juego para el nivel 3D, con `fondo_jugador`, `fondo_nivel`, `alto_nivel` y cajas `{ x, y, z, ancho, alto, fondo }`; monedas, meta e inicio llevan `z`. En T10 se añade `usar_modelo_gltf = true` (default `true`) para elegir entre el caballero glTF y el cubo primitivo. `#[serde(default)]` mantiene válidos los TOML anteriores. El nivel 3D usa 6 cajas, 5 monedas y meta visible; la cámara fija inclinada de `mundo3d.rs` encuadra todo el nivel.
+- **Modelo del jugador (T10):** `assets/modelos/knight.glb` es el Knight de **KayKit Character Pack: Adventurers 1.0** (autor Kay Lousberg; **CC0 1.0**, sin atribución obligatoria). Se descargó del repositorio oficial en el commit `672074b73ba276876a19e8816ecdc5241817ab47`; el GLB pesa 3,49 MiB, lleva la textura PNG embebida y trae 76 animaciones. La procedencia, el hash y la declaración de licencia están en [`assets/modelos/LICENCIA.md`](assets/modelos/LICENCIA.md). Se carga **solo al entrar por primera vez en plataformas 3D**; arena y plataformas 2D no lo tocan. Con `usar_modelo_gltf = false` se reconstruye el cubo cian con visor del T9.
 
 Detalles importantes:
 
@@ -100,15 +102,16 @@ Detalles importantes:
 - **Pausa:** `Esc` o `P`; aparecen **REANUDAR** y **VOLVER AL MENU**, y `M` vuelve al menú desde la pausa. En pausa se congelan tiempo, jugador y monedas.
 - **Fin:** al tocar la meta aparece **NIVEL COMPLETADO** con tiempo, monedas (`5/5` como máximo) y mejor marca. `R` o `Enter` (o **REINTENTAR**) juegan otra vez; **VOLVER AL MENU** sale. El récord de plataformas es el **menor tiempo** y es independiente del récord de puntos de la arena.
 
-**Plataformas 3D (T9)**
+**Plataformas 3D (T9–T10)**
 - **Acceso:** tecla `4` en el menú (sin botón nuevo; el layout del menú no cambia).
 - **Mover y saltar:** `WASD` o flechas mueven en el plano XZ; `Espacio` salta (en 3D no se usa `W`/arriba para saltar porque mueven hacia delante). La cámara es la misma fija e inclinada de la arena 3D y el nivel entra completo en pantalla.
 - **Nivel:** suelo con foso a la izquierda, 6 plataformas-caja a distintas alturas y profundidades, 5 monedas y meta visible. Caer al foso reaparece en el inicio. La física, las monedas y la meta comparten con el nivel 2D el módulo `plataformas_comun.rs`; las luces, sombras y el cubo salen de `mundo3d.rs`, compartido con la arena 3D.
+- **Jugador (T10):** caballero glTF CC0 con textura embebida y animaciones `Idle` (quieto), `Running_A` (en movimiento) y `Jump_Idle` (en el aire), con transiciones de 120 ms. Un pivote visual gira hacia la dirección de avance; la caja de colisión, el salto, las monedas y la meta son los mismos. Las animaciones se pausan con el juego y el modelo se carga solo al entrar por primera vez en el nivel. Con `usar_modelo_gltf = false` vuelve el cubo/visor primitivo.
 - **Pausa y fin:** `Esc`/`P` pausa (con **REANUDAR** y **VOLVER AL MENU**, y `M` para volver al menú); al tocar la meta aparece **NIVEL COMPLETADO** con tiempo, monedas y mejor marca. `R`/`Enter` o **REINTENTAR** repiten; **VOLVER AL MENU** sale. El récord 3D es independiente del de arena y del de plataformas 2D.
 
 **Récords (escritorio):** el de arena es un JSON versionado en `%LOCALAPPDATA%\ArenaBevy\record.json` (o `APPDATA` / `arena_bevy_record.json`), con escritura atómica, `.bak` y carga defensiva; `ARENA_BEVY_RECORD_FILE` permite redirigirlo. Los de plataformas son el mejor tiempo en milisegundos: `record_plataformas.json` (variable `ARENA_BEVY_RECORD_PLATAFORMAS_FILE`) y `record_plataformas_3d.json` (variable `ARENA_BEVY_RECORD_PLATAFORMAS_3D_FILE`). Son tres archivos separados. **En Wasm no se lee ni se guarda: se muestra 0.**
 
-## Arena 3D, release y Wasm (tranches 5, 6, 8 y 9)
+## Arena 3D, release, Wasm y modelo del jugador (tranches 5, 6, 8, 9 y 10)
 
 - **Arena 3D jugable:** `Escena3d` y `Derrota3d` en la máquina de estados; nave de 7 primitivas, enemigos (cubos rojos girados 45°), proyectiles esféricos, partículas, suelo, borde visible, cuatro balizas, luz direccional con sombras, luz puntual azul y luz ambiental. Reutiliza `SaludJugador`, `Puntaje`, `Oleada`, `Aparicion`, `CadenciaDisparo`, `Record`, `Pausa` y los helpers de colisión de segmento/círculo del 2D. **Bugfix T5:** el disparo 2D ahora filtra la cámara 2D (`With<Camara2dJuego>`) para que `Single` no se omita con dos cámaras; verificado con 120 puntos y 14 partículas en 2D.
 - **Release Windows:**
@@ -118,7 +121,7 @@ Detalles importantes:
   # resultado: dist\arena-bevy-windows\arena-bevy.exe + assets + LEEME.txt + SHA256SUMS.txt
   #            y dist\arena-bevy-windows.zip
   ```
-  El ejecutable release T9 pesa **188,09 MiB** y el ZIP **45,96 MiB** (T8: 187,72 / 45,89 MiB; T7: 187,43 / 45,80 MiB; T6: 187,35 / 45,78 MiB; baseline T4 solo 2D: 186,80 MiB). El paquete se probó sin `CARGO_MANIFEST_DIR` y sin `BEVY_ASSET_ROOT`, solo con su carpeta `assets/`. `dist/` está ignorado por Git.
+  El ejecutable release T10 pesa **188,40 MiB (197.550.499 B)** y el ZIP **47,12 MiB (49.410.953 B)** (T9: 188,09 / 45,96 MiB; T8: 187,72 / 45,89 MiB; T7: 187,43 / 45,80 MiB; T6: 187,35 / 45,78 MiB; baseline T4 solo 2D: 186,80 MiB). El ZIP incorpora el modelo CC0 (3,49 MiB) y su licencia; el `.exe` crece 0,31 MiB (+0,16 %). El paquete se probó sin `CARGO_MANIFEST_DIR` y sin `BEVY_ASSET_ROOT`, solo con su carpeta `assets/`. `dist/` está ignorado por Git.
 - **Wasm:**
   ```powershell
   rustup target add wasm32-unknown-unknown
@@ -128,26 +131,28 @@ Detalles importantes:
   python -m http.server 8000 --directory dist/arena-bevy-wasm
   # abrir http://localhost:8000/ en Chrome/Edge
   ```
-  `tools/empaquetar_wasm.py` ejecuta `wasm-bindgen --target web --out-name arena_bevy` y copia `wasm/index.html` y los assets. **Hay que servir por HTTP(S)**, no abrir `index.html` con `file://`. Limitaciones: usa la configuración por defecto embebida, no lee el TOML, los récords quedan en 0 y no se persisten, el audio necesita un gesto del usuario. El sitio T9 pesa **122,45 MiB** (`.wasm` de 122,23 MiB); compila y empaqueta con 0 avisos, pero en T8/T9 no se repitió la prueba de navegador (la última es la de T6 en Chrome headless con WebGL2 por SwiftShader, software; esos FPS 4–6 no representan a una GPU real).
+  `tools/empaquetar_wasm.py` ejecuta `wasm-bindgen --target web --out-name arena_bevy` y copia `wasm/index.html` y los assets, incluidos `assets/modelos/knight.glb` y su licencia. **Hay que servir por HTTP(S)**, no abrir `index.html` con `file://`. Limitaciones: usa la configuración por defecto embebida, no lee el TOML, los récords quedan en 0 y no se persisten, el audio necesita un gesto del usuario. El sitio T10 pesa **126,16 MiB** (`.wasm` de 122,45 MiB; +3,71 MiB por el modelo y su copia); compila y empaqueta con 0 avisos, pero en T10 tampoco se repitió la prueba de navegador (la última es la de T6 en Chrome headless con WebGL2 por SwiftShader, software; esos FPS 4–6 no representan a una GPU real).
 
 ## Estructura
 
 ```
 motorGame/
-├── Cargo.toml / Cargo.lock   # bevy = "0.20.1"; serde y toml directos desde T4; sin cambios en T5/T6/T7/T8/T9
+├── Cargo.toml / Cargo.lock   # bevy = "0.20.1"; serde y toml directos desde T4; sin cambios en T5/T6/T7/T8/T9/T10
 ├── assets/
 │   ├── datos/partidas.toml    # configuración 2D/3D y niveles de plataformas ([plataformas] y [plataformas_3d])
+│   ├── modelos/               # knight.glb (Knight CC0, textura embebida) y LICENCIA.md con procedencia
 │   ├── sprites/               # jugador.png, enemigo.png, proyectil.png, particula.png
 │   └── audio/                 # musica.ogg, disparo.ogg, impacto.ogg, salto.ogg, moneda.ogg, meta.ogg
-├── src/                      # T9: 5.433 líneas en 13 archivos; main.rs = 187 líneas
+├── src/                      # T10: 5.765 líneas en 14 archivos; main.rs = 209 líneas
 │   ├── main.rs       # módulos, recursos, plugins, estados y registro de sistemas
 │   ├── inicio.rs     # arranque: estado inicial, cámara/fondo, UI/audio/sprites y limpieza
-│   ├── config.rs     # TOML ([plataformas] y [plataformas_3d]), validación, carga y valores por defecto + 7 pruebas
+│   ├── config.rs     # TOML ([plataformas] y [plataformas_3d], toggle usar_modelo_gltf), validación y defaults + 7 pruebas
 │   ├── comun.rs      # estados, componentes/recursos compartidos, geometría y cámaras + 1 prueba
 │   ├── mundo3d.rs    # cámara fija inclinada, luces/sombras y cubo 3D compartidos con la arena 3D
 │   ├── plataformas_comun.rs # cuerpo AABB 3D, gravedad, salto, aterrizaje, monedas, meta y tiempo (2D/3D)
 │   ├── plataformas.rs # nivel de plataformas 2D sobre la lógica compartida + 7 pruebas
-│   ├── plataformas3d.rs # T9: nivel 3D, cajas, monedas, meta, fin y récord propio + 4 pruebas
+│   ├── plataformas3d.rs # nivel 3D, cajas, monedas, meta, fin y récord propio; pivote visual y orientación + 4 pruebas
+│   ├── modelo_jugador.rs # T10: carga perezosa del glTF, AnimationGraph, Idle/Running_A/Jump_Idle, pausa y test del asset
 │   ├── arena2d.rs    # jugador, enemigos, disparo, oleadas, colisiones y partículas 2D + 2 pruebas
 │   ├── arena3d.rs    # escena/arena 3D y combate; usa mundo3d.rs + 2 pruebas
 │   ├── hud.rs        # HUD, menú, pausa, derrota, fin de plataformas, botones, entrada global y FPS
@@ -165,24 +170,42 @@ motorGame/
 │   ├── evidencia_tranche3.py    # histórica (commit 6d44412)
 │   ├── evidencia_tranche4.py    # histórica (commit ee5ea80)
 │   ├── evidencia_tranche5.py    # histórica (commit 5b61626): demo 3D, release y Wasm
-│   ├── evidencia_tranche6.py    # E2E de regresión (T6/T7/T8/T9): 2D + arena 3D, botones, derrota y reintento
+│   ├── evidencia_tranche6.py    # E2E de regresión (T6–T10): 2D + arena 3D, botones, derrota y reintento
 │   ├── evidencia_tranche8.py    # E2E de regresión de plataformas 2D con recorrido adaptativo y pausa/récords
-│   ├── evidencia_tranche9.py    # E2E actual de plataformas 3D (proyección del jugador, pausa, caída y récord)
-│   └── evidencia_wasm.py        # prueba Chrome/Edge headless del sitio Wasm (T6/T7; no repetida en T8/T9)
+│   ├── evidencia_tranche9.py    # E2E de plataformas 3D (T9; en T10 se usa con config_primitiva.toml)
+│   ├── evidencia_tranche10.py   # E2E actual del jugador glTF (modelo, animaciones, pausa, caída y récord)
+│   └── evidencia_wasm.py        # prueba Chrome/Edge headless del sitio Wasm (T6/T7; no repetida en T8/T9/T10)
 ├── evidencia/
 │   ├── tranche1/ … tranche4/    # RESULTADOS.md, capturas, GIFs, logs y JSON por tranche
 │   ├── tranche5/                # RESULTADOS.md histórico: escena 3D mínima, release y Wasm
 │   ├── tranche6/                # RESULTADOS.md histórico: arena 3D jugable (commit daa614a)
 │   ├── tranche7/                # RESULTADOS.md histórico: modularización, E2E, logs, release/ y árbol
 │   ├── tranche8/                # RESULTADOS.md histórico: plataformas 2D, capturas, GIF, logs y manifiestos
-│   └── tranche9/                # RESULTADOS.md actual: plataformas 3D, release/, regresiones 2D/arena/, capturas, GIF, logs y manifiestos
+│   ├── tranche9/                # RESULTADOS.md histórico: plataformas 3D, release/, regresiones 2D/arena/, capturas, GIF y logs
+│   └── tranche10/               # RESULTADOS.md actual: jugador glTF, release/, config_primitiva, regresiones, capturas, GIF y manifiestos
 ├── dist/                        # GENERADO y no versionado: arena-bevy-windows/, ZIP y arena-bevy-wasm/
 ├── PLAN.md
 ├── README.md
 └── INSTRUCCIONES.md
 ```
 
-## Evidencia del tranche 9 (resumen)
+## Evidencia del tranche 10 (resumen)
+
+Todo en [`evidencia/tranche10/RESULTADOS.md`](evidencia/tranche10/RESULTADOS.md):
+
+- **Jugador glTF CC0:** `assets/modelos/knight.glb` (Knight de KayKit Character Pack: Adventurers 1.0, CC0 1.0, commit `672074b7`; 3.659.532 B + `LICENCIA.md` de 2.004 B, total 3,49 MiB). GLB autocontenido con textura PNG embebida y **76 animaciones**; el README del pack dice 75, pero el archivo real contiene 76.
+- **Integración visual, no de física:** `src/modelo_jugador.rs` (258 líneas) carga el glTF de forma **perezosa** al entrar por primera vez en `Plataformas3d`, construye el `AnimationGraph` y conecta `Idle`, `Running_A` y `Jump_Idle` con transiciones de 120 ms. `plataformas3d.rs` usa un pivote visual separado de la caja AABB; `orientar_jugador_plataformas3d` gira solo el pivote. `plataformas_comun.rs` y la física no cambian.
+- **Interruptor:** `plataformas_3d.usar_modelo_gltf` (default `true`, `#[serde(default)]`). Con `false` vuelven el cubo y el visor del T9; la E2E debug/release con `config_primitiva.toml` pasa completa.
+- **Reuso honesto:** `modelo_jugador.rs` nuevo; `plataformas3d.rs` +46 líneas; `config.rs` +6; `main.rs` +22; `hud.rs`, `inicio.rs` y `wasm/index.html` solo cambian el rótulo de versión. `arena2d.rs`, `arena3d.rs`, `audio.rs`, `comun.rs`, `mundo3d.rs`, `plataformas.rs`, `plataformas_comun.rs` y `record.rs` sin cambios. `Cargo.toml`/`Cargo.lock` intactos.
+- **31/31 pruebas** en verde (30 previas + 1 del GLB: cabecera, animaciones, licencia y < 5 MiB); `fmt --check` y `clippy --all-targets` limpios. Total 5.765 líneas / 202.803 bytes en 14 archivos (+332 / +11.938 sobre T9).
+- **E2E del modelo:** debug 25,7 s y release 24,3 s, **0 ERROR / 0 WARN**, código 0; dos finalizaciones 5/5, récord 5.491 ms (debug) / 5.320 ms (release); pausa congelada, botones, caída real, `R`, `M`; centinelas de arena (777) y 2D (4321) intactos. Logs confirman `76` animaciones y el modelo listo. Capturas `01`–`10` y GIF de 14 fotogramas.
+- **Primitiva (toggle apagado):** debug 23,6 s y release 22,4 s, **0 ERROR / 0 WARN**, dos finalizaciones 5/5 por pasada; récord 5.321 / 5.334 ms. Confirma que el interruptor reconstruye el cubo sin romper el modo.
+- **Regresiones:** arena debug 40,2 s / release 39,8 s; plataformas 2D debug 28,3 s / release 27,7 s; **0 ERROR / 0 WARN** y código 0. Los scripts T6/T8 solo ampliaron la versión aceptada; `evidencia_tranche9.py` admite `Tranche (9|10)` y un TOML inyectado para la prueba de la primitiva.
+- **FPS VSync:** plataformas 3D con modelo **60,0 de media** en debug (15 muestras, mín. 59,4) y release (15, mín. 59,9), frente a la referencia T9 de 59,9 / 60,0; la primitiva dio 59,9 / 60,0. Arena 3D release: pasada principal 60,0 (mín. 59,8) y segunda 59,6 (mín. 56,9); se reporta la variación. No se optimizó a ciegas.
+- **Tamaño release:** **197.550.499 B (188,40 MiB)**, +324.364 B (+0,16 %) sobre T9; ZIP **49.410.953 B (47,12 MiB)**, +1.217.755 B (+2,53 %) por el modelo CC0. Wasm compilado/empaquetado con 0 avisos: `.wasm` 122,45 MiB y sitio 126,16 MiB; **no se probó en navegador** en T10.
+- Capturas, GIF (`plataformas3d.gif`), logs, `arbol_src.txt`, `animaciones_glb.txt`, manifiestos y checksums en [`evidencia/tranche10/`](evidencia/tranche10/). Límites: solo Knight, solo 3 animaciones conectadas (las de daño/muerte no), la E2E usa la capa roja solo para la espera inicial, y el test del GLB es estructural (la carga real la prueba la E2E).
+
+## Evidencia del tranche 9 (histórica)
 
 Todo en [`evidencia/tranche9/RESULTADOS.md`](evidencia/tranche9/RESULTADOS.md):
 
@@ -260,7 +283,7 @@ Para probar otro balance 2D/3D a mano: edita `assets/datos/partidas.toml` y ejec
 
 ## Evidencias históricas
 
-- **Tranche 6 (commit `daa614a`):** [`evidencia/tranche6/RESULTADOS.md`](evidencia/tranche6/RESULTADOS.md). Arena 3D jugable con oleadas, disparo, pausa, derrota, reintento y récord; bugfix del disparo 2D tras añadir la segunda cámara. Su E2E (`tools/evidencia_tranche6.py`) se reutiliza como regresión en T7/T8/T9.
+- **Tranche 6 (commit `daa614a`):** [`evidencia/tranche6/RESULTADOS.md`](evidencia/tranche6/RESULTADOS.md). Arena 3D jugable con oleadas, disparo, pausa, derrota, reintento y récord; bugfix del disparo 2D tras añadir la segunda cámara. Su E2E (`tools/evidencia_tranche6.py`) se reutiliza como regresión en T7/T8/T9/T10.
 - **Tranche 7 (commit `f002fbf`):** [`evidencia/tranche7/RESULTADOS.md`](evidencia/tranche7/RESULTADOS.md). `main.rs` pasó de 3.172 a 136 líneas en 9 módulos, sin cambios de comportamiento; 17 pruebas y release de 187,43 MiB.
 - **Tranche 8 (commit `e924bd5`):** [`evidencia/tranche8/RESULTADOS.md`](evidencia/tranche8/RESULTADOS.md). Plataformas 2D con gravedad, salto, 5 monedas, meta, pausa, récord de mejor tiempo separado y tecla `P`; 25 pruebas y release de 187,72 MiB.
 - **Tranche 5 (commit `5b61626`):** [`evidencia/tranche5/RESULTADOS.md`](evidencia/tranche5/RESULTADOS.md). Escena 3D mínima, release Windows, Wasm y comparación de tamaño.
@@ -271,10 +294,11 @@ Para probar otro balance 2D/3D a mano: edita `assets/datos/partidas.toml` y ejec
 
 > No ejecutes los scripts históricos contra el código actual: asumen títulos/estados y assets de su tranche. Para reproducirlos, crea un worktree de su commit (`git worktree add ..\motorGame-tranche5 5b61626`, etc.) y ejecuta allí su script.
 
-## Ideas para después del tranche 9
+## Ideas para después del tranche 10
 
-- Antes de abrir otra fase, esperar el visto bueno de Dani. El Tranche 9 añadió plataformas 3D; no hay Tranche 10 definido.
-- Si se quiere reducir el peso del release (creció 387.871 B respecto a T8), evaluar en un tranche aparte `strip`/LTO en `[profile.release]`; no se tocó el perfil en T9.
+- Antes de abrir otra fase, esperar el visto bueno de Dani. El Tranche 10 añadió el jugador glTF; no hay Tranche 11 definido.
+- Si se quiere reducir el peso del release (el `.exe` creció 324.364 B y el ZIP 1.217.755 B respecto a T9 por el modelo), evaluar en un tranche aparte `strip`/LTO en `[profile.release]` o compresión del glTF; no se tocó el perfil en T10.
+- Conectar más animaciones del Knight (aterrizaje, daño `Hit_A`/`Hit_B`, muerte `Death_A`/`Death_B`), mezcla direccional o más personajes CC0 del pack, manteniendo la carga perezosa y el interruptor.
 - Ampliar plataformas si Dani lo pide: más niveles, scroll de cámara, plataformas móviles, enemigos/obstáculos, selector 2D/3D, récord con monedas o perfiles de dificultad. Mantener la lógica en `plataformas_comun.rs` y las luces/cámara en `mundo3d.rs` para no duplicar.
 - Pulir la arena 3D: más tipos de enemigos, obstáculos, potenciadores, jefes, cámara con zoom o seguimiento opcional y efectos visuales propios de 3D.
 - Persistir el récord de Wasm en `localStorage`/IndexedDB y cargar la configuración TOML por HTTP.

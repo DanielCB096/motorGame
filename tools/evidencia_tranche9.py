@@ -111,7 +111,11 @@ def lanzar(log_path, record_arena, record_2d, record_3d):
         ARENA_BEVY_RECORD_PLATAFORMAS_FILE=record_2d,
         ARENA_BEVY_RECORD_PLATAFORMAS_3D_FILE=record_3d,
     )
-    entorno.pop("ARENA_BEVY_CONFIG_FILE", None)
+    config_extra = os.environ.get("ARENA_BEVY_EVIDENCIA_CONFIG")
+    if config_extra:
+        entorno["ARENA_BEVY_CONFIG_FILE"] = config_extra
+    else:
+        entorno.pop("ARENA_BEVY_CONFIG_FILE", None)
     if USA_MANIFEST:
         entorno["CARGO_MANIFEST_DIR"] = ROOT
         cwd = ROOT
@@ -291,8 +295,8 @@ def ejecutar(rec_arena, rec_2d, rec_3d, log_path):
     hwnd = None
     try:
         hwnd, record_inicial, t_menu = ev3.esperar_menu(proc)
-        if "Tranche 9" not in t_menu:
-            raise RuntimeError(f"El menú no es del Tranche 9: {t_menu!r}")
+        if not re.search(r"Tranche (9|10)", t_menu):
+            raise RuntimeError(f"El menú no es de un tranche soportado (9/10): {t_menu!r}")
         if record_inicial != RECORD_ARENA_CENTINELA:
             raise RuntimeError(f"El récord centinela de arena no se cargó: {record_inicial}")
         datos["menu_inicial"] = {"record_arena": record_inicial, "titulo": t_menu}

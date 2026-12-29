@@ -301,8 +301,8 @@ def ejecutar(rec_arena, rec_plat, log_path):
     hwnd = None
     try:
         hwnd, record_inicial, t_menu = ev3.esperar_menu(proc)
-        if not re.search(r"Tranche (8|9)", t_menu):
-            raise RuntimeError(f"El menú no es de un tranche soportado (8/9): {t_menu!r}")
+        if not re.search(r"Tranche (8|9|10)", t_menu):
+            raise RuntimeError(f"El menú no es de un tranche soportado (8/9/10): {t_menu!r}")
         if record_inicial != RECORD_ARENA_CENTINELA:
             raise RuntimeError(f"El récord centinela de arena no se cargó: {record_inicial}")
         datos["menu_inicial"] = {"record_arena": record_inicial, "titulo": t_menu}

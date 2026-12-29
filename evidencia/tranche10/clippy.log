@@ -1,0 +1,6 @@
+﻿Comando: cargo clippy --offline --all-targets
+Salida estandar/error:
+    Checking arena-bevy v0.1.0 (C:\proyectos\proyectos\motorGame)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.14s
+
+Codigo de salida: 0

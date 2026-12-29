@@ -1,0 +1,61 @@
+2026-12-29T18:31:53.507502Z  INFO bevy_diagnostic::system_information_diagnostics_plugin::internal: SystemInfo { os: "Windows 11 Pro", kernel: "26300", cpu: "AMD Ryzen 7 5700X 8-Core Processor", core_count: "8", memory: "31.9 GiB" }
+2026-12-29T18:31:53.874874Z  INFO bevy_render::renderer: AdapterInfo { name: "NVIDIA GeForce RTX 4060", vendor: 4318, device: 10370, device_type: DiscreteGpu, device_pci_bus_id: "0000:0b:00.0", driver: "NVIDIA", driver_info: "610.88", backend: Vulkan, subgroup_min_size: 32, subgroup_max_size: 32, transient_saves_memory: Some(false), limit_bucket: None }
+2026-12-29T18:31:54.070626Z  INFO bevy_pbr::cluster: GPU clustering is supported on this device.
+2026-12-29T18:31:54.070678Z  INFO bevy_render::batching::gpu_preprocessing: GPU preprocessing is fully supported on this device.
+2026-12-29T18:31:54.071401Z  INFO bevy_winit::system: Creating new window Arena Bevy · Tranche 10 (84v0)
+2026-12-29T18:31:54.108632Z  INFO arena_bevy::audio: Audio: musica en bucle (volumen 0.18) y SFX de disparo e impacto preparados
+2026-12-29T18:31:54.108659Z  INFO arena_bevy::audio: Audio de plataformas: salto, moneda y meta preparados
+2026-12-29T18:31:54.108670Z  INFO arena_bevy::inicio: Configuracion cargada: C:\proyectos\proyectos\motorGame\dist\arena-bevy-windows\assets\datos\partidas.toml | version 1 | 7 oleadas | oleada 1: 20 enemigos | max activos 240
+2026-12-29T18:31:54.108675Z  INFO arena_bevy::inicio: Sprites: jugador=sprites/jugador.png | enemigo=sprites/enemigo.png | proyectil=sprites/proyectil.png | particula=sprites/particula.png
+2026-12-29T18:31:54.108679Z  INFO arena_bevy::inicio: Arena Bevy · Tranche 10 · menu listo | record 777 | archivo C:\proyectos\proyectos\motorGame\evidencia\tranche10\release\record_arena.json
+2026-12-29T18:31:55.116040Z  INFO arena_bevy::hud: FPS: 48.8 | estado=menu | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=777 | particulas=0
+2026-12-29T18:31:55.949117Z  INFO arena_bevy::modelo_jugador: Modelo glTF del jugador: cargando modelos/knight.glb
+2026-12-29T18:31:55.949294Z  INFO arena_bevy::plataformas3d: Plataformas 3D iniciadas: 6 bloques, 5 monedas, meta en (590, -208, -20)
+2026-12-29T18:31:55.988128Z  INFO arena_bevy::modelo_jugador: Modelo glTF del jugador cargado: 76 animaciones en el archivo; conectando Idle, Running_A y Jump_Idle
+2026-12-29T18:31:56.002202Z  INFO arena_bevy::modelo_jugador: Modelo glTF del jugador listo: Idle/Running_A/Jump_Idle conectadas
+2026-12-29T18:31:56.116726Z  INFO arena_bevy::hud: FPS: 60.0 | estado=plataformas3d | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=777 | particulas=0
+2026-12-29T18:31:57.133652Z  INFO arena_bevy::hud: FPS: 60.0 | estado=plataformas3d | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=777 | particulas=0
+2026-12-29T18:31:58.150143Z  INFO arena_bevy::hud: FPS: 60.0 | estado=plataformas3d | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=777 | particulas=0
+2026-12-29T18:31:58.250223Z  INFO arena_bevy::plataformas3d: Moneda de plataformas 3D recogida: 1/5
+2026-12-29T18:31:58.467147Z  INFO arena_bevy::plataformas3d: Moneda de plataformas 3D recogida: 2/5
+2026-12-29T18:31:59.117806Z  INFO arena_bevy::plataformas3d: Moneda de plataformas 3D recogida: 3/5
+2026-12-29T18:31:59.150507Z  INFO arena_bevy::hud: FPS: 60.0 | estado=plataformas3d | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=777 | particulas=0
+2026-12-29T18:31:59.798597Z  INFO arena_bevy::plataformas3d: Moneda de plataformas 3D recogida: 4/5
+2026-12-29T18:32:00.150922Z  INFO arena_bevy::hud: FPS: 60.0 | estado=plataformas3d | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=777 | particulas=0
+2026-12-29T18:32:00.617571Z  INFO arena_bevy::plataformas3d: Moneda de plataformas 3D recogida: 5/5
+2026-12-29T18:32:01.151294Z  INFO arena_bevy::hud: FPS: 60.0 | estado=plataformas3d | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=777 | particulas=0
+2026-12-29T18:32:01.636519Z  INFO arena_bevy::record: Record de plataformas 3D guardado: 5702 ms en C:\proyectos\proyectos\motorGame\evidencia\tranche10\release\record_plataformas_3d.json
+2026-12-29T18:32:01.636572Z  INFO arena_bevy::plataformas3d: Plataformas 3D completadas: tiempo 5.70 s (5702 ms), monedas 5/5, nuevo record: true
+2026-12-29T18:32:02.167321Z  INFO arena_bevy::hud: FPS: 60.0 | estado=fin_plataformas3d | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=777 | particulas=0
+2026-12-29T18:32:03.183173Z  INFO arena_bevy::hud: FPS: 60.0 | estado=menu | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=777 | particulas=0
+2026-12-29T18:32:03.633558Z  INFO arena_bevy::plataformas3d: Plataformas 3D iniciadas: 6 bloques, 5 monedas, meta en (590, -208, -20)
+2026-12-29T18:32:03.650671Z  INFO arena_bevy::modelo_jugador: Modelo glTF del jugador listo: Idle/Running_A/Jump_Idle conectadas
+2026-12-29T18:32:04.184578Z  INFO arena_bevy::hud: FPS: 59.9 | estado=plataformas3d | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=777 | particulas=0
+2026-12-29T18:32:05.200864Z  INFO arena_bevy::hud: FPS: 60.0 | estado=plataformas3d | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=777 | particulas=0
+2026-12-29T18:32:06.217415Z  INFO arena_bevy::hud: FPS: 60.0 | estado=plataformas3d | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=777 | particulas=0
+2026-12-29T18:32:07.248522Z  INFO arena_bevy::hud: FPS: 60.0 | estado=plataformas3d | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=777 | particulas=0
+2026-12-29T18:32:08.250567Z  INFO arena_bevy::hud: FPS: 60.0 | estado=pausa_plataformas3d | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=777 | particulas=0
+2026-12-29T18:32:09.267092Z  INFO arena_bevy::hud: FPS: 60.0 | estado=pausa_plataformas3d | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=777 | particulas=0
+2026-12-29T18:32:10.267660Z  INFO arena_bevy::hud: FPS: 60.0 | estado=pausa_plataformas3d | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=777 | particulas=0
+2026-12-29T18:32:10.916390Z  INFO arena_bevy::plataformas3d: Plataformas 3D iniciadas: 6 bloques, 5 monedas, meta en (590, -208, -20)
+2026-12-29T18:32:10.933199Z  INFO arena_bevy::modelo_jugador: Modelo glTF del jugador listo: Idle/Running_A/Jump_Idle conectadas
+2026-12-29T18:32:11.284388Z  INFO arena_bevy::hud: FPS: 60.0 | estado=plataformas3d | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=777 | particulas=0
+2026-12-29T18:32:11.852079Z  INFO arena_bevy::plataformas3d: Plataformas 3D: caida; reaparicion en el inicio
+2026-12-29T18:32:12.285671Z  INFO arena_bevy::hud: FPS: 59.9 | estado=plataformas3d | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=777 | particulas=0
+2026-12-29T18:32:12.369602Z  INFO arena_bevy::plataformas3d: Plataformas 3D: caida; reaparicion en el inicio
+2026-12-29T18:32:12.853024Z  INFO arena_bevy::plataformas3d: Moneda de plataformas 3D recogida: 1/5
+2026-12-29T18:32:13.070049Z  INFO arena_bevy::plataformas3d: Moneda de plataformas 3D recogida: 2/5
+2026-12-29T18:32:13.285868Z  INFO arena_bevy::hud: FPS: 60.0 | estado=plataformas3d | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=777 | particulas=0
+2026-12-29T18:32:13.719077Z  INFO arena_bevy::plataformas3d: Moneda de plataformas 3D recogida: 3/5
+2026-12-29T18:32:14.286063Z  INFO arena_bevy::hud: FPS: 60.0 | estado=plataformas3d | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=777 | particulas=0
+2026-12-29T18:32:14.386429Z  INFO arena_bevy::plataformas3d: Moneda de plataformas 3D recogida: 4/5
+2026-12-29T18:32:15.218833Z  INFO arena_bevy::plataformas3d: Moneda de plataformas 3D recogida: 5/5
+2026-12-29T18:32:15.316972Z  INFO arena_bevy::hud: FPS: 60.0 | estado=plataformas3d | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=777 | particulas=0
+2026-12-29T18:32:16.224107Z  INFO arena_bevy::record: Record de plataformas 3D guardado: 5320 ms en C:\proyectos\proyectos\motorGame\evidencia\tranche10\release\record_plataformas_3d.json
+2026-12-29T18:32:16.224124Z  INFO arena_bevy::plataformas3d: Plataformas 3D completadas: tiempo 5.32 s (5320 ms), monedas 5/5, nuevo record: true
+2026-12-29T18:32:16.302860Z  INFO arena_bevy::hud: FPS: 60.0 | estado=fin_plataformas3d | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=777 | particulas=0
+2026-12-29T18:32:16.952069Z  INFO arena_bevy::plataformas3d: Plataformas 3D iniciadas: 6 bloques, 5 monedas, meta en (590, -208, -20)
+2026-12-29T18:32:16.969335Z  INFO arena_bevy::modelo_jugador: Modelo glTF del jugador listo: Idle/Running_A/Jump_Idle conectadas
+2026-12-29T18:32:17.318843Z  INFO arena_bevy::hud: FPS: 60.0 | estado=pausa_plataformas3d | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=777 | particulas=0
+2026-12-29T18:32:17.518158Z  INFO bevy_window::system: No windows are open, exiting
+2026-12-29T18:32:17.518197Z  INFO bevy_winit::system: Closing window 84v0

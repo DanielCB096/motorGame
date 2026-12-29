@@ -1,0 +1,8 @@
+﻿Comando: python tools/empaquetar_windows.py
+Salida estandar/error:
+Paquete: C:\proyectos\proyectos\motorGame\dist\arena-bevy-windows
+ZIP:     C:\proyectos\proyectos\motorGame\dist\arena-bevy-windows.zip (47.12 MiB)
+EXE:     188.40 MiB
+Archivos: 15 + SHA256SUMS.txt; 4.95 s
+
+Codigo de salida: 0

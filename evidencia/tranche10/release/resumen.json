@@ -1,0 +1,385 @@
+{
+  "exe": "C:\\proyectos\\proyectos\\motorGame\\dist\\arena-bevy-windows\\arena-bevy.exe",
+  "exe_sha256": "35dcdd3acdb0cfab0944c86f4154987c54f0cb37a858b9c6dc34f268d1271ab8",
+  "usa_cargo_manifest_dir": false,
+  "cwd": "C:\\proyectos\\proyectos\\motorGame\\dist\\arena-bevy-windows",
+  "entrada": "mensajes Win32 dirigidos a la ventana; teclado, ratón y botones UI",
+  "captura": "PrintWindow (PW_RENDERFULLCONTENT) sobre el área cliente",
+  "record_arena_centinela": 777,
+  "record_2d_centinela": 4321,
+  "menu_inicial": {
+    "record_arena": 777,
+    "titulo": "Arena Bevy · Tranche 10 · MENU · RECORD 777 · 49 FPS"
+  },
+  "titulo_nivel_inicio": "Arena Bevy · Tranche 10 · PLATAFORMAS 3D · 49 FPS",
+  "modelo_gltf_listo_log": true,
+  "x_jugador_inicio_px": 301.0,
+  "x_jugador_inicio_esperado_px": 300.2,
+  "fin_1": "Arena Bevy · Tranche 10 · NIVEL 3D COMPLETADO · 00:05.7 · 5/5 monedas · MEJOR 00:05.7",
+  "fin_1_5_de_5": true,
+  "gif_plataformas3d": true,
+  "gif_fotogramas": 14,
+  "record_3d_tras_1": {
+    "version": 1,
+    "record": 5702
+  },
+  "menu_tras_fin": "Arena Bevy · Tranche 10 · MENU · RECORD 777 · 60 FPS",
+  "menu_conserva_record_arena": true,
+  "titulo_pausa": "Arena Bevy · Tranche 10 · PAUSA PLATAFORMAS 3D · 60 FPS",
+  "caja_hud_pausa": [
+    0,
+    0,
+    1280,
+    101
+  ],
+  "diferencia_hud_pausa_pct": 0.0,
+  "pausa_plataformas3d_congela": true,
+  "boton_reanudar_3d_ok": true,
+  "boton_volver_menu_pausa_3d_ok": true,
+  "menu_tras_boton_pausa_3d": "Arena Bevy · Tranche 10 · MENU · RECORD 777 · 60 FPS",
+  "caida_3d_reaparece_e2e": true,
+  "fin_2_rapido": "Arena Bevy · Tranche 10 · NIVEL 3D COMPLETADO · 00:05.3 · 5/5 monedas · MEJOR 00:05.3",
+  "record_3d_final": {
+    "version": 1,
+    "record": 5320
+  },
+  "reintento_r_ok": true,
+  "menu_tras_pausa_con_m": "Arena Bevy · Tranche 10 · MENU · RECORD 777 · 60 FPS",
+  "cierre_forzado": false,
+  "codigo_salida": 0,
+  "registros": [
+    {
+      "fps": 48.8,
+      "estado": "menu",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 777,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "plataformas3d",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 777,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "plataformas3d",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 777,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "plataformas3d",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 777,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "plataformas3d",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 777,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "plataformas3d",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 777,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "plataformas3d",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 777,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "fin_plataformas3d",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 777,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "menu",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 777,
+      "particulas": 0
+    },
+    {
+      "fps": 59.9,
+      "estado": "plataformas3d",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 777,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "plataformas3d",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 777,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "plataformas3d",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 777,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "plataformas3d",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 777,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "pausa_plataformas3d",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 777,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "pausa_plataformas3d",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 777,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "pausa_plataformas3d",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 777,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "plataformas3d",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 777,
+      "particulas": 0
+    },
+    {
+      "fps": 59.9,
+      "estado": "plataformas3d",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 777,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "plataformas3d",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 777,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "plataformas3d",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 777,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "plataformas3d",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 777,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "fin_plataformas3d",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 777,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "pausa_plataformas3d",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 777,
+      "particulas": 0
+    }
+  ],
+  "fps": {
+    "menu": {
+      "muestras": 2,
+      "min": 48.8,
+      "max": 60.0,
+      "media": 54.4
+    },
+    "plataformas3d": {
+      "muestras": 15,
+      "min": 59.9,
+      "max": 60.0,
+      "media": 60.0
+    },
+    "pausa_plataformas3d": {
+      "muestras": 4,
+      "min": 60.0,
+      "max": 60.0,
+      "media": 60.0
+    },
+    "fin_plataformas3d": {
+      "muestras": 2,
+      "min": 60.0,
+      "max": 60.0,
+      "media": 60.0
+    }
+  },
+  "errores_log": [],
+  "avisos_log": [],
+  "monedas_recogidas_log": 10,
+  "caidas_reapariciones_log": 2,
+  "inicios_3d": [
+    {
+      "bloques": 6,
+      "monedas": 5
+    },
+    {
+      "bloques": 6,
+      "monedas": 5
+    },
+    {
+      "bloques": 6,
+      "monedas": 5
+    },
+    {
+      "bloques": 6,
+      "monedas": 5
+    }
+  ],
+  "finalizaciones": [
+    {
+      "ms": 5702,
+      "monedas": 5,
+      "total_monedas": 5,
+      "nuevo_record": true
+    },
+    {
+      "ms": 5320,
+      "monedas": 5,
+      "total_monedas": 5,
+      "nuevo_record": true
+    }
+  ],
+  "modelo_gltf_cargado": [
+    {
+      "animaciones": 76
+    }
+  ],
+  "duracion_total_s": 24.3,
+  "record_plataformas3d_archivo": {
+    "version": 1,
+    "record": 5320
+  },
+  "record_arena_archivo": {
+    "version": 1,
+    "record": 777
+  },
+  "record_plataformas2d_archivo": {
+    "version": 1,
+    "record": 4321
+  }
+}

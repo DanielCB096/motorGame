@@ -1,4 +1,4 @@
-//! Arena Bevy — Tranche 9 · arena 2D/3D y plataformas 2D/3D.
+//! Arena Bevy — Tranche 10 · arena 2D/3D y plataformas 2D/3D.
 //!
 //! Este archivo solo declara los módulos y registra plugins, recursos, estados y
 //! sistemas. La lógica de juego vive en `config`, `comun`, `arena2d`, `arena3d`,
@@ -12,6 +12,7 @@ mod comun;
 mod config;
 mod hud;
 mod inicio;
+mod modelo_jugador;
 mod mundo3d;
 mod plataformas;
 mod plataformas3d;
@@ -40,6 +41,10 @@ use crate::hud::{
     al_activar_boton, controlar_entrada, mostrar_fps,
 };
 use crate::inicio::{iniciar, limpiar_partida, plugin_assets};
+use crate::modelo_jugador::{
+    RecursosModeloJugador, animar_jugador_modelo, configurar_animaciones_modelo,
+    construir_grafo_modelo_jugador, pausar_animaciones_modelo, preparar_carga_modelo_jugador,
+};
 use crate::plataformas::{
     comprobar_meta_plataformas, iniciar_plataformas, mover_jugador_plataformas,
     recoger_monedas_plataformas,
@@ -47,7 +52,7 @@ use crate::plataformas::{
 use crate::plataformas_comun::{ProgresoPlataformas, actualizar_tiempo_plataformas};
 use crate::plataformas3d::{
     comprobar_meta_plataformas3d, iniciar_plataformas3d, mover_jugador_plataformas3d,
-    recoger_monedas_plataformas3d,
+    orientar_jugador_plataformas3d, recoger_monedas_plataformas3d,
 };
 use crate::record::{Record, RecordPlataformas, RecordPlataformas3d, guardar_record_si_toca};
 
@@ -63,6 +68,7 @@ fn main() {
         .init_resource::<RecordPlataformas>()
         .init_resource::<RecordPlataformas3d>()
         .init_resource::<ProgresoPlataformas>()
+        .init_resource::<RecursosModeloJugador>()
         .init_resource::<SaludJugador>()
         .init_resource::<Puntaje>()
         .init_resource::<Oleada>()
@@ -73,7 +79,7 @@ fn main() {
             DefaultPlugins
                 .set(WindowPlugin {
                     primary_window: Some(Window {
-                        title: "Arena Bevy · Tranche 9".into(),
+                        title: "Arena Bevy · Tranche 10".into(),
                         resolution: (ANCHO_VENTANA, ALTO_VENTANA).into(),
                         ..default()
                     }),
@@ -107,7 +113,12 @@ fn main() {
         )
         .add_systems(
             OnEnter(EstadoJuego::Plataformas3d),
-            (iniciar_plataformas3d, activar_camara_3d).chain(),
+            (
+                preparar_carga_modelo_jugador,
+                iniciar_plataformas3d,
+                activar_camara_3d,
+            )
+                .chain(),
         )
         .add_systems(Update, controlar_entrada.in_set(FaseUpdate::Entrada))
         .add_systems(
@@ -162,13 +173,24 @@ fn main() {
             (
                 actualizar_tiempo_plataformas,
                 mover_jugador_plataformas3d,
+                orientar_jugador_plataformas3d,
                 recoger_monedas_plataformas3d,
                 comprobar_meta_plataformas3d,
+                animar_jugador_modelo,
             )
                 .chain()
                 .run_if(in_state(EstadoJuego::Plataformas3d))
                 .run_if(partida_sin_pausa)
                 .in_set(FaseUpdate::Simulacion),
+        )
+        .add_systems(
+            Update,
+            (
+                construir_grafo_modelo_jugador,
+                configurar_animaciones_modelo,
+                pausar_animaciones_modelo,
+            )
+                .chain(),
         )
         .add_systems(
             Update,

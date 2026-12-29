@@ -7,6 +7,10 @@ use bevy::prelude::*;
 use crate::audio::{RecursosAudio, reproducir_meta, reproducir_moneda, reproducir_salto};
 use crate::comun::{EstadoJuego, Pausa, ZONA_MUERTA_MANDO};
 use crate::config::{ConfigCaja3d, ConfigJuego, ConfigPlataformas3d};
+use crate::modelo_jugador::{
+    MIRADA_BASE_MODELO, MODELO_JUGADOR_GLTF, RecursosModeloJugador, al_instanciar_modelo_jugador,
+    transform_modelo_jugador,
+};
 use crate::mundo3d::{ESCALA_3D, agregar_iluminacion, crear_cubo};
 use crate::plataformas_comun::{
     CajaFisica, CuerpoFisico, ProgresoPlataformas, RADIO_MONEDA, aplicar_salto, debe_reaparecer,
@@ -27,6 +31,9 @@ pub(crate) struct MonedaPlataforma3d {
 pub(crate) struct CuerpoJugador3d {
     pub(crate) cuerpo: CuerpoFisico,
 }
+
+#[derive(Component)]
+pub(crate) struct PivoteJugador3d;
 
 fn desplazamiento_y(cfg: &ConfigPlataformas3d) -> f32 {
     -(cfg.suelo.y + cfg.suelo.alto * 0.5)
@@ -88,8 +95,10 @@ fn crear_caja_visual(
 #[allow(clippy::too_many_arguments)]
 pub(crate) fn iniciar_plataformas3d(
     mut commands: Commands,
+    activos: Res<AssetServer>,
     config: Res<ConfigJuego>,
     antiguas: Query<Entity, With<EntidadPlataformas3d>>,
+    modelo: Res<RecursosModeloJugador>,
     mut meshes: ResMut<Assets<Mesh>>,
     mut materiales: ResMut<Assets<StandardMaterial>>,
     mut progreso: ResMut<ProgresoPlataformas>,
@@ -216,18 +225,43 @@ pub(crate) fn iniciar_plataformas3d(
         .spawn((
             EntidadPlataformas3d,
             CuerpoJugador3d { cuerpo },
-            Mesh3d(cubo.clone()),
-            MeshMaterial3d(material_jugador),
-            Transform::from_translation(a_mundo(logica_inicio, desplazamiento)).with_scale(
-                tamano_mundo(cfg.ancho_jugador, cfg.alto_jugador, cfg.fondo_jugador),
-            ),
+            Transform::from_translation(a_mundo(logica_inicio, desplazamiento)),
+            Visibility::default(),
         ))
         .with_children(|padre| {
-            padre.spawn((
-                Mesh3d(cubo.clone()),
-                MeshMaterial3d(material_visor),
-                Transform::from_xyz(0.0, 0.20, 0.505).with_scale(Vec3::new(0.62, 0.16, 0.035)),
-            ));
+            padre
+                .spawn((PivoteJugador3d, Transform::IDENTITY, Visibility::default()))
+                .with_children(|pivote| {
+                    if modelo.habilitado {
+                        pivote
+                            .spawn((
+                                WorldAssetRoot(activos.load(
+                                    GltfAssetLabel::Scene(0).from_asset(MODELO_JUGADOR_GLTF),
+                                )),
+                                transform_modelo_jugador(cfg.alto_jugador),
+                            ))
+                            .observe(al_instanciar_modelo_jugador);
+                    } else {
+                        pivote
+                            .spawn((
+                                Mesh3d(cubo.clone()),
+                                MeshMaterial3d(material_jugador),
+                                Transform::from_scale(tamano_mundo(
+                                    cfg.ancho_jugador,
+                                    cfg.alto_jugador,
+                                    cfg.fondo_jugador,
+                                )),
+                            ))
+                            .with_children(|visual| {
+                                visual.spawn((
+                                    Mesh3d(cubo.clone()),
+                                    MeshMaterial3d(material_visor),
+                                    Transform::from_xyz(0.0, 0.20, 0.505)
+                                        .with_scale(Vec3::new(0.62, 0.16, 0.035)),
+                                ));
+                            });
+                    }
+                });
         });
 
     agregar_iluminacion(&mut commands, EntidadPlataformas3d);
@@ -295,6 +329,18 @@ pub(crate) fn mover_jugador_plataformas3d(
     }
     let posicion = cuerpo.posicion;
     jugador.0.translation = a_mundo(posicion, desplazamiento_y(cfg));
+}
+
+/// El pivote visual gira sin tocar la caja de colisión ni la física.
+pub(crate) fn orientar_jugador_plataformas3d(
+    cuerpo: Single<&CuerpoJugador3d>,
+    mut pivote: Single<&mut Transform, With<PivoteJugador3d>>,
+) {
+    let direccion = Vec2::new(cuerpo.cuerpo.velocidad.x, cuerpo.cuerpo.velocidad.z);
+    if direccion.length_squared() > 1.0 {
+        let angulo = direccion.x.atan2(direccion.y) + MIRADA_BASE_MODELO;
+        pivote.rotation = Quat::from_rotation_y(angulo);
+    }
 }
 
 pub(crate) fn recoger_monedas_plataformas3d(

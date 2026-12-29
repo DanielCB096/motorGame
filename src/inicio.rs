@@ -111,7 +111,7 @@ pub(crate) fn iniciar(
         config.datos.sprites.particula
     );
     info!(
-        "Arena Bevy · Tranche 9 · menu listo | record {} | archivo {}",
+        "Arena Bevy · Tranche 10 · menu listo | record {} | archivo {}",
         record.maximo,
         record.ruta.display()
     );

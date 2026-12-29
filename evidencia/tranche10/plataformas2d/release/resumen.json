@@ -1,0 +1,404 @@
+{
+  "exe": "C:\\proyectos\\proyectos\\motorGame\\dist\\arena-bevy-windows\\arena-bevy.exe",
+  "exe_sha256": "35dcdd3acdb0cfab0944c86f4154987c54f0cb37a858b9c6dc34f268d1271ab8",
+  "usa_cargo_manifest_dir": false,
+  "cwd": "C:\\proyectos\\proyectos\\motorGame\\dist\\arena-bevy-windows",
+  "entrada": "mensajes Win32 dirigidos a la ventana; teclado, ratón y botones UI",
+  "captura": "PrintWindow (PW_RENDERFULLCONTENT) sobre el área cliente",
+  "record_arena_centinela": 777,
+  "menu_inicial": {
+    "record_arena": 777,
+    "titulo": "Arena Bevy · Tranche 10 · MENU · RECORD 777 · 47 FPS"
+  },
+  "titulo_nivel_inicio": "Arena Bevy · Tranche 10 · PLATAFORMAS · 47 FPS",
+  "fin_1": "Arena Bevy · Tranche 10 · NIVEL COMPLETADO · 00:06.0 · 5/5 monedas · MEJOR 00:06.0",
+  "fin_1_5_de_5": true,
+  "gif_plataformas": true,
+  "gif_fotogramas": 25,
+  "record_plataformas_tras_1": {
+    "version": 1,
+    "record": 6035
+  },
+  "record_arena_intacto_tras_1": true,
+  "reintento_boton_fin_ok": true,
+  "titulo_tras_reintento": "Arena Bevy · Tranche 10 · PLATAFORMAS · 60 FPS",
+  "titulo_pausa": "Arena Bevy · Tranche 10 · PAUSA PLATAFORMAS · 60 FPS",
+  "caja_hud_pausa": [
+    0,
+    0,
+    1280,
+    101
+  ],
+  "diferencia_hud_pausa_pct": 0.0,
+  "pausa_plataformas_congela": true,
+  "reanudar_plataformas_con_p": true,
+  "fin_2": "Arena Bevy · Tranche 10 · NIVEL COMPLETADO · 00:05.9 · 5/5 monedas · MEJOR 00:05.9",
+  "fin_2_5_de_5": true,
+  "record_plataformas_tras_2": {
+    "version": 1,
+    "record": 5984
+  },
+  "reintento_r_ok": true,
+  "caida_reaparece_e2e": true,
+  "fin_3_rapido": "Arena Bevy · Tranche 10 · NIVEL COMPLETADO · 00:05.2 · 5/5 monedas · MEJOR 00:05.2",
+  "record_plataformas_final": {
+    "version": 1,
+    "record": 5266
+  },
+  "menu_tras_fin": "Arena Bevy · Tranche 10 · MENU · RECORD 777 · 60 FPS",
+  "menu_conserva_record_arena": true,
+  "record_arena_final": 777,
+  "boton_reanudar_plataformas_ok": true,
+  "boton_volver_menu_pausa_plataformas_ok": true,
+  "menu_tras_boton_pausa": "Arena Bevy · Tranche 10 · MENU · RECORD 777 · 60 FPS",
+  "menu_tras_pausa_con_m": "Arena Bevy · Tranche 10 · MENU · RECORD 777 · 60 FPS",
+  "cierre_forzado": false,
+  "codigo_salida": 0,
+  "registros": [
+    {
+      "fps": 47.5,
+      "estado": "menu",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 777,
+      "particulas": 0
+    },
+    {
+      "fps": 60.1,
+      "estado": "plataformas",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 777,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "plataformas",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 777,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "plataformas",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 777,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "plataformas",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 777,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "plataformas",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 777,
+      "particulas": 0
+    },
+    {
+      "fps": 59.8,
+      "estado": "plataformas",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 777,
+      "particulas": 0
+    },
+    {
+      "fps": 60.2,
+      "estado": "fin_plataformas",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 777,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "fin_plataformas",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 777,
+      "particulas": 0
+    },
+    {
+      "fps": 59.9,
+      "estado": "pausa_plataformas",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 777,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "pausa_plataformas",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 777,
+      "particulas": 0
+    },
+    {
+      "fps": 60.1,
+      "estado": "plataformas",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 777,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "plataformas",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 777,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "plataformas",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 777,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "plataformas",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 777,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "plataformas",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 777,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "fin_plataformas",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 777,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "plataformas",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 777,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "plataformas",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 777,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "plataformas",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 777,
+      "particulas": 0
+    },
+    {
+      "fps": 59.9,
+      "estado": "plataformas",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 777,
+      "particulas": 0
+    },
+    {
+      "fps": 60.1,
+      "estado": "plataformas",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 777,
+      "particulas": 0
+    },
+    {
+      "fps": 60.1,
+      "estado": "fin_plataformas",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 777,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "menu",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 777,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "pausa_plataformas",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 777,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "menu",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 777,
+      "particulas": 0
+    }
+  ],
+  "fps": {
+    "menu": {
+      "muestras": 3,
+      "min": 47.5,
+      "max": 60.0,
+      "media": 55.8
+    },
+    "plataformas": {
+      "muestras": 16,
+      "min": 59.8,
+      "max": 60.1,
+      "media": 60.0
+    },
+    "pausa_plataformas": {
+      "muestras": 3,
+      "min": 59.9,
+      "max": 60.0,
+      "media": 60.0
+    },
+    "fin_plataformas": {
+      "muestras": 4,
+      "min": 60.0,
+      "max": 60.2,
+      "media": 60.1
+    }
+  },
+  "errores_log": [],
+  "avisos_log": [],
+  "monedas_recogidas_log": 15,
+  "caidas_reapariciones_log": 1,
+  "finalizaciones": [
+    {
+      "ms": 6035,
+      "monedas": 5,
+      "total_monedas": 5,
+      "nuevo_record": true
+    },
+    {
+      "ms": 5984,
+      "monedas": 5,
+      "total_monedas": 5,
+      "nuevo_record": true
+    },
+    {
+      "ms": 5266,
+      "monedas": 5,
+      "total_monedas": 5,
+      "nuevo_record": true
+    }
+  ],
+  "duracion_total_s": 27.7,
+  "record_plataformas_archivo": {
+    "version": 1,
+    "record": 5266
+  },
+  "record_arena_archivo": {
+    "version": 1,
+    "record": 777
+  }
+}

@@ -186,7 +186,7 @@ pub(crate) fn crear_interfaz(commands: &mut Commands) {
                 sombra,
             ));
             menu.spawn((
-                Text::new("Tranche 9 - Arena 2D + arena 3D + plataformas 2D/3D"),
+                Text::new("Tranche 10 - Arena 2D + arena 3D + plataformas 2D/3D"),
                 TextFont::from_font_size(24.0),
                 TextColor(Color::srgb(0.60, 0.78, 0.93)),
                 sombra,
@@ -795,27 +795,27 @@ pub(crate) fn mostrar_fps(
     // El título resume el estado (lo usa también la evidencia, sin OCR).
     let titulo = match (*estado.get(), pausa.activa) {
         (EstadoJuego::Menu, _) => format!(
-            "Arena Bevy · Tranche 9 · MENU · RECORD {} · {:.0} FPS",
+            "Arena Bevy · Tranche 10 · MENU · RECORD {} · {:.0} FPS",
             record.maximo, contador.ultimo
         ),
         (EstadoJuego::Jugando, true) => format!(
-            "Arena Bevy · Tranche 9 · PAUSA · O{} E{} · {:.0} FPS",
+            "Arena Bevy · Tranche 10 · PAUSA · O{} E{} · {:.0} FPS",
             oleada.numero, oleada.vivos, contador.ultimo
         ),
         (EstadoJuego::Jugando, false) => format!(
-            "Arena Bevy · Tranche 9 · O{} E{} · {:.0} FPS",
+            "Arena Bevy · Tranche 10 · O{} E{} · {:.0} FPS",
             oleada.numero, oleada.vivos, contador.ultimo
         ),
         (EstadoJuego::Escena3d, true) => format!(
-            "Arena Bevy · Tranche 9 · PAUSA 3D · O{} E{} · {:.0} FPS",
+            "Arena Bevy · Tranche 10 · PAUSA 3D · O{} E{} · {:.0} FPS",
             oleada.numero, oleada.vivos, contador.ultimo
         ),
         (EstadoJuego::Escena3d, false) => format!(
-            "Arena Bevy · Tranche 9 · 3D O{} E{} · {:.0} FPS",
+            "Arena Bevy · Tranche 10 · 3D O{} E{} · {:.0} FPS",
             oleada.numero, oleada.vivos, contador.ultimo
         ),
         (EstadoJuego::Derrota, _) => format!(
-            "Arena Bevy · Tranche 9 · DERROTA · {} pts · RECORD {}{}",
+            "Arena Bevy · Tranche 10 · DERROTA · {} pts · RECORD {}{}",
             puntaje.0,
             record.maximo,
             if record.nuevo_en_partida {
@@ -825,7 +825,7 @@ pub(crate) fn mostrar_fps(
             }
         ),
         (EstadoJuego::Derrota3d, _) => format!(
-            "Arena Bevy · Tranche 9 · DERROTA 3D · {} pts · RECORD {}{}",
+            "Arena Bevy · Tranche 10 · DERROTA 3D · {} pts · RECORD {}{}",
             puntaje.0,
             record.maximo,
             if record.nuevo_en_partida {
@@ -835,30 +835,30 @@ pub(crate) fn mostrar_fps(
             }
         ),
         (EstadoJuego::Plataformas, true) => format!(
-            "Arena Bevy · Tranche 9 · PAUSA PLATAFORMAS · {:.0} FPS",
+            "Arena Bevy · Tranche 10 · PAUSA PLATAFORMAS · {:.0} FPS",
             contador.ultimo
         ),
         (EstadoJuego::Plataformas, false) => format!(
-            "Arena Bevy · Tranche 9 · PLATAFORMAS · {:.0} FPS",
+            "Arena Bevy · Tranche 10 · PLATAFORMAS · {:.0} FPS",
             contador.ultimo
         ),
         (EstadoJuego::FinPlataformas, _) => format!(
-            "Arena Bevy · Tranche 9 · NIVEL COMPLETADO · {} · {}/{} monedas · MEJOR {}",
+            "Arena Bevy · Tranche 10 · NIVEL COMPLETADO · {} · {}/{} monedas · MEJOR {}",
             formatear_tiempo(progreso.tiempo),
             progreso.monedas,
             progreso.total_monedas,
             formatear_tiempo_ms(record_plataformas.mejor_tiempo_ms())
         ),
         (EstadoJuego::Plataformas3d, true) => format!(
-            "Arena Bevy · Tranche 9 · PAUSA PLATAFORMAS 3D · {:.0} FPS",
+            "Arena Bevy · Tranche 10 · PAUSA PLATAFORMAS 3D · {:.0} FPS",
             contador.ultimo
         ),
         (EstadoJuego::Plataformas3d, false) => format!(
-            "Arena Bevy · Tranche 9 · PLATAFORMAS 3D · {:.0} FPS",
+            "Arena Bevy · Tranche 10 · PLATAFORMAS 3D · {:.0} FPS",
             contador.ultimo
         ),
         (EstadoJuego::FinPlataformas3d, _) => format!(
-            "Arena Bevy · Tranche 9 · NIVEL 3D COMPLETADO · {} · {}/{} monedas · MEJOR {}",
+            "Arena Bevy · Tranche 10 · NIVEL 3D COMPLETADO · {} · {}/{} monedas · MEJOR {}",
             formatear_tiempo(progreso.tiempo),
             progreso.monedas,
             progreso.total_monedas,

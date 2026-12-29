@@ -82,6 +82,8 @@ inicio = { x = -430.0, y = -297.0 }
 # z profundidad. La cámara fija inclinada de la arena 3D enfoca todo el nivel.
 # La sección es opcional: si un TOML antiguo no la trae, se usan estos valores.
 [plataformas_3d]
+# Interruptor visual: true usa el Knight glTF; false vuelve al cubo primitivo.
+usar_modelo_gltf = true
 gravedad = 1800.0
 velocidad = 320.0
 velocidad_salto = 620.0

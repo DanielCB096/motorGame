@@ -127,6 +127,8 @@ pub(crate) struct ConfigPunto {
 #[derive(Debug, Clone, PartialEq, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub(crate) struct ConfigPlataformas3d {
+    #[serde(default = "por_defecto_usar_modelo_gltf")]
+    pub(crate) usar_modelo_gltf: bool,
     pub(crate) gravedad: f32,
     pub(crate) velocidad: f32,
     pub(crate) velocidad_salto: f32,
@@ -158,6 +160,9 @@ pub(crate) struct ConfigPunto3d {
     pub(crate) x: f32,
     pub(crate) y: f32,
     pub(crate) z: f32,
+}
+fn por_defecto_usar_modelo_gltf() -> bool {
+    true
 }
 impl Default for ConfigPlataformas {
     fn default() -> Self {
@@ -250,6 +255,7 @@ impl Default for ConfigPlataformas {
 impl Default for ConfigPlataformas3d {
     fn default() -> Self {
         Self {
+            usar_modelo_gltf: true,
             gravedad: 1800.0,
             velocidad: 320.0,
             velocidad_salto: 620.0,

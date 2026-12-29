@@ -1,0 +1,64 @@
+ANTES (commit 8cc8232, Tranche 9):
+  src/arena2d.rs               567 lineas    20153 bytes
+  src/arena3d.rs               724 lineas    25881 bytes
+  src/audio.rs                  85 lineas     2791 bytes
+  src/comun.rs                 254 lineas     7494 bytes
+  src/config.rs                921 lineas    34632 bytes
+  src/hud.rs                   872 lineas    32279 bytes
+  src/inicio.rs                141 lineas     4541 bytes
+  src/main.rs                  187 lineas     6467 bytes
+  src/mundo3d.rs                45 lineas     1630 bytes
+  src/plataformas.rs           408 lineas    13977 bytes
+  src/plataformas3d.rs         492 lineas    16288 bytes
+  src/plataformas_comun.rs     219 lineas     6741 bytes
+  src/record.rs                518 lineas    17991 bytes
+  TOTAL 5433 lineas, 190865 bytes en 13 archivos
+
+DESPUES (Tranche 10):
+  src/arena2d.rs               567 lineas    20153 bytes
+  src/arena3d.rs               724 lineas    25881 bytes
+  src/audio.rs                  85 lineas     2791 bytes
+  src/comun.rs                 254 lineas     7494 bytes
+  src/config.rs                927 lineas    34817 bytes
+  src/hud.rs                   872 lineas    32293 bytes
+  src/inicio.rs                141 lineas     4542 bytes
+  src/main.rs                  209 lineas     7220 bytes
+  src/modelo_jugador.rs        258 lineas     8955 bytes
+  src/mundo3d.rs                45 lineas     1630 bytes
+  src/plataformas.rs           408 lineas    13977 bytes
+  src/plataformas3d.rs         538 lineas    18318 bytes
+  src/plataformas_comun.rs     219 lineas     6741 bytes
+  src/record.rs                518 lineas    17991 bytes
+  TOTAL 5765 lineas, 202803 bytes en 14 archivos
+
+DELTA (T10 - T9):
+  src/arena2d.rs                +0 lineas        +0 bytes
+  src/arena3d.rs                +0 lineas        +0 bytes
+  src/audio.rs                  +0 lineas        +0 bytes
+  src/comun.rs                  +0 lineas        +0 bytes
+  src/config.rs                 +6 lineas      +185 bytes
+  src/hud.rs                    +0 lineas       +14 bytes
+  src/inicio.rs                 +0 lineas        +1 bytes
+  src/main.rs                  +22 lineas      +753 bytes
+  src/modelo_jugador.rs       +258 lineas     +8955 bytes
+  src/mundo3d.rs                +0 lineas        +0 bytes
+  src/plataformas.rs            +0 lineas        +0 bytes
+  src/plataformas3d.rs         +46 lineas     +2030 bytes
+  src/plataformas_comun.rs      +0 lineas        +0 bytes
+  src/record.rs                 +0 lineas        +0 bytes
+  TOTAL +332 lineas, +11938 bytes
+
+ASSETS NUEVOS (Tranche 10):
+  assets/modelos/knight.glb      3659532 bytes
+  assets/modelos/LICENCIA.md        2004 bytes
+  TOTAL 3661536 bytes (3.49 MiB), por debajo de 5 MiB
+  assets/datos/partidas.toml        +2 lineas (comentario + usar_modelo_gltf = true)
+
+COMPARTIDO / CAMBIOS:
+  modelo_jugador.rs = 258 lineas / 8955 bytes (nuevo; carga perezosa, grafo y animaciones del jugador).
+  plataformas3d.rs  = 538 lineas (+46): pivote visual separado de la fisica, orientacion y 4 pruebas previas conservadas.
+  config.rs         = 927 lineas (+6): interruptor usar_modelo_gltf con default true.
+  hud.rs / inicio.rs / main.rs / wasm/index.html: etiqueta visible Tranche 10; main.rs +22 lineas por el registro del modulo y sus sistemas.
+  arena2d.rs, arena3d.rs, audio.rs, comun.rs, mundo3d.rs, plataformas.rs, plataformas_comun.rs y record.rs sin cambios de codigo (0 lineas).
+  Cargo.toml y Cargo.lock sin cambios.
+  Extraidas a src/comun.rs: 0 lineas.

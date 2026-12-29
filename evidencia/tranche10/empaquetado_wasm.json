@@ -1,0 +1,89 @@
+{
+  "wasm_bindgen": "C:\\proyectos\\proyectos\\motorGame\\.t\\tools\\wasm-bindgen\\wasm-bindgen-0.2.131-x86_64-pc-windows-msvc\\wasm-bindgen.exe",
+  "wasm_bindgen_version": "0.2.131",
+  "wasm_original_bytes": 121266139,
+  "carpeta": "C:\\proyectos\\proyectos\\motorGame\\dist\\arena-bevy-wasm",
+  "archivos": [
+    {
+      "ruta": "arena_bevy.js",
+      "bytes": 118691,
+      "sha256": "2aca10eabe283edc2d0e2bf9d676ae4ae42cdb460ced576f0c988aad55dab209"
+    },
+    {
+      "ruta": "arena_bevy_bg.wasm",
+      "bytes": 128400147,
+      "sha256": "d90cf134666219197a3ba8843f59d7882f9d27b0f9d17a0dfba9d965f8adb2ff"
+    },
+    {
+      "ruta": "assets/audio/disparo.ogg",
+      "bytes": 5020,
+      "sha256": "05aea247bd52a2dd5c138755e72a51c32be5e6b0515080801b4b5de57490878e"
+    },
+    {
+      "ruta": "assets/audio/impacto.ogg",
+      "bytes": 5694,
+      "sha256": "b85d49457e6198ecb101f521e9c123a80491afb0422d271da090a03e0ba19bf6"
+    },
+    {
+      "ruta": "assets/audio/meta.ogg",
+      "bytes": 8784,
+      "sha256": "1d620e35494784bcb42ea876301903d47757c28ae97e4a020ef50ec7cd1336e5"
+    },
+    {
+      "ruta": "assets/audio/moneda.ogg",
+      "bytes": 5442,
+      "sha256": "147b8695d106b70b5d8d3f636c5e1563390884746df37e8b43c75537a97f3598"
+    },
+    {
+      "ruta": "assets/audio/musica.ogg",
+      "bytes": 70537,
+      "sha256": "23daf59960f6b9ab10fb8f1ef109cc4e98fbd91b2c28df221103e736a8c394e6"
+    },
+    {
+      "ruta": "assets/audio/salto.ogg",
+      "bytes": 4257,
+      "sha256": "1ddb3154735f041394d2e7db8bf7d356a58943e08f7abf207a4f3eb9eb4c7d7a"
+    },
+    {
+      "ruta": "assets/datos/partidas.toml",
+      "bytes": 4602,
+      "sha256": "85564e37129687c08380a6ca5b804fd2d4f6b62b696826fd3d6fd0fbf3bd5a43"
+    },
+    {
+      "ruta": "assets/modelos/LICENCIA.md",
+      "bytes": 2004,
+      "sha256": "a41228eacfda11cb85e84ea66e3faa04f5ff126af73744c2b973aa79c66f61d5"
+    },
+    {
+      "ruta": "assets/modelos/knight.glb",
+      "bytes": 3659532,
+      "sha256": "60428e3abc09ba83e595d256e3af8c5c976b46cdae599f0802fc82b4a3445168"
+    },
+    {
+      "ruta": "assets/sprites/enemigo.png",
+      "bytes": 322,
+      "sha256": "eb6dc1d31ce91a21421e3f8d9670fa70554879e2408dc4c356ef74e4b39cab0a"
+    },
+    {
+      "ruta": "assets/sprites/jugador.png",
+      "bytes": 863,
+      "sha256": "05536f64002bad3401a847a90cf3dfd88f03b477ae890d07554e663a7b20f1c9"
+    },
+    {
+      "ruta": "assets/sprites/particula.png",
+      "bytes": 115,
+      "sha256": "48d5937b1b5889e2a8ec93bc4ce4f61f3d69032b862206410dbda411bbfe5668"
+    },
+    {
+      "ruta": "assets/sprites/proyectil.png",
+      "bytes": 162,
+      "sha256": "206610f1b829ecc36cbc9df5f7077ed965e1eb91f2d8432d5eebb6f88debfa1c"
+    },
+    {
+      "ruta": "index.html",
+      "bytes": 1930,
+      "sha256": "0dbad2294bda2caad6a254d0cea4a2646067590c3e5d746611a5201afcc1055c"
+    }
+  ],
+  "duracion_s": 3.3
+}

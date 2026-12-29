@@ -1,0 +1,23 @@
+﻿Comando: python tools/empaquetar_wasm.py
+Salida estandar/error:
+Sitio Wasm: C:\proyectos\proyectos\motorGame\dist\arena-bevy-wasm
+  arena_bevy.js: 0.11 MiB
+  arena_bevy_bg.wasm: 122.45 MiB
+  assets/audio/disparo.ogg: 0.00 MiB
+  assets/audio/impacto.ogg: 0.01 MiB
+  assets/audio/meta.ogg: 0.01 MiB
+  assets/audio/moneda.ogg: 0.01 MiB
+  assets/audio/musica.ogg: 0.07 MiB
+  assets/audio/salto.ogg: 0.00 MiB
+  assets/datos/partidas.toml: 0.00 MiB
+  assets/modelos/LICENCIA.md: 0.00 MiB
+  assets/modelos/knight.glb: 3.49 MiB
+  assets/sprites/enemigo.png: 0.00 MiB
+  assets/sprites/jugador.png: 0.00 MiB
+  assets/sprites/particula.png: 0.00 MiB
+  assets/sprites/proyectil.png: 0.00 MiB
+  index.html: 0.00 MiB
+wasm sin procesar: 115.65 MiB
+Para probarlo: python -m http.server 8000 --directory dist/arena-bevy-wasm
+
+Codigo de salida: 0
