@@ -1,7 +1,7 @@
 # Continuar el proyecto en otro equipo (Windows)
 
 Guía paso a paso para ponerse a trabajar en `motorGame` desde otro PC con Windows.
-Estado actual: **tranches 1, 2 y 3 terminados y medidos**; el siguiente es el **tranche 4** (no empezar sin indicación de Dani).
+Estado actual: **tranches 1, 2, 3 y 4 terminados y medidos**; el siguiente es el **tranche 5** (no empezar sin indicación de Dani).
 
 Repositorio: <https://github.com/DanielCB096/motorGame>
 
@@ -96,38 +96,39 @@ cargo run
 
 **Qué debe pasar al ejecutar `cargo run`:**
 
-- Se abre una ventana de 1280×720 titulada `Arena Bevy · Tranche 3 · MENU · RECORD 0 · NN FPS` con el menú principal: **JUGAR**, récord actual, controles y ayuda.
+- Se abre una ventana de 1280×720 titulada `Arena Bevy · Tranche 4 · MENU · RECORD 0 · NN FPS` con el menú principal: **JUGAR**, récord actual, controles y ayuda (y un aviso naranja si la configuración o el récord tienen algún problema).
 - `Enter`, `Espacio`, el botón **JUGAR** o el mando (`A`/Sur o `Start`) inician la partida. Fondo azul oscuro, arena rectangular con borde azul, nave dorada en el centro y enemigos rojos (rombos) en el perímetro.
+- Las oleadas, la vida, la velocidad, el daño, el puntaje, las partículas y las rutas de los sprites se leen de `assets/datos/partidas.toml` **al arrancar**. Para cambiar el balance basta editar ese TOML y relanzar, sin recompilar. `ARENA_BEVY_CONFIG_FILE` permite probar otro TOML. Si el archivo falla o tiene valores inválidos, se avisa y se usan los valores por defecto (20 enemigos en la oleada 1, 100 de vida, etc.).
 - `W A S D` o flechas mueven la nave (320 px/s). El ratón apunta y el clic izquierdo mantenido dispara; **Espacio** dispara con apuntado automático al enemigo más cercano.
 - `Esc` o `P` pausan y reanudan (mando: `Start`). En pausa, `M` o el botón **VOLVER AL MENU** vuelven al menú. Debe oírse música en bucle (volumen bajo), disparos e impactos; los enemigos derrotados sueltan partículas naranjas.
 - HUD: `VIDA NNN/100`, `OLEADA N | ENEMIGOS M` y `PUNTOS NNNNNN`. Al morir aparece **DERROTA** con oleada, puntos y récord; si se supera el récord sale **NUEVO RECORD**. `R` o `Enter` (o **REINTENTAR**) reinician la partida; **VOLVER AL MENU** regresa al menú.
 - El récord se guarda en `%LOCALAPPDATA%\ArenaBevy\record.json` (con `.bak` del anterior). Para una prueba aislada puedes redirigirlo: `$env:ARENA_BEVY_RECORD_FILE = "C:\ruta\record_prueba.json"`.
 - En consola se escribe `FPS: NN.N | estado=… | oleada=… | enemigos=… | pico=… | vida=… | puntos=… | record=… | particulas=…` cada segundo y no debe aparecer ningún `ERROR` ni `WARN` en una partida normal.
 
-> **Importante con los assets:** `cargo run` define `CARGO_MANIFEST_DIR` y Bevy encuentra `assets/sprite.png`. Si lanzas `target\debug\arena-bevy.exe` directamente, Bevy busca `assets\` **junto al ejecutable**: copia la carpeta `assets\` al lado del `.exe` o define `$env:BEVY_ASSET_ROOT = (Get-Location).Path`. Sin eso sale `ERROR bevy_asset::server: Path not found: ...\target\debug\assets\sprite.png` y no se ve la nave.
+> **Importante con los assets:** `cargo run` define `CARGO_MANIFEST_DIR` y Bevy encuentra `assets/sprites/`, `assets/audio/` y `assets/datos/partidas.toml`. Si lanzas `target\debug\arena-bevy.exe` directamente, Bevy busca `assets\` **junto al ejecutable**: copia la carpeta `assets\` al lado del `.exe` o define `$env:BEVY_ASSET_ROOT = (Get-Location).Path`. Sin eso sale `ERROR bevy_asset::server: Path not found: ...\assets\sprites\jugador.png` y no se ven los sprites ni se oyen los audios.
 
 Para solo compilar: `cargo build` → `target\debug\arena-bevy.exe`.
 
-## 4. Comprobar que todo va bien (reproducir la evidencia del tranche 3)
+## 4. Comprobar que todo va bien (reproducir la evidencia del tranche 4)
 
 ```powershell
 python -m pip install pillow    # solo la primera vez
 cargo build
-python tools/evidencia_tranche3.py   # flujo completo menú -> partida -> pausa -> derrota -> reinicio -> menú -> relanzar (~37 s)
-cargo test                           # 9 pruebas unitarias
+python tools/evidencia_tranche4.py   # mismo ejecutable con 3 configuraciones + capturas/GIF (~21 s)
+cargo test                           # 15 pruebas unitarias
 ```
 
-`tools/evidencia_tranche3.py` reutiliza las utilidades Win32 de `evidencia_tranche2.py` (entrada por mensajes dirigidos a la ventana y capturas con `PrintWindow`, sin depender de que el juego tenga el foco). Redirige el récord a `evidencia/tranche3/record_guardado.json`, juega con teclado una partida real, pausa, reanuda, se deja derrotar, pulsa `R` para reiniciar, vuelve al menú y **relanza el proceso** para comprobar que el récord persiste. Debe terminar con `"error": null`, 0 `ERROR`/0 `WARN`, código de salida 0 y cierre con `WM_CLOSE`, y dejar en `evidencia/tranche3/`:
+`tools/evidencia_tranche4.py` reutiliza las utilidades Win32 de `evidencia_tranche2.py`/`evidencia_tranche3.py` (entrada por mensajes dirigidos a la ventana y capturas con `PrintWindow`, sin depender de que el juego tenga el foco). Lanza **el mismo ejecutable sin recompilar** tres veces:
 
-- `resumen.json`, `consola_limpia.log`, `consola_ejecucion_1.log` y `consola_ejecucion_2.log`;
-- `record_guardado.json` y `record_guardado.json.bak` (la escritura atómica deja el anterior como respaldo);
-- `01_menu_inicial.png` … `07_menu_tras_relanzar.png` y `combate.gif`.
+1. Con `assets/datos/partidas.toml` por defecto: la oleada 1 debe tener **20 enemigos**.
+2. Con `ARENA_BEVY_CONFIG_FILE=evidencia/tranche4/config_prueba.toml`: la oleada 1 debe mostrar **8 enemigos y vida 60**, dar **25 puntos por baja**, superarla con **+100 de bonus (total 300)** y pasar a la oleada 2 con **12 enemigos**.
+3. Con una configuración inválida generada por el script (`max_activos = 0`): el menú muestra un aviso naranja, el log registra un `WARN` esperado y la partida debe caer a los valores por defecto (**20 enemigos, vida 100**).
 
-Revisa que en `consola_limpia.log` no haya líneas `ERROR` ni `WARN` y que `resumen.json` tenga `"error": null`, `"pausa_congela": true`, `"audio_cargado": true`, `"max_particulas"` > 0, `"partidas_iniciadas": 2` y que el récord de `menu_tras_relanzar` coincida con el de `derrota`. Los botones de la UI usan los widgets de Bevy 0.20; se pueden pulsar con ratón cuando la ventana tiene el foco normal, y toda la evidencia usa teclado para no depender del foco.
+Debe terminar con `"error": null`, 0 `ERROR`, **un solo `WARN`** (el de la config inválida), las tres salidas en 0 y cierre con `WM_CLOSE`, y dejar en `evidencia/tranche4/`: `resumen.json` (con `exe_sha256`), `consola_1_default.log`, `consola_2_config_prueba.log`, `consola_3_config_invalida.log`, `consola_limpia.log`, `config_prueba.toml`, `config_invalida.toml`, las capturas `01_…` a `07_…`, `combate.gif` y `record_prueba.json(.bak)`. Revisa que `resumen.json` tenga `exe_sha256` idéntico para las tres ejecuciones y `max_particulas` > 0.
 
-> **Evidencia histórica:** el tranche 2 corresponde al commit `95a923a` (allí `tools/evidencia_tranche2.py` recorre las oleadas 1–7 y llega a 110 enemigos, con `--rapido` y `--derrota`); el tranche 1 corresponde al commit `8c93745` con `tools/evidencia_tranche1.py`. No ejecutes esos scripts contra el código actual: el juego ya arranca en el menú y aquellos scripts asumen el estado antiguo. Para reproducirlas, crea un worktree de cada commit (`git worktree add ..\motorGame-tranche2 95a923a`, etc.), compila allí y ejecuta su script.
+> **Evidencia histórica:** el tranche 3 corresponde al commit `6d44412` (`tools/evidencia_tranche3.py`), el tranche 2 al commit `95a923a` (`tools/evidencia_tranche2.py`, oleadas 1–7 y 110 enemigos) y el tranche 1 al commit `8c93745` (`tools/evidencia_tranche1.py`). No ejecutes esos scripts contra el código actual: asumen títulos/estados y assets de su tranche. Para reproducirlas, crea un worktree de cada commit (`git worktree add ..\motorGame-tranche3 6d44412`, etc.), compila allí y ejecuta su script.
 
-Para regenerar los OGG originales (opcional; requiere `ffmpeg` con libvorbis): `python tools/generar_audio.py`.
+Para regenerar los recursos originales (opcional): `python tools/generar_sprites.py` (Pillow) y `python tools/generar_audio.py` (requiere `ffmpeg` con libvorbis).
 
 Medir el tiempo de compilación en caliente:
 
@@ -140,17 +141,21 @@ Measure-Command { cargo build }
 
 ```
 motorGame/
-├── Cargo.toml / Cargo.lock   # bevy = "0.20.1" (features por defecto: 2d, 3d, ui, audio; gamepad vía bevy_gilrs)
-├── assets/sprite.png         # nave dorada 64×64 (pixel art)
+├── Cargo.toml / Cargo.lock   # bevy = "0.20.1" + serde y toml directos desde el tranche 4 (sin crates nuevos)
+├── assets/datos/partidas.toml # configuración de jugador, enemigos, oleadas y sprites
+├── assets/sprites/           # jugador.png, enemigo.png, proyectil.png, particula.png
 ├── assets/audio/             # musica.ogg, disparo.ogg, impacto.ogg
-├── src/main.rs               # tranche 3: estados (menú/juego/derrota), pausa, UI, ECS, audio, partículas, récord y pruebas
+├── src/main.rs               # tranche 4: config TOML, sprites, estados, pausa, UI, ECS, audio, partículas, récord y 15 pruebas
+├── tools/generar_sprites.py  # regenera los PNG de assets/sprites (Pillow)
 ├── tools/generar_audio.py    # síntesis reproducible de los OGG (Python + ffmpeg)
 ├── tools/evidencia_tranche1.py
 ├── tools/evidencia_tranche2.py
 ├── tools/evidencia_tranche3.py
+├── tools/evidencia_tranche4.py
 ├── evidencia/tranche1/       # RESULTADOS.md, capturas, GIF, logs (histórico, commit 8c93745)
 ├── evidencia/tranche2/       # RESULTADOS.md, capturas, GIFs, logs (histórico, commit 95a923a)
-├── evidencia/tranche3/       # RESULTADOS.md, capturas 01..07, GIF, logs, récord de prueba y pruebas
+├── evidencia/tranche3/       # RESULTADOS.md, capturas, GIF, logs (histórico, commit 6d44412)
+├── evidencia/tranche4/       # RESULTADOS.md, capturas 01..07, GIF, configs, logs, resumen y pruebas
 ├── PLAN.md                   # plan de los 5 tranches y riesgos
 ├── README.md                 # resumen, versiones y estado
 └── INSTRUCCIONES.md          # este archivo
@@ -195,5 +200,11 @@ motorGame/
   - Evidencia E2E: menú → partida → pausa congelada → reanudar → derrota con **150 puntos / NUEVO RECORD** → reinicio → menú → relanzar con el récord **150** persistido; 24 muestras de FPS de juego con **media 60,0** (59,8–60,2), 0 `ERROR`/0 `WARN`, dos ejecuciones con salida 0, 9 pruebas unitarias en verde.
   - Tiempos de compilación, capturas y límites en [`evidencia/tranche3/RESULTADOS.md`](evidencia/tranche3/RESULTADOS.md). Sigue siendo otro PC Windows con Rust 1.101 GNU y sin cambios en `Cargo.toml`/`Cargo.lock`.
   - Mando: navegación de menús/pausa/derrota con `Start`/`Sur` y stick derecho para apuntar/disparar implementados y compilados; **sin probar con mando físico**.
-- **Siguiente: Tranche 4 · Herramientas y datos** (esperar indicación de Dani): configuración de oleadas/enemigos desde archivo RON/TOML sin recompilar y carga de sprites desde `assets/` con nombres claros.
+- **Tranche 4 · Herramientas y datos: terminado y medido** (28-dic-2026). Resultados en [`evidencia/tranche4/RESULTADOS.md`](evidencia/tranche4/RESULTADOS.md).
+  - Configuración en `assets/datos/partidas.toml` (versionada, validada, con valores por defecto y aviso en menú/log si falla) y sprites con nombres claros en `assets/sprites/` (`jugador`, `enemigo`, `proyectil`, `particula`).
+  - Evidencia con el **mismo ejecutable** y tres configuraciones sin recompilar: por defecto (20 enemigos, vida 100), `config_prueba.toml` (8 enemigos, vida 60, 25 puntos/baja, bonus 100 → 300 puntos y oleada 2 con 12 enemigos) y configuración inválida (`max_activos = 0` → aviso, WARN esperado y fallback a 20 enemigos/vida 100).
+  - 3 ejecuciones con salida 0, 0 `ERROR`, 1 `WARN` esperado, 8 muestras de FPS de juego (media 58,6; mín. 48,8 durante las capturas del GIF, máx. 60,1), hasta 24 partículas simultáneas con la config de prueba y **15 pruebas unitarias** en verde.
+  - `Cargo.toml` añade `serde` y `toml` como dependencias directas; las versiones ya estaban en `Cargo.lock` (sin crates nuevos). Tiempos de compilación frío/caliente en [`evidencia/tranche4/RESULTADOS.md`](evidencia/tranche4/RESULTADOS.md).
+  - Límite conocido: la configuración se lee al arrancar (no hay recarga en caliente); para aplicar cambios se relanza el ejecutable.
+- **Siguiente: Tranche 5 · 3D y empaque** (esperar indicación de Dani): escena 3D mínima sobre el mismo núcleo (cámara, un modelo, luz y movimiento), build release para Windows, prueba en navegador con Wasm y comparación de tamaño y rendimiento con la versión 2D.
 - Revisa `git log --oneline -5` para ver los últimos commits.

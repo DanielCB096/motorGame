@@ -1,0 +1,42 @@
+# Arena Bevy — configuración de partida (Tranche 4)
+# Edita este archivo y vuelve a lanzar el juego: no hace falta recompilar.
+# Si algún valor no es válido, el juego avisa en el menú y usa los valores por defecto.
+
+version = 1
+
+[jugador]
+vida = 100
+velocidad = 320.0             # píxeles por segundo
+radio = 18.0                  # radio de colisión en píxeles
+intervalo_disparo = 0.10      # segundos entre disparos
+velocidad_proyectil = 1100.0  # píxeles por segundo
+distancia_boca = 30.0         # distancia a la que nace el proyectil
+enfriamiento_golpe = 0.85     # segundos de invulnerabilidad tras recibir daño
+
+[proyectil]
+radio = 5.0
+
+[enemigos]
+radio = 13.0
+dano = 10                     # daño por contacto
+puntos_por_baja = 10
+bonus_por_oleada = 50         # se multiplica por el número de oleada superada
+max_activos = 240             # tope de enemigos vivos a la vez
+intervalo_aparicion = 0.02    # segundos entre enemigos de una misma oleada
+pausa_entre_oleadas = 1.25    # segundos antes de empezar a aparecer la siguiente
+variacion_velocidad = 0.10    # ±10 % de velocidad individual
+particulas_por_baja = 7
+duracion_particula = 0.5      # segundos
+
+[oleadas]
+# Una entrada por oleada. Si se llega a una oleada más allá de la lista, se
+# extrapola con la diferencia entre las dos últimas entradas.
+enemigos = [20, 35, 50, 65, 80, 95, 110]
+velocidad = [80.0, 86.0, 92.0, 98.0, 104.0, 110.0, 116.0]
+
+[sprites]
+# Rutas relativas a assets/. Se pueden sustituir por otros PNG del proyecto.
+jugador = "sprites/jugador.png"
+enemigo = "sprites/enemigo.png"
+proyectil = "sprites/proyectil.png"
+particula = "sprites/particula.png"

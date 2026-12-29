@@ -1,21 +1,23 @@
-//! Arena Bevy — Tranche 3 · Juego de prueba cerrado
+//! Arena Bevy — Tranche 4 · Herramientas y datos
 //!
-//! Sobre el núcleo 2D del tranche 2: menú, pausa, derrota con reinicio,
-//! audio (música en bucle + disparo/impacto), partículas al morir enemigos
-//! y récord máximo guardado en archivo de forma atómica y versionada.
+//! Sobre el juego cerrado del tranche 3: oleadas y parámetros de jugador,
+//! enemigos, proyectiles y sprites se cargan de `assets/datos/partidas.toml`.
+//! Cambiar ese TOML y relanzar el ejecutable cambia la partida sin recompilar;
+//! si el archivo falta o es inválido se usan los valores por defecto y se avisa.
 //!
 //! La física sigue siendo propia (sin Rapier): distancias y segmentos en 2D.
 
 use std::collections::HashSet;
 use std::fs;
 use std::io::{self, Write};
-use std::path::{Path, PathBuf};
+use std::path::{Component, Path, PathBuf};
 
 use bevy::audio::Volume;
 use bevy::picking::hover::Hovered;
 use bevy::prelude::*;
 use bevy::ui::Pressed;
 use bevy::ui_widgets::{Activate, ActivateOnPress, Button as BotonWidget};
+use serde::Deserialize;
 
 // ---------------------------------------------------------------------------
 // Ventana y arena
@@ -49,7 +51,6 @@ const ZONA_MUERTA_MANDO: f32 = 0.2;
 // ---------------------------------------------------------------------------
 
 const RADIO_ENEMIGO: f32 = 13.0;
-const TAMANO_ENEMIGO: f32 = 22.0;
 const DANO_ENEMIGO: i32 = 10;
 const VELOCIDAD_BASE_ENEMIGO: f32 = 74.0;
 const VELOCIDAD_EXTRA_POR_OLEADA: f32 = 6.0;
@@ -64,6 +65,7 @@ const PUNTOS_POR_BAJA: u64 = 10;
 const BONUS_POR_OLEADA: u64 = 50; // multiplicado por el número de oleada
 const PARTICULAS_POR_BAJA: u32 = 7;
 const DURACION_PARTICULA: f32 = 0.5;
+const VARIACION_VELOCIDAD_DEFECTO: f32 = 0.10;
 
 const INTERVALO_FPS: f32 = 1.0;
 
@@ -76,6 +78,358 @@ const VOLUMEN_DISPARO: f32 = 0.16;
 const VOLUMEN_IMPACTO: f32 = 0.20;
 const VERSION_GUARDADO: u32 = 1;
 const GUARDADO_ESPERA: f32 = 0.3; // segundos de debounce antes de escribir el récord
+const VERSION_CONFIG: u32 = 1;
+
+// ---------------------------------------------------------------------------
+// Configuración de partida (TOML en assets/datos/partidas.toml)
+// ---------------------------------------------------------------------------
+
+#[derive(Debug, Clone, PartialEq, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct ConfigPartida {
+    version: u32,
+    jugador: ConfigJugador,
+    proyectil: ConfigProyectil,
+    enemigos: ConfigEnemigos,
+    oleadas: ConfigOleadas,
+    sprites: ConfigSprites,
+}
+
+#[derive(Debug, Clone, PartialEq, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct ConfigJugador {
+    vida: i32,
+    velocidad: f32,
+    radio: f32,
+    intervalo_disparo: f32,
+    velocidad_proyectil: f32,
+    distancia_boca: f32,
+    enfriamiento_golpe: f32,
+}
+
+#[derive(Debug, Clone, PartialEq, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct ConfigProyectil {
+    radio: f32,
+}
+
+#[derive(Debug, Clone, PartialEq, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct ConfigEnemigos {
+    radio: f32,
+    dano: i32,
+    puntos_por_baja: u64,
+    bonus_por_oleada: u64,
+    max_activos: u32,
+    intervalo_aparicion: f32,
+    pausa_entre_oleadas: f32,
+    variacion_velocidad: f32,
+    particulas_por_baja: u32,
+    duracion_particula: f32,
+}
+
+#[derive(Debug, Clone, PartialEq, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct ConfigOleadas {
+    enemigos: Vec<u32>,
+    velocidad: Vec<f32>,
+}
+
+#[derive(Debug, Clone, PartialEq, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct ConfigSprites {
+    jugador: String,
+    enemigo: String,
+    proyectil: String,
+    particula: String,
+}
+
+impl Default for ConfigPartida {
+    fn default() -> Self {
+        Self {
+            version: VERSION_CONFIG,
+            jugador: ConfigJugador {
+                vida: VIDA_MAXIMA,
+                velocidad: VELOCIDAD_JUGADOR,
+                radio: RADIO_JUGADOR,
+                intervalo_disparo: INTERVALO_DISPARO,
+                velocidad_proyectil: VELOCIDAD_PROYECTIL,
+                distancia_boca: DISTANCIA_BOCA,
+                enfriamiento_golpe: ENFRIAMIENTO_GOLPE,
+            },
+            proyectil: ConfigProyectil {
+                radio: RADIO_PROYECTIL,
+            },
+            enemigos: ConfigEnemigos {
+                radio: RADIO_ENEMIGO,
+                dano: DANO_ENEMIGO,
+                puntos_por_baja: PUNTOS_POR_BAJA,
+                bonus_por_oleada: BONUS_POR_OLEADA,
+                max_activos: MAX_ENEMIGOS_ACTIVOS,
+                intervalo_aparicion: CADENCIA_APARICION,
+                pausa_entre_oleadas: PAUSA_ENTRE_OLEADAS,
+                variacion_velocidad: VARIACION_VELOCIDAD_DEFECTO,
+                particulas_por_baja: PARTICULAS_POR_BAJA,
+                duracion_particula: DURACION_PARTICULA,
+            },
+            oleadas: ConfigOleadas {
+                enemigos: (0..7)
+                    .map(|i| ENEMIGOS_INICIALES + ENEMIGOS_EXTRA_POR_OLEADA * i)
+                    .collect(),
+                velocidad: (0..7)
+                    .map(|i| VELOCIDAD_BASE_ENEMIGO + VELOCIDAD_EXTRA_POR_OLEADA * (i + 1) as f32)
+                    .collect(),
+            },
+            sprites: ConfigSprites {
+                jugador: "sprites/jugador.png".into(),
+                enemigo: "sprites/enemigo.png".into(),
+                proyectil: "sprites/proyectil.png".into(),
+                particula: "sprites/particula.png".into(),
+            },
+        }
+    }
+}
+
+fn directorio_assets() -> Option<PathBuf> {
+    if let Some(ruta) = std::env::var_os("BEVY_ASSET_ROOT")
+        && !ruta.is_empty()
+    {
+        return Some(PathBuf::from(ruta));
+    }
+    if let Some(ruta) = std::env::var_os("CARGO_MANIFEST_DIR")
+        && !ruta.is_empty()
+    {
+        return Some(PathBuf::from(ruta).join("assets"));
+    }
+    let junto_al_exe = std::env::current_exe()
+        .ok()
+        .and_then(|exe| exe.parent().map(|dir| dir.join("assets")));
+    if let Some(ruta) = junto_al_exe
+        && ruta.is_dir()
+    {
+        return Some(ruta);
+    }
+    let durante_desarrollo = Path::new(env!("CARGO_MANIFEST_DIR")).join("assets");
+    if durante_desarrollo.is_dir() {
+        return Some(durante_desarrollo);
+    }
+    None
+}
+
+fn ruta_configuracion() -> PathBuf {
+    if let Some(ruta) = std::env::var_os("ARENA_BEVY_CONFIG_FILE")
+        && !ruta.is_empty()
+    {
+        return PathBuf::from(ruta);
+    }
+    directorio_assets()
+        .unwrap_or_else(|| PathBuf::from("assets"))
+        .join("datos")
+        .join("partidas.toml")
+}
+
+impl ConfigPartida {
+    fn indice_oleada(numero: u32) -> usize {
+        numero.saturating_sub(1) as usize
+    }
+
+    /// Cantidad total de enemigos de una oleada (1-based). Más allá de la lista
+    /// configurada se extrapola con la diferencia entre las dos últimas entradas.
+    fn total_enemigos_oleada(&self, numero: u32) -> u32 {
+        let indice = Self::indice_oleada(numero.max(1));
+        let valores = &self.oleadas.enemigos;
+        if let Some(valor) = valores.get(indice) {
+            return *valor;
+        }
+        let n = valores.len();
+        let ultimo = *valores.last().unwrap_or(&1);
+        let delta = if n >= 2 {
+            ultimo.saturating_sub(valores[n - 2])
+        } else {
+            0
+        };
+        let pasos = indice.saturating_sub(n.saturating_sub(1)) as u64;
+        (u64::from(ultimo) + u64::from(delta) * pasos).min(u64::from(u32::MAX)) as u32
+    }
+
+    fn velocidad_base_oleada(&self, numero: u32) -> f32 {
+        let indice = Self::indice_oleada(numero.max(1));
+        let valores = &self.oleadas.velocidad;
+        if let Some(valor) = valores.get(indice) {
+            return *valor;
+        }
+        let n = valores.len();
+        let ultimo = *valores.last().unwrap_or(&1.0);
+        let delta = if n >= 2 { ultimo - valores[n - 2] } else { 0.0 };
+        let pasos = indice.saturating_sub(n.saturating_sub(1)) as f32;
+        (ultimo + delta * pasos).max(1.0)
+    }
+
+    fn velocidad_enemigo(&self, oleada: u32, azar: &mut Azar) -> f32 {
+        let base = self.velocidad_base_oleada(oleada);
+        let variacion = self.enemigos.variacion_velocidad;
+        base * (1.0 + azar.rango(-variacion, variacion))
+    }
+
+    fn validar(&self, raiz_assets: Option<&Path>) -> Vec<String> {
+        let mut errores = Vec::new();
+        if self.version != VERSION_CONFIG {
+            errores.push(format!(
+                "version {} no soportada (se espera {VERSION_CONFIG})",
+                self.version
+            ));
+        }
+        let j = &self.jugador;
+        if !(1..=100_000).contains(&j.vida) {
+            errores.push("jugador.vida debe estar entre 1 y 100000".into());
+        }
+        if !(1.0..=5000.0).contains(&j.velocidad) {
+            errores.push("jugador.velocidad debe estar entre 1 y 5000".into());
+        }
+        if !(1.0..=200.0).contains(&j.radio) {
+            errores.push("jugador.radio debe estar entre 1 y 200".into());
+        }
+        if !(0.01..=10.0).contains(&j.intervalo_disparo) {
+            errores.push("jugador.intervalo_disparo debe estar entre 0.01 y 10".into());
+        }
+        if !(10.0..=10_000.0).contains(&j.velocidad_proyectil) {
+            errores.push("jugador.velocidad_proyectil debe estar entre 10 y 10000".into());
+        }
+        if !(0.0..=500.0).contains(&j.distancia_boca) {
+            errores.push("jugador.distancia_boca debe estar entre 0 y 500".into());
+        }
+        if !(0.0..=30.0).contains(&j.enfriamiento_golpe) {
+            errores.push("jugador.enfriamiento_golpe debe estar entre 0 y 30".into());
+        }
+        if !(0.5..=100.0).contains(&self.proyectil.radio) {
+            errores.push("proyectil.radio debe estar entre 0.5 y 100".into());
+        }
+        let e = &self.enemigos;
+        if !(1.0..=200.0).contains(&e.radio) {
+            errores.push("enemigos.radio debe estar entre 1 y 200".into());
+        }
+        if !(0..=1_000_000).contains(&e.dano) {
+            errores.push("enemigos.dano debe estar entre 0 y 1000000".into());
+        }
+        if e.puntos_por_baja > 1_000_000 || e.bonus_por_oleada > 10_000_000 {
+            errores.push("enemigos.puntos_por_baja/bonus_por_oleada son demasiado grandes".into());
+        }
+        if !(1..=2000).contains(&e.max_activos) {
+            errores.push("enemigos.max_activos debe estar entre 1 y 2000".into());
+        }
+        if !(0.005..=10.0).contains(&e.intervalo_aparicion) {
+            errores.push("enemigos.intervalo_aparicion debe estar entre 0.005 y 10".into());
+        }
+        if !(0.0..=30.0).contains(&e.pausa_entre_oleadas) {
+            errores.push("enemigos.pausa_entre_oleadas debe estar entre 0 y 30".into());
+        }
+        if !(0.0..=1.0).contains(&e.variacion_velocidad) {
+            errores.push("enemigos.variacion_velocidad debe estar entre 0 y 1".into());
+        }
+        if e.particulas_por_baja > 100 {
+            errores.push("enemigos.particulas_por_baja debe estar entre 0 y 100".into());
+        }
+        if !(0.05..=10.0).contains(&e.duracion_particula) {
+            errores.push("enemigos.duracion_particula debe estar entre 0.05 y 10".into());
+        }
+        let o = &self.oleadas;
+        if o.enemigos.is_empty() || o.enemigos.len() > 100 {
+            errores.push("oleadas.enemigos debe tener entre 1 y 100 entradas".into());
+        }
+        if o.enemigos.len() != o.velocidad.len() {
+            errores
+                .push("oleadas.enemigos y oleadas.velocidad deben tener la misma longitud".into());
+        }
+        if o.enemigos.iter().any(|&n| !(1..=2000).contains(&n)) {
+            errores.push("cada oleada debe tener entre 1 y 2000 enemigos".into());
+        }
+        if o.velocidad.iter().any(|&v| !(1.0..=5000.0).contains(&v)) {
+            errores.push("cada velocidad de oleada debe estar entre 1 y 5000".into());
+        }
+        for (nombre, ruta) in [
+            ("jugador", &self.sprites.jugador),
+            ("enemigo", &self.sprites.enemigo),
+            ("proyectil", &self.sprites.proyectil),
+            ("particula", &self.sprites.particula),
+        ] {
+            let path = Path::new(ruta);
+            let relativa_segura = !ruta.trim().is_empty()
+                && !path.is_absolute()
+                && path.components().all(|c| matches!(c, Component::Normal(_)));
+            if !relativa_segura {
+                errores.push(format!(
+                    "sprites.{nombre} debe ser una ruta relativa dentro de assets sin '..'"
+                ));
+            } else if let Some(raiz) = raiz_assets
+                && !raiz.join(path).is_file()
+            {
+                errores.push(format!("sprites.{nombre}: no existe assets/{ruta}"));
+            }
+        }
+        errores
+    }
+}
+
+/// Configuración cargada al arrancar, con la ruta usada y un aviso legible si
+/// hubo que recurrir a los valores por defecto.
+#[derive(Resource)]
+struct ConfigJuego {
+    datos: ConfigPartida,
+    ruta: PathBuf,
+    aviso: Option<String>,
+}
+
+impl Default for ConfigJuego {
+    fn default() -> Self {
+        Self::cargar(ruta_configuracion())
+    }
+}
+
+impl ConfigJuego {
+    fn cargar(ruta: PathBuf) -> Self {
+        let raiz_assets = directorio_assets();
+        let respaldo = |ruta: PathBuf, aviso: String| Self {
+            datos: ConfigPartida::default(),
+            ruta,
+            aviso: Some(aviso),
+        };
+        let texto = match fs::read_to_string(&ruta) {
+            Ok(texto) => texto,
+            Err(e) => {
+                return respaldo(
+                    ruta,
+                    format!(
+                        "No se pudo leer la configuracion ({e}); se usan los valores por defecto."
+                    ),
+                );
+            }
+        };
+        let datos = match toml::from_str::<ConfigPartida>(&texto) {
+            Ok(datos) => datos,
+            Err(e) => {
+                return respaldo(
+                    ruta,
+                    format!("Configuracion TOML invalida ({e}); se usan los valores por defecto."),
+                );
+            }
+        };
+        let errores = datos.validar(raiz_assets.as_deref());
+        if let Some(primero) = errores.first() {
+            return respaldo(
+                ruta,
+                format!(
+                    "Configuracion invalida ({}); se usan los valores por defecto.",
+                    primero
+                ),
+            );
+        }
+        Self {
+            datos,
+            ruta,
+            aviso: None,
+        }
+    }
+}
 
 // ---------------------------------------------------------------------------
 // Estados, componentes y recursos
@@ -178,6 +532,15 @@ impl Default for SaludJugador {
     }
 }
 
+impl SaludJugador {
+    fn nueva(vida: i32) -> Self {
+        Self {
+            actual: vida,
+            maxima: vida,
+        }
+    }
+}
+
 #[derive(Resource, Default)]
 struct Puntaje(u64);
 
@@ -194,7 +557,7 @@ struct Oleada {
 
 impl Default for Oleada {
     fn default() -> Self {
-        let total = total_enemigos_oleada(1);
+        let total = ConfigPartida::default().total_enemigos_oleada(1);
         Self {
             numero: 1,
             total,
@@ -202,6 +565,21 @@ impl Default for Oleada {
             vivos: 0,
             pico_vivos: 0,
             inicio_perimetro: 0.0,
+            hito_cien_anunciado: false,
+        }
+    }
+}
+
+impl Oleada {
+    fn nueva(config: &ConfigPartida, azar: &mut Azar) -> Self {
+        let total = config.total_enemigos_oleada(1);
+        Self {
+            numero: 1,
+            total,
+            por_generar: total,
+            vivos: 0,
+            pico_vivos: 0,
+            inicio_perimetro: azar.flotante(),
             hito_cien_anunciado: false,
         }
     }
@@ -222,12 +600,27 @@ impl Default for Aparicion {
     }
 }
 
+impl Aparicion {
+    fn nueva(enemigos: &ConfigEnemigos) -> Self {
+        Self {
+            pausa: Timer::from_seconds(enemigos.pausa_entre_oleadas, TimerMode::Once),
+            cadencia: Timer::from_seconds(enemigos.intervalo_aparicion, TimerMode::Repeating),
+        }
+    }
+}
+
 #[derive(Resource)]
 struct CadenciaDisparo(Timer);
 
 impl Default for CadenciaDisparo {
     fn default() -> Self {
         Self(Timer::from_seconds(INTERVALO_DISPARO, TimerMode::Repeating))
+    }
+}
+
+impl CadenciaDisparo {
+    fn nueva(intervalo: f32) -> Self {
+        Self(Timer::from_seconds(intervalo, TimerMode::Repeating))
     }
 }
 
@@ -287,6 +680,14 @@ struct Puntero {
 struct RecursosAudio {
     disparo: Handle<AudioSource>,
     impacto: Handle<AudioSource>,
+}
+
+#[derive(Resource)]
+struct SpritesJuego {
+    jugador: Handle<Image>,
+    enemigo: Handle<Image>,
+    proyectil: Handle<Image>,
+    particula: Handle<Image>,
 }
 
 // ---------------------------------------------------------------------------
@@ -518,6 +919,7 @@ fn main() {
         .init_resource::<UltimoTitulo>()
         .init_resource::<Puntero>()
         .init_resource::<Pausa>()
+        .init_resource::<ConfigJuego>()
         .init_resource::<Record>()
         .init_resource::<SaludJugador>()
         .init_resource::<Puntaje>()
@@ -527,7 +929,7 @@ fn main() {
         .init_resource::<Azar>()
         .add_plugins(DefaultPlugins.set(WindowPlugin {
             primary_window: Some(Window {
-                title: "Arena Bevy · Tranche 3".into(),
+                title: "Arena Bevy · Tranche 4".into(),
                 resolution: (ANCHO_VENTANA, ALTO_VENTANA).into(),
                 ..default()
             }),
@@ -594,6 +996,7 @@ fn partida_sin_pausa(pausa: Res<Pausa>) -> bool {
 fn iniciar(
     mut commands: Commands,
     activos: Res<AssetServer>,
+    config: Res<ConfigJuego>,
     record: Res<Record>,
     mut oleada: ResMut<Oleada>,
     mut azar: ResMut<Azar>,
@@ -633,13 +1036,37 @@ fn iniciar(
 
     crear_interfaz(&mut commands);
     cargar_audio(&mut commands, &activos);
+    commands.insert_resource(SpritesJuego {
+        jugador: activos.load(config.datos.sprites.jugador.clone()),
+        enemigo: activos.load(config.datos.sprites.enemigo.clone()),
+        proyectil: activos.load(config.datos.sprites.proyectil.clone()),
+        particula: activos.load(config.datos.sprites.particula.clone()),
+    });
 
     oleada.inicio_perimetro = azar.flotante();
     info!(
-        "Arena Bevy · Tranche 3 · menu listo | record {} | archivo {}",
+        "Configuracion cargada: {} | version {} | {} oleadas | oleada 1: {} enemigos | max activos {}",
+        config.ruta.display(),
+        config.datos.version,
+        config.datos.oleadas.enemigos.len(),
+        config.datos.total_enemigos_oleada(1),
+        config.datos.enemigos.max_activos
+    );
+    info!(
+        "Sprites: jugador={} | enemigo={} | proyectil={} | particula={}",
+        config.datos.sprites.jugador,
+        config.datos.sprites.enemigo,
+        config.datos.sprites.proyectil,
+        config.datos.sprites.particula
+    );
+    info!(
+        "Arena Bevy · Tranche 4 · menu listo | record {} | archivo {}",
         record.maximo,
         record.ruta.display()
     );
+    if let Some(aviso) = &config.aviso {
+        warn!("Configuracion: {aviso}");
+    }
     if let Some(aviso) = &record.aviso {
         warn!("Record: {aviso}");
     }
@@ -781,7 +1208,7 @@ fn crear_interfaz(commands: &mut Commands) {
                 sombra,
             ));
             menu.spawn((
-                Text::new("Tranche 3 - Arena de disparos"),
+                Text::new("Tranche 4 - Arena de disparos"),
                 TextFont::from_font_size(24.0),
                 TextColor(Color::srgb(0.60, 0.78, 0.93)),
                 sombra,
@@ -922,7 +1349,8 @@ fn limpiar_partida(mut commands: Commands, entidades: Query<Entity, With<Entidad
 #[allow(clippy::too_many_arguments)]
 fn iniciar_partida(
     mut commands: Commands,
-    activos: Res<AssetServer>,
+    config: Res<ConfigJuego>,
+    sprites: Res<SpritesJuego>,
     antiguas: Query<Entity, With<EntidadJuego>>,
     mut salud: ResMut<SaludJugador>,
     mut puntaje: ResMut<Puntaje>,
@@ -936,22 +1364,21 @@ fn iniciar_partida(
     for entidad in &antiguas {
         commands.entity(entidad).despawn();
     }
-    *salud = SaludJugador::default();
+    *salud = SaludJugador::nueva(config.datos.jugador.vida);
     *puntaje = Puntaje::default();
-    *oleada = Oleada::default();
-    *aparicion = Aparicion::default();
-    *cadencia = CadenciaDisparo::default();
+    *oleada = Oleada::nueva(&config.datos, &mut azar);
+    *aparicion = Aparicion::nueva(&config.datos.enemigos);
+    *cadencia = CadenciaDisparo::nueva(config.datos.jugador.intervalo_disparo);
     pausa.activa = false;
     record.nuevo_en_partida = false;
-    oleada.inicio_perimetro = azar.flotante();
 
     commands.spawn((
         EntidadJuego,
         Jugador {
-            radio: RADIO_JUGADOR,
+            radio: config.datos.jugador.radio,
             enfriamiento_golpe: 0.0,
         },
-        Sprite::from_image(activos.load("sprite.png")),
+        Sprite::from_image(sprites.jugador.clone()),
         Transform::from_xyz(0.0, 0.0, 2.0),
     ));
     info!(
@@ -1044,6 +1471,7 @@ fn mover_jugador(
     tiempo: Res<Time>,
     teclas: Res<ButtonInput<KeyCode>>,
     mandos: Query<&Gamepad>,
+    config: Res<ConfigJuego>,
     mut jugador: Single<(&mut Transform, &mut Jugador, &mut Sprite)>,
 ) {
     let dt = tiempo.delta_secs();
@@ -1076,7 +1504,7 @@ fn mover_jugador(
 
     // Normalizar para que moverse en diagonal no sea más rápido.
     if let Some(dir) = direccion.try_normalize() {
-        jugador.0.translation += (dir * VELOCIDAD_JUGADOR * dt).extend(0.0);
+        jugador.0.translation += (dir * config.datos.jugador.velocidad * dt).extend(0.0);
     }
 
     // Límites de la arena: el centro del jugador nunca sale del área jugable.
@@ -1115,6 +1543,8 @@ fn apuntar_y_disparar(
     mut cadencia: ResMut<CadenciaDisparo>,
     mut commands: Commands,
     audio: Res<RecursosAudio>,
+    config: Res<ConfigJuego>,
+    sprites: Res<SpritesJuego>,
 ) {
     for evento in eventos_cursor.read() {
         puntero.ultima_posicion = Some(evento.position);
@@ -1187,12 +1617,12 @@ fn apuntar_y_disparar(
     commands.spawn((
         EntidadJuego,
         Proyectil {
-            velocidad: direccion * VELOCIDAD_PROYECTIL,
-            radio: RADIO_PROYECTIL,
+            velocidad: direccion * config.datos.jugador.velocidad_proyectil,
+            radio: config.datos.proyectil.radio,
         },
-        Sprite::from_color(Color::srgb(0.50, 0.95, 1.0), Vec2::new(5.0, 18.0)),
+        Sprite::from_image(sprites.proyectil.clone()),
         Transform {
-            translation: (posicion + direccion * DISTANCIA_BOCA).extend(3.0),
+            translation: (posicion + direccion * config.datos.jugador.distancia_boca).extend(3.0),
             rotation: Quat::from_rotation_z(-direccion.x.atan2(direccion.y)),
             ..default()
         },
@@ -1222,11 +1652,6 @@ fn mover_proyectiles(
 // Enemigos, oleadas y partículas
 // ---------------------------------------------------------------------------
 
-fn total_enemigos_oleada(numero: u32) -> u32 {
-    ENEMIGOS_INICIALES
-        .saturating_add(ENEMIGOS_EXTRA_POR_OLEADA.saturating_mul(numero.saturating_sub(1)))
-}
-
 /// Punto sobre el perímetro interior de la arena. `progreso` da la vuelta completa con 1.0.
 fn posicion_en_perimetro(progreso: f32) -> Vec2 {
     let ancho = ANCHO_ARENA - 2.0 * MARGEN_PERIMETRO;
@@ -1246,12 +1671,6 @@ fn posicion_en_perimetro(progreso: f32) -> Vec2 {
     }
 }
 
-/// Velocidad de cada enemigo según la oleada, con una pequeña variación individual.
-fn velocidad_enemigo(oleada: u32, azar: &mut Azar) -> f32 {
-    let base = VELOCIDAD_BASE_ENEMIGO + VELOCIDAD_EXTRA_POR_OLEADA * oleada as f32;
-    base * azar.rango(0.9, 1.1)
-}
-
 #[allow(clippy::too_many_arguments)]
 fn gestionar_oleadas(
     mut commands: Commands,
@@ -1261,11 +1680,13 @@ fn gestionar_oleadas(
     mut puntaje: ResMut<Puntaje>,
     mut azar: ResMut<Azar>,
     mut record: ResMut<Record>,
+    config: Res<ConfigJuego>,
+    sprites: Res<SpritesJuego>,
     jugador: Single<&Transform, With<Jugador>>,
 ) {
     // Si ya no queda nada por aparecer ni enemigos vivos, la oleada está limpia.
     if oleada.por_generar == 0 && oleada.vivos == 0 {
-        let bonus = oleada.numero as u64 * BONUS_POR_OLEADA;
+        let bonus = u64::from(oleada.numero) * config.datos.enemigos.bonus_por_oleada;
         puntaje.0 += bonus;
         record.anotar(puntaje.0);
         info!(
@@ -1273,7 +1694,7 @@ fn gestionar_oleadas(
             oleada.numero, bonus, puntaje.0
         );
         oleada.numero = oleada.numero.saturating_add(1);
-        oleada.total = total_enemigos_oleada(oleada.numero);
+        oleada.total = config.datos.total_enemigos_oleada(oleada.numero);
         oleada.por_generar = oleada.total;
         oleada.inicio_perimetro = azar.flotante();
         aparicion.pausa.reset();
@@ -1290,7 +1711,7 @@ fn gestionar_oleadas(
     if !aparicion.cadencia.just_finished() {
         return;
     }
-    if oleada.por_generar == 0 || oleada.vivos >= MAX_ENEMIGOS_ACTIVOS {
+    if oleada.por_generar == 0 || oleada.vivos >= config.datos.enemigos.max_activos {
         return;
     }
 
@@ -1313,16 +1734,12 @@ fn gestionar_oleadas(
     commands.spawn((
         EntidadJuego,
         Enemigo {
-            velocidad: velocidad_enemigo(oleada.numero, &mut azar),
-            radio: RADIO_ENEMIGO,
-            dano: DANO_ENEMIGO,
+            velocidad: config.datos.velocidad_enemigo(oleada.numero, &mut azar),
+            radio: config.datos.enemigos.radio,
+            dano: config.datos.enemigos.dano,
         },
-        Sprite::from_color(Color::srgb(0.95, 0.30, 0.34), Vec2::splat(TAMANO_ENEMIGO)),
-        Transform {
-            translation: posicion.extend(1.0),
-            rotation: Quat::from_rotation_z(std::f32::consts::FRAC_PI_4),
-            ..default()
-        },
+        Sprite::from_image(sprites.enemigo.clone()),
+        Transform::from_xyz(posicion.x, posicion.y, 1.0),
     ));
 
     oleada.por_generar -= 1;
@@ -1361,7 +1778,14 @@ fn mover_enemigos(
     }
 }
 
-fn crear_particulas(commands: &mut Commands, azar: &mut Azar, posicion: Vec2, cantidad: u32) {
+fn crear_particulas(
+    commands: &mut Commands,
+    azar: &mut Azar,
+    posicion: Vec2,
+    cantidad: u32,
+    duracion: f32,
+    sprite: &Handle<Image>,
+) {
     for i in 0..cantidad {
         let angulo =
             (i as f32 / cantidad.max(1) as f32) * std::f32::consts::TAU + azar.rango(-0.35, 0.35);
@@ -1370,10 +1794,10 @@ fn crear_particulas(commands: &mut Commands, azar: &mut Azar, posicion: Vec2, ca
             EntidadJuego,
             Particula {
                 velocidad: Vec2::from_angle(angulo) * velocidad,
-                vida: DURACION_PARTICULA,
-                duracion: DURACION_PARTICULA,
+                vida: duracion,
+                duracion,
             },
-            Sprite::from_color(Color::srgb(1.0, 0.66, 0.28), Vec2::splat(5.0)),
+            Sprite::from_image(sprite.clone()),
             Transform::from_xyz(posicion.x, posicion.y, 5.0),
         ));
     }
@@ -1394,7 +1818,7 @@ fn animar_particulas(
         particula.velocidad *= (1.0 - 2.2 * dt).max(0.0);
         tf.translation += (particula.velocidad * dt).extend(0.0);
         let proporcion = (particula.vida / particula.duracion).clamp(0.0, 1.0);
-        sprite.color = Color::srgba(1.0, 0.66, 0.28, proporcion);
+        sprite.color = Color::srgba(1.0, 1.0, 1.0, proporcion);
         tf.scale = Vec3::splat(0.55 + 0.65 * proporcion);
     }
 }
@@ -1428,6 +1852,8 @@ fn colisiones_proyectil_enemigo(
     mut record: ResMut<Record>,
     mut azar: ResMut<Azar>,
     audio: Res<RecursosAudio>,
+    config: Res<ConfigJuego>,
+    sprites: Res<SpritesJuego>,
 ) {
     let dt = tiempo.delta_secs();
     let mut impactados = HashSet::new();
@@ -1456,10 +1882,17 @@ fn colisiones_proyectil_enemigo(
     if !impactados.is_empty() {
         let bajas = impactados.len() as u32;
         oleada.vivos = oleada.vivos.saturating_sub(bajas);
-        puntaje.0 += u64::from(bajas) * PUNTOS_POR_BAJA;
+        puntaje.0 += u64::from(bajas) * config.datos.enemigos.puntos_por_baja;
         record.anotar(puntaje.0);
         for posicion in posiciones_bajas {
-            crear_particulas(&mut commands, &mut azar, posicion, PARTICULAS_POR_BAJA);
+            crear_particulas(
+                &mut commands,
+                &mut azar,
+                posicion,
+                config.datos.enemigos.particulas_por_baja,
+                config.datos.enemigos.duracion_particula,
+                &sprites.particula,
+            );
         }
         commands.spawn((
             AudioPlayer::new(audio.impacto.clone()),
@@ -1477,6 +1910,7 @@ fn colisiones_enemigo_jugador(
     puntaje: Res<Puntaje>,
     record: Res<Record>,
     audio: Res<RecursosAudio>,
+    config: Res<ConfigJuego>,
     mut jugador: Single<(&Transform, &mut Jugador)>,
     enemigos: Query<(&Transform, &Enemigo)>,
 ) {
@@ -1499,7 +1933,7 @@ fn colisiones_enemigo_jugador(
         return;
     }
 
-    jugador.1.enfriamiento_golpe = ENFRIAMIENTO_GOLPE;
+    jugador.1.enfriamiento_golpe = config.datos.jugador.enfriamiento_golpe;
     salud.actual = (salud.actual - dano).max(0);
     info!("Impacto: vida {}/{}", salud.actual, salud.maxima);
     commands.spawn((
@@ -1550,6 +1984,7 @@ fn actualizar_textos(
     salud: Res<SaludJugador>,
     oleada: Res<Oleada>,
     puntaje: Res<Puntaje>,
+    config: Res<ConfigJuego>,
     record: Res<Record>,
     mut textos: Query<(&mut Text, &CampoTexto)>,
 ) {
@@ -1563,7 +1998,16 @@ fn actualizar_textos(
             ),
             CampoTexto::Puntos => format!("PUNTOS {:06}", puntaje.0),
             CampoTexto::RecordMenu => format!("RECORD: {}", record.maximo),
-            CampoTexto::AvisoMenu => record.aviso.clone().unwrap_or_default(),
+            CampoTexto::AvisoMenu => {
+                let mut avisos = Vec::new();
+                if let Some(aviso) = &config.aviso {
+                    avisos.push(aviso.clone());
+                }
+                if let Some(aviso) = &record.aviso {
+                    avisos.push(aviso.clone());
+                }
+                avisos.join("  |  ")
+            }
             CampoTexto::Derrota => format!(
                 "Oleada {} | Puntos {} | Record {}",
                 oleada.numero, puntaje.0, record.maximo
@@ -1658,19 +2102,19 @@ fn mostrar_fps(
     // El título resume el estado (lo usa también la evidencia, sin OCR).
     let titulo = match (*estado.get(), pausa.activa) {
         (EstadoJuego::Menu, _) => format!(
-            "Arena Bevy · Tranche 3 · MENU · RECORD {} · {:.0} FPS",
+            "Arena Bevy · Tranche 4 · MENU · RECORD {} · {:.0} FPS",
             record.maximo, contador.ultimo
         ),
         (EstadoJuego::Jugando, true) => format!(
-            "Arena Bevy · Tranche 3 · PAUSA · O{} E{} · {:.0} FPS",
+            "Arena Bevy · Tranche 4 · PAUSA · O{} E{} · {:.0} FPS",
             oleada.numero, oleada.vivos, contador.ultimo
         ),
         (EstadoJuego::Jugando, false) => format!(
-            "Arena Bevy · Tranche 3 · O{} E{} · {:.0} FPS",
+            "Arena Bevy · Tranche 4 · O{} E{} · {:.0} FPS",
             oleada.numero, oleada.vivos, contador.ultimo
         ),
         (EstadoJuego::Derrota, _) => format!(
-            "Arena Bevy · Tranche 3 · DERROTA · {} pts · RECORD {}{}",
+            "Arena Bevy · Tranche 4 · DERROTA · {} pts · RECORD {}{}",
             puntaje.0,
             record.maximo,
             if record.nuevo_en_partida {
@@ -1727,9 +2171,11 @@ mod pruebas {
 
     #[test]
     fn oleada_7_tiene_al_menos_100_enemigos() {
-        assert_eq!(total_enemigos_oleada(1), 20);
-        assert_eq!(total_enemigos_oleada(7), 110);
-        assert!(total_enemigos_oleada(7) >= 100);
+        let config = ConfigPartida::default();
+        assert_eq!(config.total_enemigos_oleada(1), 20);
+        assert_eq!(config.total_enemigos_oleada(7), 110);
+        assert_eq!(config.total_enemigos_oleada(8), 125);
+        assert!(config.total_enemigos_oleada(7) >= 100);
     }
 
     #[test]
@@ -1787,6 +2233,124 @@ mod pruebas {
             assert!(ruta.is_file(), "falta {ruta:?}");
             assert!(fs::metadata(&ruta).unwrap().len() > 1000);
         }
+    }
+
+    #[test]
+    fn sprites_por_defecto_existen() {
+        let config = ConfigPartida::default();
+        for ruta in [
+            &config.sprites.jugador,
+            &config.sprites.enemigo,
+            &config.sprites.proyectil,
+            &config.sprites.particula,
+        ] {
+            let ruta = Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join("assets")
+                .join(ruta);
+            assert!(ruta.is_file(), "falta {ruta:?}");
+            assert!(fs::metadata(&ruta).unwrap().len() > 80);
+        }
+    }
+
+    #[test]
+    fn config_archivo_real_coincide_con_los_valores_por_defecto() {
+        let raiz_assets = Path::new(env!("CARGO_MANIFEST_DIR")).join("assets");
+        let ruta = raiz_assets.join("datos").join("partidas.toml");
+        let texto = fs::read_to_string(&ruta).expect("falta assets/datos/partidas.toml");
+        let desde_archivo: ConfigPartida =
+            toml::from_str(&texto).expect("TOML por defecto invalido");
+        assert_eq!(desde_archivo, ConfigPartida::default());
+        assert!(desde_archivo.validar(Some(&raiz_assets)).is_empty());
+        let cargado = ConfigJuego::cargar(ruta);
+        assert!(cargado.aviso.is_none());
+        assert_eq!(cargado.datos.total_enemigos_oleada(1), 20);
+    }
+
+    #[test]
+    fn config_extrapola_oleadas_mas_alla_de_la_lista() {
+        let mut config = ConfigPartida::default();
+        config.oleadas.enemigos = vec![8, 12, 18];
+        config.oleadas.velocidad = vec![50.0, 70.0, 100.0];
+        assert_eq!(config.total_enemigos_oleada(1), 8);
+        assert_eq!(config.total_enemigos_oleada(2), 12);
+        assert_eq!(config.total_enemigos_oleada(3), 18);
+        assert_eq!(config.total_enemigos_oleada(4), 24);
+        assert_eq!(config.total_enemigos_oleada(5), 30);
+        assert_eq!(config.velocidad_base_oleada(1), 50.0);
+        assert_eq!(config.velocidad_base_oleada(3), 100.0);
+        assert_eq!(config.velocidad_base_oleada(4), 130.0);
+        // Con una sola entrada, las oleadas siguientes repiten sus valores.
+        config.oleadas.enemigos = vec![9];
+        config.oleadas.velocidad = vec![75.0];
+        assert_eq!(config.total_enemigos_oleada(6), 9);
+        assert_eq!(config.velocidad_base_oleada(6), 75.0);
+    }
+
+    #[test]
+    fn config_rechaza_valores_invalidos() {
+        let raiz_assets = Path::new(env!("CARGO_MANIFEST_DIR")).join("assets");
+        let mut config = ConfigPartida::default();
+        config.oleadas.enemigos.clear();
+        assert!(!config.validar(Some(&raiz_assets)).is_empty());
+
+        let mut config = ConfigPartida::default();
+        config.oleadas.velocidad.push(120.0);
+        assert!(!config.validar(Some(&raiz_assets)).is_empty());
+
+        let mut config = ConfigPartida::default();
+        config.jugador.velocidad = 0.0;
+        assert!(!config.validar(Some(&raiz_assets)).is_empty());
+
+        let mut config = ConfigPartida::default();
+        config.sprites.enemigo = "../fuera.png".into();
+        assert!(!config.validar(Some(&raiz_assets)).is_empty());
+
+        let config = ConfigPartida {
+            version: 99,
+            ..ConfigPartida::default()
+        };
+        assert!(config.validar(Some(&raiz_assets))[0].contains("version 99"));
+    }
+
+    #[test]
+    fn config_inexistente_usa_defaults_con_aviso() {
+        let dir = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("target")
+            .join("pruebas_config");
+        let _ = fs::create_dir_all(&dir);
+        let ruta = dir.join(format!("no_existe_{}.toml", std::process::id()));
+        let _ = fs::remove_file(&ruta);
+        let cargado = ConfigJuego::cargar(ruta);
+        assert_eq!(cargado.datos, ConfigPartida::default());
+        assert!(cargado.aviso.is_some());
+    }
+
+    #[test]
+    fn config_invalida_cae_a_defaults_con_aviso() {
+        let dir = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("target")
+            .join("pruebas_config");
+        let _ = fs::create_dir_all(&dir);
+        let ruta = dir.join(format!("valor_invalido_{}.toml", std::process::id()));
+        let texto = fs::read_to_string(
+            Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join("assets")
+                .join("datos")
+                .join("partidas.toml"),
+        )
+        .unwrap();
+        fs::write(&ruta, texto.replace("max_activos = 240", "max_activos = 0")).unwrap();
+        let cargado = ConfigJuego::cargar(ruta.clone());
+        assert_eq!(cargado.datos, ConfigPartida::default());
+        assert!(cargado.aviso.as_deref().unwrap_or("").contains("invalida"));
+        let _ = fs::remove_file(&ruta);
+
+        let ruta = dir.join(format!("toml_roto_{}.toml", std::process::id()));
+        fs::write(&ruta, "version = 1\n[jugador\n").unwrap();
+        let cargado = ConfigJuego::cargar(ruta.clone());
+        assert_eq!(cargado.datos, ConfigPartida::default());
+        assert!(cargado.aviso.is_some());
+        let _ = fs::remove_file(&ruta);
     }
 
     #[test]

@@ -283,6 +283,8 @@ name = "arena-bevy"
 version = "0.1.0"
 dependencies = [
  "bevy",
+ "serde",
+ "toml",
 ]
 
 [[package]]

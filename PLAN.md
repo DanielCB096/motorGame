@@ -22,7 +22,7 @@ Decidido con Dani el 28 dic 2026: motor en **Rust con Bevy** (Blood queda solo c
 - Guardado de puntaje máximo en archivo.
 - Criterio: partida completa de principio a fin sin tocar código.
 
-## Tranche 4 · Herramientas y datos
+## Tranche 4 · Herramientas y datos — implementado y medido (28-dic-2026; evidencia en `evidencia/tranche4/RESULTADOS.md`)
 - Configuración de oleadas/enemigos desde archivo (RON/TOML), sin recompilar.
 - Carga de sprites desde carpeta assets con nombres claros.
 

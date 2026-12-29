@@ -1,0 +1,40 @@
+# Configuración alternativa para la evidencia del tranche 4.
+# Se lanza el MISMO ejecutable con ARENA_BEVY_CONFIG_FILE apuntando aquí:
+# oleada 1 = 8 enemigos, oleada 2 = 12, vida 60, 25 puntos por baja y
+# bonus de 100 al superar la oleada. No se recompila nada.
+
+version = 1
+
+[jugador]
+vida = 60
+velocidad = 360.0
+radio = 18.0
+intervalo_disparo = 0.10
+velocidad_proyectil = 950.0
+distancia_boca = 30.0
+enfriamiento_golpe = 0.85
+
+[proyectil]
+radio = 6.0
+
+[enemigos]
+radio = 14.0
+dano = 5
+puntos_por_baja = 25
+bonus_por_oleada = 100
+max_activos = 50
+intervalo_aparicion = 0.04
+pausa_entre_oleadas = 0.6
+variacion_velocidad = 0.0
+particulas_por_baja = 12
+duracion_particula = 0.7
+
+[oleadas]
+enemigos = [8, 12, 18]
+velocidad = [55.0, 85.0, 115.0]
+
+[sprites]
+jugador = "sprites/jugador.png"
+enemigo = "sprites/enemigo.png"
+proyectil = "sprites/proyectil.png"
+particula = "sprites/particula.png"

@@ -1,0 +1,231 @@
+{
+  "exe": "C:\\proyectos\\proyectos\\motorGame\\target\\debug\\arena-bevy.exe",
+  "exe_sha256": "5b0f8bd65c774eb7d492f04792becde8f2900d8bf331f38e611fbd999d47bcee",
+  "entrada": "mensajes Win32 dirigidos a la ventana; teclado para menú/juego",
+  "captura": "PrintWindow (PW_RENDERFULLCONTENT) sobre el área cliente",
+  "config_por_defecto": "C:\\proyectos\\proyectos\\motorGame\\assets\\datos\\partidas.toml",
+  "config_prueba": {
+    "configuracion": [
+      "C:\\proyectos\\proyectos\\motorGame\\evidencia\\tranche4\\config_prueba.toml | version 1 | 3 oleadas | oleada 1: 8 enemigos | max activos 50"
+    ],
+    "oleadas": [
+      "Oleada 1 superada: +100 puntos (total 300)",
+      "Oleada 2: 12 enemigos"
+    ],
+    "fps_jugando": {
+      "muestras": 6,
+      "min": 48.8,
+      "max": 60.1,
+      "media": 58.1
+    },
+    "errores": 0,
+    "avisos": 0
+  },
+  "config_invalida": {
+    "configuracion": [
+      "C:\\proyectos\\proyectos\\motorGame\\evidencia\\tranche4\\config_invalida.toml | version 1 | 7 oleadas | oleada 1: 20 enemigos | max activos 240"
+    ],
+    "avisos": [
+      "2026-12-29T03:25:57.452997Z  WARN arena_bevy: Configuracion: Configuracion invalida (enemigos.max_activos debe estar entre 1 y 2000); se usan los valores por defecto."
+    ],
+    "oleadas": [],
+    "fps_jugando": {
+      "muestras": 1,
+      "min": 60.1,
+      "max": 60.1,
+      "media": 60.1
+    },
+    "errores": 0
+  },
+  "default_titulo_ola1": "Arena Bevy · Tranche 4 · O1 E20 · 60 FPS",
+  "cierre_forzado_1": false,
+  "codigo_salida_1": 0,
+  "prueba_titulo_ola1": "Arena Bevy · Tranche 4 · O1 E8 · 60 FPS",
+  "prueba_titulo_ola2": "Arena Bevy · Tranche 4 · O2 E12 · 60 FPS",
+  "cierre_forzado_2": false,
+  "codigo_salida_2": 0,
+  "gif_combate": true,
+  "invalida_titulo_ola1": "Arena Bevy · Tranche 4 · O1 E20 · 60 FPS",
+  "cierre_forzado_3": false,
+  "codigo_salida_3": 0,
+  "capturas": [
+    "01_menu_por_defecto.png",
+    "02_partida_por_defecto_20_enemigos.png",
+    "03_config_prueba_8_enemigos.png",
+    "04_config_prueba_combate.png",
+    "05_config_prueba_ola2_12_enemigos.png",
+    "06_menu_config_invalida.png",
+    "07_fallback_por_defecto_20_enemigos.png"
+  ],
+  "fps_jugando_total": {
+    "muestras": 8,
+    "min": 48.8,
+    "max": 60.1,
+    "media": 58.6
+  },
+  "fps_registros": [
+    {
+      "fps": 21.9,
+      "estado": "menu",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "menu",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 26.9,
+      "estado": "menu",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 60,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 8,
+      "pico": 8,
+      "vida": 60,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 5,
+      "pico": 8,
+      "vida": 60,
+      "puntos": 75,
+      "record": 75,
+      "particulas": 24
+    },
+    {
+      "fps": 48.8,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 3,
+      "pico": 8,
+      "vida": 60,
+      "puntos": 125,
+      "record": 125,
+      "particulas": 12
+    },
+    {
+      "fps": 60.1,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 1,
+      "pico": 8,
+      "vida": 60,
+      "puntos": 175,
+      "record": 175,
+      "particulas": 12
+    },
+    {
+      "fps": 60.0,
+      "estado": "jugando",
+      "oleada": 2,
+      "enemigos": 3,
+      "pico": 8,
+      "vida": 60,
+      "puntos": 300,
+      "record": 300,
+      "particulas": 0
+    },
+    {
+      "fps": 27.6,
+      "estado": "menu",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "menu",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 60.1,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    }
+  ],
+  "max_particulas": 24,
+  "errores_log": [],
+  "avisos_log": [
+    "2026-12-29T03:25:57.452997Z  WARN arena_bevy: Configuracion: Configuracion invalida (enemigos.max_activos debe estar entre 1 y 2000); se usan los valores por defecto."
+  ],
+  "duracion_total_s": 21.1,
+  "default": {
+    "configuracion": [
+      "C:\\proyectos\\proyectos\\motorGame\\assets\\datos\\partidas.toml | version 1 | 7 oleadas | oleada 1: 20 enemigos | max activos 240"
+    ],
+    "oleadas": [],
+    "fps_jugando": {
+      "muestras": 1,
+      "min": 60.0,
+      "max": 60.0,
+      "media": 60.0
+    },
+    "errores": 0,
+    "avisos": 0
+  }
+}

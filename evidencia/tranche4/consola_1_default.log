@@ -1,0 +1,16 @@
+2026-12-29T03:25:41.030529Z  INFO bevy_diagnostic::system_information_diagnostics_plugin::internal: SystemInfo { os: "Windows 11 Pro", kernel: "26300", cpu: "AMD Ryzen 7 5700X 8-Core Processor", core_count: "8", memory: "31.9 GiB" }
+2026-12-29T03:25:41.502661Z  INFO bevy_render::renderer: AdapterInfo { name: "NVIDIA GeForce RTX 4060", vendor: 4318, device: 10370, device_type: DiscreteGpu, device_pci_bus_id: "0000:0b:00.0", driver: "NVIDIA", driver_info: "610.88", backend: Vulkan, subgroup_min_size: 32, subgroup_max_size: 32, transient_saves_memory: Some(false), limit_bucket: None }
+2026-12-29T03:25:41.921123Z  INFO bevy_pbr::cluster: GPU clustering is supported on this device.
+2026-12-29T03:25:41.921309Z  INFO bevy_render::batching::gpu_preprocessing: GPU preprocessing is fully supported on this device.
+2026-12-29T03:25:41.925127Z  INFO bevy_winit::system: Creating new window Arena Bevy · Tranche 4 (80v0)
+2026-12-29T03:25:41.960909Z  INFO arena_bevy: Audio: musica en bucle (volumen 0.18) y SFX de disparo e impacto preparados
+2026-12-29T03:25:41.961004Z  INFO arena_bevy: Configuracion cargada: C:\proyectos\proyectos\motorGame\assets\datos\partidas.toml | version 1 | 7 oleadas | oleada 1: 20 enemigos | max activos 240
+2026-12-29T03:25:41.961024Z  INFO arena_bevy: Sprites: jugador=sprites/jugador.png | enemigo=sprites/enemigo.png | proyectil=sprites/proyectil.png | particula=sprites/particula.png
+2026-12-29T03:25:41.961036Z  INFO arena_bevy: Arena Bevy · Tranche 4 · menu listo | record 0 | archivo C:\proyectos\proyectos\motorGame\evidencia\tranche4\record_default.json
+2026-12-29T03:25:43.713893Z  INFO arena_bevy: FPS: 21.9 | estado=menu | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=0 | particulas=0
+2026-12-29T03:25:44.730688Z  INFO arena_bevy: FPS: 60.0 | estado=menu | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=0 | particulas=0
+2026-12-29T03:25:44.846707Z  INFO arena_bevy: Partida iniciada: oleada 1 con 20 enemigos
+2026-12-29T03:25:45.746462Z  INFO arena_bevy: FPS: 60.0 | estado=jugando | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=0 | particulas=0
+2026-12-29T03:25:46.480876Z  INFO arena_bevy: Oleada 1 desplegada: 20 enemigos en pantalla (activos: 20)
+2026-12-29T03:25:46.684125Z  INFO bevy_window::system: No windows are open, exiting
+2026-12-29T03:25:46.684217Z  INFO bevy_winit::system: Closing window 80v0
