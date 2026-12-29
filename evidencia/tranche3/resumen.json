@@ -1,0 +1,425 @@
+{
+  "entrada": "mensajes Win32 dirigidos a la ventana (teclado y ratón) + observador de botones UI",
+  "captura": "PrintWindow con PW_RENDERFULLCONTENT sobre el área cliente",
+  "record_evidencia": "C:\\proyectos\\proyectos\\motorGame\\evidencia\\tranche3\\record_guardado.json",
+  "menu_inicial": {
+    "record_en_titulo": 0,
+    "titulo": "Arena Bevy · Tranche 3 · MENU · RECORD 0 · 23 FPS"
+  },
+  "capturas": [
+    "01_menu_inicial.png",
+    "02_partida_oleada1.png",
+    "03_pausa.png",
+    "04_derrota_nuevo_record.png",
+    "05_reinicio_partida.png",
+    "06_menu_con_record.png",
+    "07_menu_tras_relanzar.png"
+  ],
+  "titulo_antes_de_pausa": "Arena Bevy · Tranche 3 · O1 E9 · 60 FPS",
+  "pausa_congela": true,
+  "reanudar_con_p_ok": true,
+  "derrota": {
+    "titulo": "Arena Bevy · Tranche 3 · DERROTA · 150 pts · RECORD 150 · NUEVO RECORD",
+    "puntos": 150,
+    "record": 150,
+    "nuevo_record": true,
+    "t_s": 28.7
+  },
+  "record_tras_derrota": {
+    "version": 1,
+    "record": 150
+  },
+  "tecla_r_reinicia": true,
+  "menu_tras_partida": {
+    "record_en_titulo": 150,
+    "titulo": "Arena Bevy · Tranche 3 · MENU · RECORD 150 · 60 FPS"
+  },
+  "gif_combate": true,
+  "cierre_forzado_1": false,
+  "codigo_salida_1": 0,
+  "menu_tras_relanzar": {
+    "record_en_titulo": 150,
+    "titulo": "Arena Bevy · Tranche 3 · MENU · RECORD 150 · 29 FPS"
+  },
+  "cierre_forzado_2": false,
+  "codigo_salida_2": 0,
+  "fps_jugando": {
+    "muestras": 24,
+    "min": 59.8,
+    "max": 60.2,
+    "media": 60.0
+  },
+  "fps_registros": [
+    {
+      "fps": 22.8,
+      "estado": "menu",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "menu",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 59.8,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 20,
+      "pico": 20,
+      "vida": 100,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 60.2,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 16,
+      "pico": 20,
+      "vida": 100,
+      "puntos": 40,
+      "record": 40,
+      "particulas": 14
+    },
+    {
+      "fps": 60.0,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 11,
+      "pico": 20,
+      "vida": 100,
+      "puntos": 90,
+      "record": 90,
+      "particulas": 14
+    },
+    {
+      "fps": 60.0,
+      "estado": "pausa",
+      "oleada": 1,
+      "enemigos": 9,
+      "pico": 20,
+      "vida": 100,
+      "puntos": 110,
+      "record": 110,
+      "particulas": 7
+    },
+    {
+      "fps": 60.0,
+      "estado": "pausa",
+      "oleada": 1,
+      "enemigos": 9,
+      "pico": 20,
+      "vida": 100,
+      "puntos": 110,
+      "record": 110,
+      "particulas": 7
+    },
+    {
+      "fps": 60.0,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 8,
+      "pico": 20,
+      "vida": 100,
+      "puntos": 120,
+      "record": 120,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 6,
+      "pico": 20,
+      "vida": 100,
+      "puntos": 140,
+      "record": 140,
+      "particulas": 7
+    },
+    {
+      "fps": 60.0,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 5,
+      "pico": 20,
+      "vida": 100,
+      "puntos": 150,
+      "record": 150,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 5,
+      "pico": 20,
+      "vida": 100,
+      "puntos": 150,
+      "record": 150,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 5,
+      "pico": 20,
+      "vida": 100,
+      "puntos": 150,
+      "record": 150,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 5,
+      "pico": 20,
+      "vida": 100,
+      "puntos": 150,
+      "record": 150,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 5,
+      "pico": 20,
+      "vida": 100,
+      "puntos": 150,
+      "record": 150,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 5,
+      "pico": 20,
+      "vida": 100,
+      "puntos": 150,
+      "record": 150,
+      "particulas": 0
+    },
+    {
+      "fps": 59.9,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 5,
+      "pico": 20,
+      "vida": 100,
+      "puntos": 150,
+      "record": 150,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 5,
+      "pico": 20,
+      "vida": 100,
+      "puntos": 150,
+      "record": 150,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 5,
+      "pico": 20,
+      "vida": 100,
+      "puntos": 150,
+      "record": 150,
+      "particulas": 0
+    },
+    {
+      "fps": 60.1,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 5,
+      "pico": 20,
+      "vida": 80,
+      "puntos": 150,
+      "record": 150,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 5,
+      "pico": 20,
+      "vida": 70,
+      "puntos": 150,
+      "record": 150,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 5,
+      "pico": 20,
+      "vida": 60,
+      "puntos": 150,
+      "record": 150,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 5,
+      "pico": 20,
+      "vida": 50,
+      "puntos": 150,
+      "record": 150,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 5,
+      "pico": 20,
+      "vida": 40,
+      "puntos": 150,
+      "record": 150,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 5,
+      "pico": 20,
+      "vida": 30,
+      "puntos": 150,
+      "record": 150,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 5,
+      "pico": 20,
+      "vida": 10,
+      "puntos": 150,
+      "record": 150,
+      "particulas": 0
+    },
+    {
+      "fps": 59.9,
+      "estado": "derrota",
+      "oleada": 1,
+      "enemigos": 5,
+      "pico": 20,
+      "vida": 0,
+      "puntos": 150,
+      "record": 150,
+      "particulas": 0
+    },
+    {
+      "fps": 60.1,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 150,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 150,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "menu",
+      "oleada": 1,
+      "enemigos": 13,
+      "pico": 13,
+      "vida": 100,
+      "puntos": 0,
+      "record": 150,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "menu",
+      "oleada": 1,
+      "enemigos": 13,
+      "pico": 13,
+      "vida": 100,
+      "puntos": 0,
+      "record": 150,
+      "particulas": 0
+    },
+    {
+      "fps": 28.6,
+      "estado": "menu",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 150,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "menu",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 150,
+      "particulas": 0
+    }
+  ],
+  "max_particulas": 14,
+  "audio_cargado": true,
+  "records_guardados_en_log": 7,
+  "partidas_iniciadas": 2,
+  "hitos": [],
+  "errores_log": [],
+  "avisos_log": [],
+  "duracion_total_s": 37.4
+}

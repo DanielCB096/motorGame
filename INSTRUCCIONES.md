@@ -1,7 +1,7 @@
 # Continuar el proyecto en otro equipo (Windows)
 
 Guía paso a paso para ponerse a trabajar en `motorGame` desde otro PC con Windows.
-Estado actual: **tranches 1 y 2 terminados y medidos**; el siguiente es el **tranche 3** (no empezar sin indicación de Dani).
+Estado actual: **tranches 1, 2 y 3 terminados y medidos**; el siguiente es el **tranche 4** (no empezar sin indicación de Dani).
 
 Repositorio: <https://github.com/DanielCB096/motorGame>
 
@@ -96,36 +96,38 @@ cargo run
 
 **Qué debe pasar al ejecutar `cargo run`:**
 
-- Se abre una ventana de 1280×720 titulada `Arena Bevy · Tranche 2 · O1 E0 · NN FPS` (el título cambia con oleada, enemigos activos y FPS).
-- Fondo azul oscuro, arena rectangular con borde azul, una nave dorada de 64×64 en el centro y enemigos rojos (rombos) que nacen en el perímetro y persiguen al jugador.
-- `W A S D` o flechas mueven la nave (diagonal normalizada, 320 px/s) dentro de los límites de la arena. El ratón apunta y el clic izquierdo mantenido dispara; **Espacio** dispara con apuntado automático al enemigo más cercano.
-- HUD: `VIDA NNN/100`, `OLEADA N | ENEMIGOS M` (vivos + por aparecer) y `PUNTOS NNNNNN`. Cada baja da 10 puntos y cada oleada superada 50 × oleada. La oleada 1 tiene 20 enemigos y cada una suma 15 (oleada 7 = 110). Cada contacto quita 10 de vida con 0,85 s de invulnerabilidad. Al llegar la vida a 0 aparece `DERROTA` y la partida se congela; el menú, reinicio y pausa completos son del tranche 3.
-- En consola se escribe `FPS: NN.N | estado=… | oleada=… | enemigos=… | pico=… | vida=… | puntos=…` cada segundo y no debe aparecer ningún `ERROR` ni `WARN`.
+- Se abre una ventana de 1280×720 titulada `Arena Bevy · Tranche 3 · MENU · RECORD 0 · NN FPS` con el menú principal: **JUGAR**, récord actual, controles y ayuda.
+- `Enter`, `Espacio`, el botón **JUGAR** o el mando (`A`/Sur o `Start`) inician la partida. Fondo azul oscuro, arena rectangular con borde azul, nave dorada en el centro y enemigos rojos (rombos) en el perímetro.
+- `W A S D` o flechas mueven la nave (320 px/s). El ratón apunta y el clic izquierdo mantenido dispara; **Espacio** dispara con apuntado automático al enemigo más cercano.
+- `Esc` o `P` pausan y reanudan (mando: `Start`). En pausa, `M` o el botón **VOLVER AL MENU** vuelven al menú. Debe oírse música en bucle (volumen bajo), disparos e impactos; los enemigos derrotados sueltan partículas naranjas.
+- HUD: `VIDA NNN/100`, `OLEADA N | ENEMIGOS M` y `PUNTOS NNNNNN`. Al morir aparece **DERROTA** con oleada, puntos y récord; si se supera el récord sale **NUEVO RECORD**. `R` o `Enter` (o **REINTENTAR**) reinician la partida; **VOLVER AL MENU** regresa al menú.
+- El récord se guarda en `%LOCALAPPDATA%\ArenaBevy\record.json` (con `.bak` del anterior). Para una prueba aislada puedes redirigirlo: `$env:ARENA_BEVY_RECORD_FILE = "C:\ruta\record_prueba.json"`.
+- En consola se escribe `FPS: NN.N | estado=… | oleada=… | enemigos=… | pico=… | vida=… | puntos=… | record=… | particulas=…` cada segundo y no debe aparecer ningún `ERROR` ni `WARN` en una partida normal.
 
 > **Importante con los assets:** `cargo run` define `CARGO_MANIFEST_DIR` y Bevy encuentra `assets/sprite.png`. Si lanzas `target\debug\arena-bevy.exe` directamente, Bevy busca `assets\` **junto al ejecutable**: copia la carpeta `assets\` al lado del `.exe` o define `$env:BEVY_ASSET_ROOT = (Get-Location).Path`. Sin eso sale `ERROR bevy_asset::server: Path not found: ...\target\debug\assets\sprite.png` y no se ve la nave.
 
 Para solo compilar: `cargo build` → `target\debug\arena-bevy.exe`.
 
-## 4. Comprobar que todo va bien (reproducir la evidencia del tranche 2)
+## 4. Comprobar que todo va bien (reproducir la evidencia del tranche 3)
 
 ```powershell
 python -m pip install pillow    # solo la primera vez
 cargo build
-python tools/evidencia_tranche2.py            # partida automatizada de oleadas 1 a 7 + capturas + GIFs (~65 s)
-python tools/evidencia_tranche2.py --derrota  # prueba aparte de la pantalla de derrota (~16 s)
-cargo test                                   # 4 pruebas unitarias
+python tools/evidencia_tranche3.py   # flujo completo menú -> partida -> pausa -> derrota -> reinicio -> menú -> relanzar (~37 s)
+cargo test                           # 9 pruebas unitarias
 ```
 
-`tools/evidencia_tranche2.py` lanza el ejecutable, lee oleada/enemigos/FPS del título de la ventana (sin OCR), le envía entrada de teclado y ratón con mensajes Win32 (`WM_KEYDOWN/WM_KEYUP`, `WM_MOUSEMOVE/WM_LBUTTONDOWN/UP`) y captura la ventana real con `PrintWindow` aunque otra aplicación tenga el foco. Recorre las oleadas 1 a 7 con una ruta de esquiva y disparo asistido, comprueba el apuntado manual con ratón al principio y, en la oleada 7, suelta Espacio para dejar aparecer a todos los enemigos. Debe terminar con **110 enemigos activos** en la captura, 0 `ERROR`/0 `WARN`, código de salida 0 y cierre con `WM_CLOSE`. Deja en `evidencia/tranche2/`:
+`tools/evidencia_tranche3.py` reutiliza las utilidades Win32 de `evidencia_tranche2.py` (entrada por mensajes dirigidos a la ventana y capturas con `PrintWindow`, sin depender de que el juego tenga el foco). Redirige el récord a `evidencia/tranche3/record_guardado.json`, juega con teclado una partida real, pausa, reanuda, se deja derrotar, pulsa `R` para reiniciar, vuelve al menú y **relanza el proceso** para comprobar que el récord persiste. Debe terminar con `"error": null`, 0 `ERROR`/0 `WARN`, código de salida 0 y cierre con `WM_CLOSE`, y dejar en `evidencia/tranche3/`:
 
-- `resumen.json`, `consola_limpia.log` y `consola_ejecucion.log` de la partida completa;
-- `01_inicio.png` … `06_apuntado_manual_raton.png`, `combate.gif` y `oleada7.gif`;
-- con `--derrota`: `07_derrota.png`, `resumen_derrota.json` y `consola_derrota.log`;
-- `--rapido` omite GIF y capturas intermedias (2/4/6) para una pasada más corta.
+- `resumen.json`, `consola_limpia.log`, `consola_ejecucion_1.log` y `consola_ejecucion_2.log`;
+- `record_guardado.json` y `record_guardado.json.bak` (la escritura atómica deja el anterior como respaldo);
+- `01_menu_inicial.png` … `07_menu_tras_relanzar.png` y `combate.gif`.
 
-Revisa que en `consola_limpia.log` / `consola_derrota.log` no haya líneas `ERROR` ni `WARN`, y que `resumen.json` tenga `"error": null` y `"enemigos_en_captura": 110`. En la PC de Dani, con la ventana en primer plano, también funciona la entrada real de teclado/ratón; el script usa mensajes dirigidos a la ventana para no depender del foco.
+Revisa que en `consola_limpia.log` no haya líneas `ERROR` ni `WARN` y que `resumen.json` tenga `"error": null`, `"pausa_congela": true`, `"audio_cargado": true`, `"max_particulas"` > 0, `"partidas_iniciadas": 2` y que el récord de `menu_tras_relanzar` coincida con el de `derrota`. Los botones de la UI usan los widgets de Bevy 0.20; se pueden pulsar con ratón cuando la ventana tiene el foco normal, y toda la evidencia usa teclado para no depender del foco.
 
-> **Tranche 1 (evidencia histórica):** `tools/evidencia_tranche1.py` corresponde al juego anterior, en el commit `8c93745`. No lo ejecutes contra el código actual: sobrescribiría `evidencia/tranche1/` con capturas del tranche 2. Para reproducirlo, crea un worktree de ese commit (`git worktree add ..\motorGame-tranche1 8c93745`), compila allí y ejecuta su script.
+> **Evidencia histórica:** el tranche 2 corresponde al commit `95a923a` (allí `tools/evidencia_tranche2.py` recorre las oleadas 1–7 y llega a 110 enemigos, con `--rapido` y `--derrota`); el tranche 1 corresponde al commit `8c93745` con `tools/evidencia_tranche1.py`. No ejecutes esos scripts contra el código actual: el juego ya arranca en el menú y aquellos scripts asumen el estado antiguo. Para reproducirlas, crea un worktree de cada commit (`git worktree add ..\motorGame-tranche2 95a923a`, etc.), compila allí y ejecuta su script.
+
+Para regenerar los OGG originales (opcional; requiere `ffmpeg` con libvorbis): `python tools/generar_audio.py`.
 
 Medir el tiempo de compilación en caliente:
 
@@ -140,11 +142,15 @@ Measure-Command { cargo build }
 motorGame/
 ├── Cargo.toml / Cargo.lock   # bevy = "0.20.1" (features por defecto: 2d, 3d, ui, audio; gamepad vía bevy_gilrs)
 ├── assets/sprite.png         # nave dorada 64×64 (pixel art)
-├── src/main.rs               # tranche 2: arena, cámara cenital, ECS (jugador/enemigos/proyectiles), oleadas, colisiones, HUD, derrota y FPS
+├── assets/audio/             # musica.ogg, disparo.ogg, impacto.ogg
+├── src/main.rs               # tranche 3: estados (menú/juego/derrota), pausa, UI, ECS, audio, partículas, récord y pruebas
+├── tools/generar_audio.py    # síntesis reproducible de los OGG (Python + ffmpeg)
 ├── tools/evidencia_tranche1.py
 ├── tools/evidencia_tranche2.py
+├── tools/evidencia_tranche3.py
 ├── evidencia/tranche1/       # RESULTADOS.md, capturas, GIF, logs (histórico, commit 8c93745)
-├── evidencia/tranche2/       # RESULTADOS.md, capturas 01..07, GIFs, logs, resúmenes JSON y pruebas
+├── evidencia/tranche2/       # RESULTADOS.md, capturas, GIFs, logs (histórico, commit 95a923a)
+├── evidencia/tranche3/       # RESULTADOS.md, capturas 01..07, GIF, logs, récord de prueba y pruebas
 ├── PLAN.md                   # plan de los 5 tranches y riesgos
 ├── README.md                 # resumen, versiones y estado
 └── INSTRUCCIONES.md          # este archivo
@@ -183,5 +189,11 @@ motorGame/
   - 4 pruebas unitarias en verde, `cargo fmt --check` y `cargo clippy --all-targets` sin advertencias.
   - Tiempos de compilación de esa pasada (frío y caliente) y entorno en [`evidencia/tranche2/RESULTADOS.md`](evidencia/tranche2/RESULTADOS.md); se midió en otro PC Windows con Rust 1.101 `x86_64-pc-windows-gnu` (sin workload C++ de Visual Studio), sin cambiar dependencias.
   - Mando: movimiento, stick derecho y botones implementados y compilados; **sin probar con mando físico**.
-- **Siguiente: Tranche 3 · Juego de prueba cerrado** (esperar indicación de Dani): menú, partida, game over con reinicio, pausa, audio básico (disparo, impacto, música/loop), partículas al morir enemigos y guardado del puntaje máximo en archivo. Criterio: partida completa de principio a fin sin tocar código.
+- **Tranche 3 · Juego de prueba cerrado: terminado y medido** (28-dic-2026). Resultados en [`evidencia/tranche3/RESULTADOS.md`](evidencia/tranche3/RESULTADOS.md).
+  - Menú con **JUGAR**, pausa con **REANUDAR** / **VOLVER AL MENÚ**, derrota con **NUEVO RÉCORD** y **REINTENTAR** / **VOLVER AL MENÚ**; atajos de teclado y mando equivalentes.
+  - Audio original: música en bucle + SFX de disparo e impacto; partículas naranjas al morir enemigos; récord máximo en JSON versionado con escritura atómica, `.bak` y carga defensiva.
+  - Evidencia E2E: menú → partida → pausa congelada → reanudar → derrota con **150 puntos / NUEVO RECORD** → reinicio → menú → relanzar con el récord **150** persistido; 24 muestras de FPS de juego con **media 60,0** (59,8–60,2), 0 `ERROR`/0 `WARN`, dos ejecuciones con salida 0, 9 pruebas unitarias en verde.
+  - Tiempos de compilación, capturas y límites en [`evidencia/tranche3/RESULTADOS.md`](evidencia/tranche3/RESULTADOS.md). Sigue siendo otro PC Windows con Rust 1.101 GNU y sin cambios en `Cargo.toml`/`Cargo.lock`.
+  - Mando: navegación de menús/pausa/derrota con `Start`/`Sur` y stick derecho para apuntar/disparar implementados y compilados; **sin probar con mando físico**.
+- **Siguiente: Tranche 4 · Herramientas y datos** (esperar indicación de Dani): configuración de oleadas/enemigos desde archivo RON/TOML sin recompilar y carga de sprites desde `assets/` con nombres claros.
 - Revisa `git log --oneline -5` para ver los últimos commits.

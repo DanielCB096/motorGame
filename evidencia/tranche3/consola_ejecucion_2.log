@@ -1,0 +1,11 @@
+2026-12-29T02:35:14.452876Z  INFO bevy_diagnostic::system_information_diagnostics_plugin::internal: SystemInfo { os: "Windows 11 Pro", kernel: "26300", cpu: "AMD Ryzen 7 5700X 8-Core Processor", core_count: "8", memory: "31.9 GiB" }
+2026-12-29T02:35:14.801598Z  INFO bevy_render::renderer: AdapterInfo { name: "NVIDIA GeForce RTX 4060", vendor: 4318, device: 10370, device_type: DiscreteGpu, device_pci_bus_id: "0000:0b:00.0", driver: "NVIDIA", driver_info: "610.88", backend: Vulkan, subgroup_min_size: 32, subgroup_max_size: 32, transient_saves_memory: Some(false), limit_bucket: None }
+2026-12-29T02:35:15.177162Z  INFO bevy_pbr::cluster: GPU clustering is supported on this device.
+2026-12-29T02:35:15.177345Z  INFO bevy_render::batching::gpu_preprocessing: GPU preprocessing is fully supported on this device.
+2026-12-29T02:35:15.180503Z  INFO bevy_winit::system: Creating new window Arena Bevy · Tranche 3 (79v0)
+2026-12-29T02:35:15.216479Z  INFO arena_bevy: Audio: musica en bucle (volumen 0.18) y SFX de disparo e impacto preparados
+2026-12-29T02:35:15.216527Z  INFO arena_bevy: Arena Bevy · Tranche 3 · menu listo | record 150 | archivo C:\proyectos\proyectos\motorGame\evidencia\tranche3\record_guardado.json
+2026-12-29T02:35:16.604906Z  INFO arena_bevy: FPS: 28.6 | estado=menu | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=150 | particulas=0
+2026-12-29T02:35:17.621285Z  INFO arena_bevy: FPS: 60.0 | estado=menu | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=150 | particulas=0
+2026-12-29T02:35:18.207763Z  INFO bevy_window::system: No windows are open, exiting
+2026-12-29T02:35:18.207861Z  INFO bevy_winit::system: Closing window 79v0

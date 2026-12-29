@@ -16,7 +16,7 @@ Decidido con Dani el 28 dic 2026: motor en **Rust con Bevy** (Blood queda solo c
 - HUD mínimo: vida, oleada, puntaje.
 - Evidencia: captura con 100+ enemigos en pantalla y FPS medido.
 
-## Tranche 3 · Juego de prueba cerrado
+## Tranche 3 · Juego de prueba cerrado — implementado y medido (28-dic-2026; evidencia en `evidencia/tranche3/RESULTADOS.md`)
 - Arena completa: menú, partida, game over, reinicio, pausa.
 - Audio básico (disparo, impacto, música o loop), partículas al morir enemigos.
 - Guardado de puntaje máximo en archivo.
