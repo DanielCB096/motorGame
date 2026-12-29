@@ -1,7 +1,7 @@
 # Continuar el proyecto en otro equipo (Windows)
 
 Guía paso a paso para ponerse a trabajar en `motorGame` desde otro PC con Windows.
-Estado actual: **tranches 1, 2, 3, 4, 5 y 6 terminados y medidos**. El tranche 6 era la fase elegida tras el 5 y está pendiente del visto bueno de Dani; no hay tranche 7 definido.
+Estado actual: **tranches 1, 2, 3, 4, 5, 6 y 7 terminados y medidos**. El tranche 7 fue la modularización de `main.rs` (sin cambios de comportamiento) y está pendiente del visto bueno de Dani; no hay tranche 8 definido.
 
 Repositorio: <https://github.com/DanielCB096/motorGame>
 
@@ -11,7 +11,7 @@ Repositorio: <https://github.com/DanielCB096/motorGame>
 - Git
 - **Rust ≥ 1.97.1** (probado con **1.101.0**; Bevy 0.20.1 pide MSRV 1.97.1)
 - **Visual Studio Build Tools** con la carga de trabajo **«Desarrollo para escritorio con C++»** (MSVC + Windows SDK). En la PC de referencia: VS Build Tools 2026 (MSVC 14.51) y Windows SDK 10.0.26100.0.
-- Varios GB de disco libre (el `target/` con Bevy ocupa bastante; el ejecutable debug GNU del T6 pesó ~1,97 GiB y el release 187 MiB)
+- Varios GB de disco libre (el `target/` con Bevy ocupa bastante; el ejecutable debug GNU del T7 pesó ~1,97 GiB y el release 187,43 MiB)
 - Python 3 + Pillow para reproducir la evidencia E2E de escritorio
 - Para la **prueba Wasm** (opcional): target `wasm32-unknown-unknown`, CLI `wasm-bindgen` **0.2.131** y Python `websockets`; para el build release no se necesita nada extra
 
@@ -98,7 +98,7 @@ cargo run
 ```
 
 - La **primera vez** descarga ~576 crates (~80 s de `cargo fetch`) y compila Bevy en frío: **10 min 35 s** medidos en la PC de referencia (i5-13420H, 8 GB RAM, Intel UHD, 12 hilos).
-- Después, un cambio pequeño en `src/main.rs` tardó **2 min 15 s** en la PC de Dani (casi todo es el enlazado de MSVC del binario debug). En el PC de evidencia del tranche 6 (Ryzen 7 5700X, Rust GNU) el build incremental de debug tardó **13,8 s**, el release **16,7 s** y Wasm **9,4 s**; en frío, los builds de referencia del T5 fueron release **5 min 56 s** y Wasm **4 min 41 s**. Son máquinas y toolchains distintos, no comparar 1:1.
+- Después, un cambio pequeño en `src/main.rs` tardó **2 min 15 s** en la PC de Dani (casi todo es el enlazado de MSVC del binario debug). En el PC de evidencia (Ryzen 7 5700X, Rust GNU) los builds incrementales del T7 fueron debug **14,1 s**, release **15,3 s** y Wasm **8,9 s** (en T6: debug 13,8 s, release 16,7 s, Wasm 9,4 s); en frío, los builds de referencia del T5 fueron release **5 min 56 s** y Wasm **4 min 41 s**. Son máquinas y toolchains distintos, no comparar 1:1.
 - Si la compilación se queda sin memoria con 8 GB de RAM, limita los trabajos paralelos y reintenta:
   ```powershell
   $env:CARGO_BUILD_JOBS = "6"
@@ -121,12 +121,12 @@ cargo run
 Para solo compilar en debug: `cargo build` → `target\debug\arena-bevy.exe`.
 Para el release: `cargo build --release` → `target\release\arena-bevy.exe` y luego `python tools\empaquetar_windows.py`.
 
-## 4. Comprobar que todo va bien (reproducir la evidencia del tranche 6)
+## 4. Comprobar que todo va bien (reproducir la evidencia del tranche 6/T7)
 
 ```powershell
 python -m pip install pillow    # solo la primera vez (para la evidencia E2E)
 cargo build
-python tools/evidencia_tranche6.py   # E2E T6: 2D + arena 3D, botones, derrota y reintento (~40 s)
+python tools/evidencia_tranche6.py   # E2E de regresión T6/T7: 2D + arena 3D, botones, derrota y reintento (~40 s)
 cargo test                           # 17 pruebas unitarias
 ```
 
@@ -180,9 +180,22 @@ python -m http.server 8000 --directory dist/arena-bevy-wasm
 
 **Límites Wasm:** usa la configuración por defecto embebida (no lee el TOML), el récord queda en 0 y no se guarda, el audio necesita un clic/gesto del usuario y el sitio debe servirse por HTTP(S), no abrirse con `file://`. Los FPS de la prueba headless (4–6) son con SwiftShader por software y **no** representan el rendimiento con GPU; no se probó en Edge/Firefox/Safari/móviles.
 
+### Evidencia del Tranche 7 (modularización)
+
+El Tranche 7 no añadió una prueba nueva: reorganizó `src/main.rs` en 9 módulos (`main`, `inicio`, `config`, `comun`, `arena2d`, `arena3d`, `hud`, `audio`, `record`) sin cambiar comportamiento. `main.rs` bajó de 3.172 a 136 líneas; el módulo mayor, `arena3d.rs`, tiene 747. Las 17 pruebas siguen pasando y se repartieron junto a su código. Para reproducir su evidencia, reutiliza la E2E del T6 **sin modificar el script**, redirigiendo la salida:
+
+```powershell
+$env:ARENA_BEVY_EVIDENCIA_SALIDA = (Join-Path (Get-Location).Path 'evidencia\tranche7')
+Remove-Item Env:ARENA_BEVY_EVIDENCIA_EXE -ErrorAction SilentlyContinue
+Remove-Item Env:ARENA_BEVY_EVIDENCIA_SIN_MANIFEST -ErrorAction SilentlyContinue
+python tools\evidencia_tranche6.py          # debe dar 17/17 aparte y esta E2E con 0 ERROR/0 WARN
+```
+
+Resultados de la pasada T7: debug 40,6 s y release 39,3 s, 0 `ERROR`/0 `WARN`, código 0; 2D **60,0 FPS** de media y 3D **59,9** en debug y release. Release T7: **196.533.120 B (187,43 MiB)**, **+78.577 B (+0,04 %)** sobre T6; ZIP 45,80 MiB. El perfil release no se tocó y Wasm compiló/empaquetó con 0 avisos (no se repitió la prueba de navegador). Detalle completo, árbol de líneas y logs en [`evidencia/tranche7/RESULTADOS.md`](evidencia/tranche7/RESULTADOS.md).
+
 ### Reproducir tranches anteriores (histórico)
 
-- **Tranche 5 (commit `5b61626`):** demo 3D, release y Wasm originales. `tools/evidencia_tranche5.py` asume el menú/botón ESCENA 3D y el flujo de demo; **no aplica al código T6**. Su evidencia está en `evidencia/tranche5/` y su prueba Wasm se conserva allí.
+- **Tranche 5 (commit `5b61626`):** demo 3D, release y Wasm originales. `tools/evidencia_tranche5.py` asume el menú/botón ESCENA 3D y el flujo de demo; **no aplica al código T6/T7**. Su evidencia está en `evidencia/tranche5/` y su prueba Wasm se conserva allí.
 - **Tranche 4 (commit `ee5ea80`):** `python tools/evidencia_tranche4.py` en un worktree de ese commit (mismo exe con 3 configuraciones sin recompilar, 15 pruebas).
 - **Tranche 3 (commit `6d44412`), 2 (`95a923a`) y 1 (`8c93745`):** sus scripts y assets están en sus commits; no ejecutarlos contra el árbol actual. Crear un worktree de cada commit (`git worktree add ..\motorGame-tranche5 5b61626`, etc.), compilar allí y ejecutar su script.
 
@@ -199,11 +212,20 @@ Measure-Command { cargo build }
 
 ```
 motorGame/
-├── Cargo.toml / Cargo.lock   # bevy = "0.20.1" + serde y toml directos desde T4; sin cambios en T5/T6
+├── Cargo.toml / Cargo.lock   # bevy = "0.20.1" + serde y toml directos desde T4; sin cambios en T5/T6/T7
 ├── assets/datos/partidas.toml # configuración de jugador, enemigos, oleadas y sprites (2D y 3D)
 ├── assets/sprites/           # jugador.png, enemigo.png, proyectil.png, particula.png
 ├── assets/audio/             # musica.ogg, disparo.ogg, impacto.ogg
-├── src/main.rs               # T6: juego 2D + arena 3D jugable, estados, UI, ECS, audio, récord y 17 pruebas
+├── src/                      # T7: 3.355 líneas en 9 módulos; main.rs = 136 líneas
+│   ├── main.rs               # módulos, recursos, plugins, estados y registro de sistemas
+│   ├── inicio.rs             # arranque, cámara/fondo, UI/audio/sprites, limpieza y plugin_assets
+│   ├── config.rs             # TOML, validación, carga y valores por defecto + 7 pruebas
+│   ├── comun.rs              # estados, componentes/recursos compartidos, geometría y cámaras + 1 prueba
+│   ├── arena2d.rs            # jugador, enemigos, disparo, oleadas, colisiones y partículas 2D + 2 pruebas
+│   ├── arena3d.rs            # escena/arena 3D, cámara, combate y oleadas 3D + 2 pruebas
+│   ├── hud.rs                # HUD, menú, pausa, derrota, botones, entrada global y FPS
+│   ├── audio.rs              # música/SFX, volúmenes y RecursosAudio + 1 prueba
+│   └── record.rs             # récord, guardado atómico, respaldo y carga + 4 pruebas
 ├── wasm/index.html           # plantilla de la página que carga wasm-bindgen
 ├── tools/generar_sprites.py  # regenera los PNG de assets/sprites (Pillow)
 ├── tools/generar_audio.py    # síntesis reproducible de los OGG (Python + ffmpeg)
@@ -214,14 +236,15 @@ motorGame/
 ├── tools/evidencia_tranche3.py
 ├── tools/evidencia_tranche4.py
 ├── tools/evidencia_tranche5.py   # histórica: demo 3D T5
-├── tools/evidencia_tranche6.py   # E2E actual T6
-├── tools/evidencia_wasm.py       # prueba Wasm actual (T6)
+├── tools/evidencia_tranche6.py   # E2E de regresión actual (T6/T7)
+├── tools/evidencia_wasm.py       # prueba Wasm actual (T6/T7)
 ├── evidencia/tranche1/       # RESULTADOS.md, capturas, GIF, logs (histórico, commit 8c93745)
 ├── evidencia/tranche2/       # RESULTADOS.md, capturas, GIFs, logs (histórico, commit 95a923a)
 ├── evidencia/tranche3/       # RESULTADOS.md, capturas, GIF, logs (histórico, commit 6d44412)
 ├── evidencia/tranche4/       # RESULTADOS.md, capturas 01..07, GIF, configs, logs, resumen y pruebas
 ├── evidencia/tranche5/       # RESULTADOS.md histórico, capturas, release/, wasm/, logs (commit 5b61626)
-├── evidencia/tranche6/       # RESULTADOS.md actual, capturas 01..14, arena3d.gif, release/, wasm/, logs, config y récords
+├── evidencia/tranche6/       # RESULTADOS.md histórico, capturas 01..14, arena3d.gif, release/, wasm/, logs y config
+├── evidencia/tranche7/       # RESULTADOS.md actual, E2E, release/, logs, formato, manifiestos y arbol_src.txt
 ├── dist/                     # GENERADO y no versionado: arena-bevy-windows/, ZIP y arena-bevy-wasm/
 ├── PLAN.md                   # plan de tranches y riesgos
 ├── README.md                 # resumen, versiones y estado
@@ -290,5 +313,10 @@ motorGame/
   - 17 pruebas unitarias en verde (nueva prueba de escala/límites 3D); `cargo fmt --check` y `cargo clippy --all-targets` limpios.
   - Wasm (Chrome 159 headless SwiftShader): menú → 2D → pausa → arena 3D (13 enemigos, 20 puntos) → pausa 3D → menú, 0 errores de consola, 4 avisos WebGL; `pausa3d` y menú posterior verificados en logs. FPS 4–6 por software.
   - Límites: un enemigo 3D, primitivas, hitboxes planas XZ, cámara fija, sin estrés de oleada 7 en 3D; mando sin probar físicamente; Wasm con configuración embebida, récord en 0, sitio grande y sin GPU real.
-- **Siguiente:** no hay tranche 7 definido. El plan original de 5 tranches quedó completo con el T5 y el T6 fue la opción 1 elegida por Dani. Esperar visto bueno e indicaciones antes de abrir otra fase. Ideas posibles en [`README.md`](README.md): pulir arena 3D (más enemigos/obstáculos/potenciadores), récord Wasm en `localStorage`, reducir el sitio Wasm, assets embebidos y CI.
+- **Tranche 7 · Modularizar `main.rs`: terminado y medido** (29-dic-2026). Resultados en [`evidencia/tranche7/RESULTADOS.md`](evidencia/tranche7/RESULTADOS.md).
+  - `src/main.rs` bajó de **3.172 líneas / 116.495 bytes** a **136 líneas / 4.585 bytes**; quedó en 9 módulos (`main`, `inicio`, `config`, `comun`, `arena2d`, `arena3d`, `hud`, `audio`, `record`), 3.355 líneas totales y módulo mayor de 747 (`arena3d`). `inicio.rs` se añadió a la propuesta para sacar el arranque/limpieza del `main`.
+  - Sin cambios de comportamiento, controles, números, config, textos ni récord; `Cargo.toml`/`Cargo.lock` sin tocar. Las **17 pruebas** se repartieron junto a su código y siguen en verde; `fmt --check` y `clippy` limpios.
+  - Regresión con el mismo `tools/evidencia_tranche6.py`: debug 40,6 s y release empaquetado 39,3 s, 0 `ERROR`/0 `WARN`, código 0; 60,0 FPS de media en 2D y 59,9 en 3D en ambas pasadas. Pausa, botones, oleada 2, derrota/NUEVO RECORD y reintento, igual que T6.
+  - Release: **196.533.120 B (187,43 MiB)**, `+78.577 B (+0,04 %)` sobre T6; ZIP 45,80 MiB. No se tocó el perfil release. Wasm compiló/empaquetó con 0 avisos; no se repitió la prueba de navegador.
+- **Siguiente:** no hay tranche 8 definido. El Tranche 7 está pendiente del visto bueno de Dani. Esperar indicaciones antes de abrir otra fase. Ideas posibles en [`README.md`](README.md): pulir arena 3D (más enemigos/obstáculos/potenciadores), récord Wasm en `localStorage`, reducir el sitio Wasm, assets embebidos y CI.
 - Revisa `git log --oneline -5` para ver los últimos commits.

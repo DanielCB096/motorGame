@@ -1,0 +1,59 @@
+{
+  "carpeta": "C:\\proyectos\\proyectos\\motorGame\\dist\\arena-bevy-windows",
+  "zip": "C:\\proyectos\\proyectos\\motorGame\\dist\\arena-bevy-windows.zip",
+  "exe_bytes": 196533120,
+  "zip_bytes": 48026016,
+  "archivos": [
+    {
+      "ruta": "LEEME.txt",
+      "bytes": 1110,
+      "sha256": "437445a69d6e9852f6f13abee6ea330b154f96a72f21b9bb38d8c1ac9e1e9b72"
+    },
+    {
+      "ruta": "arena-bevy.exe",
+      "bytes": 196533120,
+      "sha256": "8df6784ed0bfbe7b45057a30f8de5d87d3968675106124b563889e5a9a96949e"
+    },
+    {
+      "ruta": "assets/audio/disparo.ogg",
+      "bytes": 5020,
+      "sha256": "05aea247bd52a2dd5c138755e72a51c32be5e6b0515080801b4b5de57490878e"
+    },
+    {
+      "ruta": "assets/audio/impacto.ogg",
+      "bytes": 5694,
+      "sha256": "b85d49457e6198ecb101f521e9c123a80491afb0422d271da090a03e0ba19bf6"
+    },
+    {
+      "ruta": "assets/audio/musica.ogg",
+      "bytes": 70537,
+      "sha256": "23daf59960f6b9ab10fb8f1ef109cc4e98fbd91b2c28df221103e736a8c394e6"
+    },
+    {
+      "ruta": "assets/datos/partidas.toml",
+      "bytes": 1657,
+      "sha256": "fa479f196a3b92e47f61cd89a0b923c7e73982efd4625718abcca3d7b2deb7fe"
+    },
+    {
+      "ruta": "assets/sprites/enemigo.png",
+      "bytes": 322,
+      "sha256": "eb6dc1d31ce91a21421e3f8d9670fa70554879e2408dc4c356ef74e4b39cab0a"
+    },
+    {
+      "ruta": "assets/sprites/jugador.png",
+      "bytes": 863,
+      "sha256": "05536f64002bad3401a847a90cf3dfd88f03b477ae890d07554e663a7b20f1c9"
+    },
+    {
+      "ruta": "assets/sprites/particula.png",
+      "bytes": 115,
+      "sha256": "48d5937b1b5889e2a8ec93bc4ce4f61f3d69032b862206410dbda411bbfe5668"
+    },
+    {
+      "ruta": "assets/sprites/proyectil.png",
+      "bytes": 162,
+      "sha256": "206610f1b829ecc36cbc9df5f7077ed965e1eb91f2d8432d5eebb6f88debfa1c"
+    }
+  ],
+  "duracion_s": 4.75
+}

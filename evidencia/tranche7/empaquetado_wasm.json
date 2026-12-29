@@ -1,0 +1,64 @@
+{
+  "wasm_bindgen": "C:\\proyectos\\proyectos\\motorGame\\.t\\tools\\wasm-bindgen\\wasm-bindgen-0.2.131-x86_64-pc-windows-msvc\\wasm-bindgen.exe",
+  "wasm_bindgen_version": "0.2.131",
+  "wasm_original_bytes": 120745897,
+  "carpeta": "C:\\proyectos\\proyectos\\motorGame\\dist\\arena-bevy-wasm",
+  "archivos": [
+    {
+      "ruta": "arena_bevy.js",
+      "bytes": 118691,
+      "sha256": "de0bab940e707ec0b3d0c4d183aeb3965c04ea5b21b9df5448764107ed583003"
+    },
+    {
+      "ruta": "arena_bevy_bg.wasm",
+      "bytes": 127792717,
+      "sha256": "df4787cc12662e44129ecab0a07a1bff4402bc06ffcb9e497c6e97df775c8d4f"
+    },
+    {
+      "ruta": "assets/audio/disparo.ogg",
+      "bytes": 5020,
+      "sha256": "05aea247bd52a2dd5c138755e72a51c32be5e6b0515080801b4b5de57490878e"
+    },
+    {
+      "ruta": "assets/audio/impacto.ogg",
+      "bytes": 5694,
+      "sha256": "b85d49457e6198ecb101f521e9c123a80491afb0422d271da090a03e0ba19bf6"
+    },
+    {
+      "ruta": "assets/audio/musica.ogg",
+      "bytes": 70537,
+      "sha256": "23daf59960f6b9ab10fb8f1ef109cc4e98fbd91b2c28df221103e736a8c394e6"
+    },
+    {
+      "ruta": "assets/datos/partidas.toml",
+      "bytes": 1657,
+      "sha256": "fa479f196a3b92e47f61cd89a0b923c7e73982efd4625718abcca3d7b2deb7fe"
+    },
+    {
+      "ruta": "assets/sprites/enemigo.png",
+      "bytes": 322,
+      "sha256": "eb6dc1d31ce91a21421e3f8d9670fa70554879e2408dc4c356ef74e4b39cab0a"
+    },
+    {
+      "ruta": "assets/sprites/jugador.png",
+      "bytes": 863,
+      "sha256": "05536f64002bad3401a847a90cf3dfd88f03b477ae890d07554e663a7b20f1c9"
+    },
+    {
+      "ruta": "assets/sprites/particula.png",
+      "bytes": 115,
+      "sha256": "48d5937b1b5889e2a8ec93bc4ce4f61f3d69032b862206410dbda411bbfe5668"
+    },
+    {
+      "ruta": "assets/sprites/proyectil.png",
+      "bytes": 162,
+      "sha256": "206610f1b829ecc36cbc9df5f7077ed965e1eb91f2d8432d5eebb6f88debfa1c"
+    },
+    {
+      "ruta": "index.html",
+      "bytes": 1928,
+      "sha256": "8631a1f498eaa9f3c5db54a305dbf72bee7580a9da27b1c165891f48fb928e74"
+    }
+  ],
+  "duracion_s": 3.12
+}

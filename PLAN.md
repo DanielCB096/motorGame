@@ -31,7 +31,7 @@ Decidido con Dani el 28 dic 2026: motor en **Rust con Bevy** (Blood queda solo c
 - Build release de Windows empaquetado con assets (187,05 MiB de exe; 45,73 MiB de ZIP) y probado sin `CARGO_MANIFEST_DIR`. Baseline T4 release (solo 2D): 186,80 MiB; la escena 3D añade 0,25 MiB.
 - Wasm con `wasm-bindgen 0.2.131` probado en Chrome headless: menú, 2D, pausa, escena 3D, movimiento y vuelta al menú, con 0 errores de consola. Límites: configuración por defecto embebida, récord en 0 sin persistencia, sin GPU real en la prueba y sitio de 121,68 MiB.
 - Rendimiento nativo con VSync: 60,0 FPS de media en 2D y 59,4 (debug) / 60,0 (release) en 3D; 16 pruebas unitarias, `fmt`/`clippy` limpios.
-- **Estado:** tranche 5 pendiente del visto bueno de Dani. Es el último tranche del plan original; no hay tranche 6 definido.
+- **Estado:** aprobado por Dani; dio paso al Tranche 6. Era el último tranche del plan original.
 
 ## Tranche 6 · Arena 3D jugable — implementado y medido (29-dic-2026; evidencia en `evidencia/tranche6/RESULTADOS.md`)
 - Fase nueva elegida por Dani como opción 1 tras cerrar el plan original: convertir la escena 3D en una arena jugable.
@@ -40,7 +40,16 @@ Decidido con Dani el 28 dic 2026: motor en **Rust con Bevy** (Blood queda solo c
 - FPS con VSync: 2D 60,0 de media; 3D 59,9 de media en debug/release. Release T6 187,35 MiB (ZIP 45,78 MiB), +0,30 MiB sobre T5; sitio Wasm 121,95 MiB.
 - 17 pruebas unitarias, `fmt`/`clippy` limpios. Wasm en Chrome headless (SwiftShader): flujo completo hasta pausa 3D y menú con 0 errores de consola, 13 enemigos y 20 puntos visibles en logs; FPS 4–6 solo por software.
 - **Bugfix:** se corrigió el disparo 2D que el `Single` de cámara de T5 omitía al existir dos cámaras; verificado con puntos y partículas en el E2E 2D.
-- **Estado:** pendiente de visto bueno de Dani. No hay tranche 7 definido; no empezar sin indicación.
+- **Estado:** aprobado por Dani; dio paso al Tranche 7.
+
+## Tranche 7 · Modularizar `main.rs` — implementado y medido (29-dic-2026; evidencia en `evidencia/tranche7/RESULTADOS.md`)
+- Solo reorganización, sin features ni cambios de comportamiento, controles, números, config o récord; `Cargo.toml`/`Cargo.lock` sin cambios.
+- `src/main.rs` pasó de 3.172 líneas / 116.495 bytes a **136 líneas / 4.585 bytes**. Quedan 9 archivos: `main`, `inicio` (añadido para el arranque y la limpieza), `config`, `comun`, `arena2d`, `arena3d`, `hud`, `audio` y `record`; el mayor es `arena3d.rs` con 747 líneas. Total 3.355 líneas / 119.137 bytes.
+- Las 17 pruebas se repartieron junto a su código (config 7, record 4, arena2d 2, arena3d 2, audio 1, comun 1); `cargo test`, `fmt --check` y `clippy --all-targets` limpios.
+- Regresión con el mismo `tools/evidencia_tranche6.py` sin modificar: debug 40,6 s y release 39,3 s, 0 `ERROR`/0 `WARN`, código 0, pausa/derrota/reintento completos; 60,0 FPS de media en 2D y 59,9 en 3D (VSync) en debug y release.
+- Release T7 196.533.120 B (187,43 MiB), **+78.577 B (+0,04 %)** frente a T6 (187,35 MiB); ZIP 45,80 MiB. No se tocó el perfil release. Wasm compila y se empaqueta con 0 avisos; no se repitió su prueba de navegador.
+- Evidencia: capturas, GIF, logs, `arbol_src.txt`, manifiestos y `RESULTADOS.md` en `evidencia/tranche7/`.
+- **Estado:** pendiente de visto bueno de Dani. No se inicia el Tranche 8 sin indicación.
 
 ## Riesgos a vigilar
 - Tiempos de compilación de Bevy en la PC de Dani (medir en tranche 1).

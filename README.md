@@ -16,16 +16,17 @@ Plan completo en [`PLAN.md`](PLAN.md).
 | **3 · Juego cerrado** (menú, pausa, derrota con reinicio, audio, partículas y récord guardado) | **Implementado y medido** el 28-dic-2026 — evidencia en [`evidencia/tranche3/RESULTADOS.md`](evidencia/tranche3/RESULTADOS.md) |
 | **4 · Herramientas y datos** (oleadas/enemigos desde TOML sin recompilar, sprites con nombres claros) | **Implementado y medido** el 28-dic-2026 — evidencia en [`evidencia/tranche4/RESULTADOS.md`](evidencia/tranche4/RESULTADOS.md) |
 | **5 · 3D y empaque** (escena 3D mínima, release Windows, Wasm y comparación de tamaño/rendimiento) | **Implementado y medido** el 29-dic-2026 — evidencia en [`evidencia/tranche5/RESULTADOS.md`](evidencia/tranche5/RESULTADOS.md) |
-| **6 · Arena 3D jugable** (oleadas, enemigos, disparo, colisiones, HUD, pausa, derrota, reintento y récord en 3D) | **Implementado y medido** el 29-dic-2026 — evidencia en [`evidencia/tranche6/RESULTADOS.md`](evidencia/tranche6/RESULTADOS.md). Pendiente de visto bueno de Dani |
+| **6 · Arena 3D jugable** (oleadas, enemigos, disparo, colisiones, HUD, pausa, derrota, reintento y récord en 3D) | **Implementado y medido** el 29-dic-2026 — evidencia en [`evidencia/tranche6/RESULTADOS.md`](evidencia/tranche6/RESULTADOS.md) |
+| **7 · Modularizar `main.rs`** (módulos por responsabilidad, sin cambios de comportamiento) | **Implementado y medido** el 29-dic-2026 — evidencia en [`evidencia/tranche7/RESULTADOS.md`](evidencia/tranche7/RESULTADOS.md). Pendiente de visto bueno de Dani |
 
 ## Versiones fijadas
 
-- **Rust:** 1.101.0 (`stable-x86_64-pc-windows-msvc` en la PC de Dani, instalado con rustup). Para el build release y Wasm de las evidencias de los tranches 5 y 6 se usó `stable-x86_64-pc-windows-gnu` en el PC de evidencia; el código es el mismo.
+- **Rust:** 1.101.0 (`stable-x86_64-pc-windows-msvc` en la PC de Dani, instalado con rustup). Para el build release y Wasm de las evidencias de los tranches 5, 6 y 7 se usó `stable-x86_64-pc-windows-gnu` en el PC de evidencia; el código es el mismo.
 - **Bevy:** 0.20.1 (última estable al 28-dic-2026, publicada el 28-oct-2026; MSRV 1.97.1). Se dejan las **features por defecto** (`2d`, `3d`, `ui`, `audio`) para no reconfigurar el motor a mitad de camino; incluye `bevy_gilrs` para mando y render 3D. No actualizar de versión hasta terminar un tranche.
 - **Compilador MSVC:** Visual Studio Build Tools 2026 (MSVC 14.51) + Windows SDK 10.0.26100.0.
-- **Dependencias directas:** en el tranche 4 se añadieron `serde = "1.0"` (con `derive`) y `toml = "1.2"` a `Cargo.toml`. Las versiones resueltas (`serde 1.0.230`, `toml 1.2.3+spec-1.1.0`) ya estaban en `Cargo.lock`; **no se añadió ningún crate nuevo** (las mismas 576 crates de registro + el paquete raíz). **Los tranches 5 y 6 no modificaron `Cargo.toml` ni `Cargo.lock`.**
+- **Dependencias directas:** en el tranche 4 se añadieron `serde = "1.0"` (con `derive`) y `toml = "1.2"` a `Cargo.toml`. Las versiones resueltas (`serde 1.0.230`, `toml 1.2.3+spec-1.1.0`) ya estaban en `Cargo.lock`; **no se añadió ningún crate nuevo** (las mismas 576 crates de registro + el paquete raíz). **Los tranches 5, 6 y 7 no modificaron `Cargo.toml` ni `Cargo.lock`.**
 - **Herramientas de Wasm:** target de Rust `wasm32-unknown-unknown` y CLI `wasm-bindgen` **0.2.131**, la misma versión que `Cargo.lock`. No son dependencias del juego ni se guardan en el repositorio.
-- Las evidencias de los tranches 2–6 se generaron en otro PC Windows (Ryzen 7 5700X + RTX 4060) sin el workload C++ de Visual Studio, con el objetivo `x86_64-pc-windows-gnu` de Rust 1.101.0. El proyecto sigue siendo el mismo y en la PC de Dani se compila con MSVC como siempre. Detalles en [`evidencia/tranche6/RESULTADOS.md`](evidencia/tranche6/RESULTADOS.md) y en los informes anteriores.
+- Las evidencias de los tranches 2–7 se generaron en otro PC Windows (Ryzen 7 5700X + RTX 4060) sin el workload C++ de Visual Studio, con el objetivo `x86_64-pc-windows-gnu` de Rust 1.101.0. El proyecto sigue siendo el mismo y en la PC de Dani se compila con MSVC como siempre. Detalles en [`evidencia/tranche7/RESULTADOS.md`](evidencia/tranche7/RESULTADOS.md) y en los informes anteriores.
 
 ## Continuar en otro equipo (Windows)
 
@@ -46,11 +47,11 @@ Plan completo en [`PLAN.md`](PLAN.md).
    cd motorGame
    cargo run
    ```
-   La primera vez descarga los crates (~80 s) y compila Bevy en frío: **10 min 35 s** medidos en la PC de Dani (i5-13420H, 8 GB RAM, 12 hilos). Después, un cambio en `src/main.rs` tardó **2 min 15 s** en la PC de Dani (casi todo es el enlazado de MSVC del binario debug de 169 MB). En el PC de evidencia (Ryzen 7 5700X, Rust GNU) el release de Windows tardó **5 min 56 s** en frío y **16,7 s** incremental; Wasm **4 min 41 s** en frío y **9,4 s** incremental; debug incremental **13,8 s** (T5/T6; ver [`evidencia/tranche6/RESULTADOS.md`](evidencia/tranche6/RESULTADOS.md)).
+   La primera vez descarga los crates (~80 s) y compila Bevy en frío: **10 min 35 s** medidos en la PC de Dani (i5-13420H, 8 GB RAM, 12 hilos). Después, un cambio en `src/main.rs` tardó **2 min 15 s** en la PC de Dani (casi todo es el enlazado de MSVC del binario debug de 169 MB). En el PC de evidencia (Ryzen 7 5700X, Rust GNU) el release de Windows tardó **5 min 56 s** en frío y **16,7 s** incremental; Wasm **4 min 41 s** en frío y **9,4 s** incremental; debug incremental **13,8 s** (T5/T6). En el Tranche 7, ya con el código modular, fueron debug **14,1 s**, release **15,3 s** y Wasm **8,9 s** incrementales. Ver [`evidencia/tranche7/RESULTADOS.md`](evidencia/tranche7/RESULTADOS.md).
    - **Resolución de assets:** el juego busca `assets/` en este orden: `BEVY_ASSET_ROOT`, `CARGO_MANIFEST_DIR/assets`, `assets/` junto al `.exe` y `assets/` del proyecto fijado al compilar (fallback de desarrollo). `cargo run` define `CARGO_MANIFEST_DIR`. Para el paquete release, deja la carpeta `assets/` **junto al `.exe`**; no hace falta ninguna variable de entorno.
    - Tiempos de los tranches 2–4 en el PC de evidencia (GNU): ver [`tranche2/RESULTADOS.md`](evidencia/tranche2/RESULTADOS.md), [`tranche3/RESULTADOS.md`](evidencia/tranche3/RESULTADOS.md) y [`tranche4/RESULTADOS.md`](evidencia/tranche4/RESULTADOS.md). No son comparables 1:1 con los de MSVC de la PC de Dani.
 
-## Configuración y assets (tranche 4, vigente en los tranches 5 y 6)
+## Configuración y assets (tranche 4, vigente en los tranches 5, 6 y 7)
 
 **`assets/datos/partidas.toml`** contiene la configuración de las partidas 2D y 3D. Se lee **al arrancar**; para aplicar cambios basta editar el TOML y volver a lanzar el juego, **sin recompilar**. En Wasm no se lee este archivo: se usan los valores por defecto embebidos (idénticos al TOML por defecto).
 
@@ -116,13 +117,21 @@ Detalles importantes:
 
 ```
 motorGame/
-├── Cargo.toml / Cargo.lock   # bevy = "0.20.1"; serde y toml directos desde T4; sin cambios en T5/T6
+├── Cargo.toml / Cargo.lock   # bevy = "0.20.1"; serde y toml directos desde T4; sin cambios en T5/T6/T7
 ├── assets/
 │   ├── datos/partidas.toml    # configuración 2D y 3D: oleadas, jugador, enemigos y sprites
 │   ├── sprites/               # jugador.png, enemigo.png, proyectil.png, particula.png
 │   └── audio/                 # musica.ogg, disparo.ogg, impacto.ogg
-├── src/
-│   └── main.rs       # T6: juego 2D + arena 3D jugable, estados, UI, ECS, audio, récord y 17 pruebas
+├── src/                      # T7: 3.355 líneas en 9 archivos; main.rs = 136 líneas
+│   ├── main.rs       # solo módulos, recursos, plugins, estados y registro de sistemas
+│   ├── inicio.rs     # arranque: estado inicial, cámara/fondo, UI/audio/sprites y limpieza
+│   ├── config.rs     # TOML, validación, carga y valores por defecto + 7 pruebas
+│   ├── comun.rs      # estados, componentes/recursos compartidos, geometría y cámaras + 1 prueba
+│   ├── arena2d.rs    # jugador, enemigos, disparo, oleadas, colisiones y partículas 2D + 2 pruebas
+│   ├── arena3d.rs    # escena/arena 3D, cámara, combate y oleadas 3D + 2 pruebas
+│   ├── hud.rs        # HUD, menú, pausa, derrota, botones, entrada global y FPS
+│   ├── audio.rs      # música/SFX, volúmenes y RecursosAudio + 1 prueba
+│   └── record.rs     # récord, guardado atómico, respaldo y carga + 4 pruebas
 ├── wasm/
 │   └── index.html    # plantilla de la página que carga wasm-bindgen
 ├── tools/
@@ -135,21 +144,33 @@ motorGame/
 │   ├── evidencia_tranche3.py    # histórica (commit 6d44412)
 │   ├── evidencia_tranche4.py    # histórica (commit ee5ea80)
 │   ├── evidencia_tranche5.py    # histórica (commit 5b61626): demo 3D, release y Wasm
-│   ├── evidencia_tranche6.py    # E2E actual: 2D + arena 3D, botones, derrota y reintento
-│   └── evidencia_wasm.py        # prueba Chrome/Edge headless del sitio Wasm actual (T6)
+│   ├── evidencia_tranche6.py    # E2E de regresión actual (T6/T7): 2D + arena 3D, botones, derrota y reintento
+│   └── evidencia_wasm.py        # prueba Chrome/Edge headless del sitio Wasm (T6/T7)
 ├── evidencia/
 │   ├── tranche1/ … tranche4/    # RESULTADOS.md, capturas, GIFs, logs y JSON por tranche
 │   ├── tranche5/                # RESULTADOS.md histórico: escena 3D mínima, release y Wasm
-│   └── tranche6/                # RESULTADOS.md actual, capturas, release/, wasm/, logs y manifestos
+│   ├── tranche6/                # RESULTADOS.md histórico: arena 3D jugable (commit daa614a)
+│   └── tranche7/                # RESULTADOS.md actual: modularización, E2E, logs, release/ y árbol
 ├── dist/                        # GENERADO y no versionado: arena-bevy-windows/, ZIP y arena-bevy-wasm/
 ├── PLAN.md
 ├── README.md
 └── INSTRUCCIONES.md
 ```
 
-## Evidencia del tranche 6 (resumen)
+## Evidencia del tranche 7 (resumen)
 
-Todo en [`evidencia/tranche6/RESULTADOS.md`](evidencia/tranche6/RESULTADOS.md):
+Todo en [`evidencia/tranche7/RESULTADOS.md`](evidencia/tranche7/RESULTADOS.md):
+
+- **Refactor sin cambios de comportamiento:** `src/main.rs` pasó de **3.172 líneas / 116.495 bytes** a **136 líneas / 4.585 bytes**. Quedó repartido en 9 archivos (`main`, `inicio`, `config`, `comun`, `arena2d`, `arena3d`, `hud`, `audio`, `record`), con **3.355 líneas** totales; el mayor es `arena3d.rs` con 747 líneas. `inicio.rs` es el único módulo añadido a la propuesta (arranque, limpieza y `plugin_assets`).
+- **17/17 pruebas** en verde, repartidas junto a su código (config 7, record 4, arena2d 2, arena3d 2, audio 1, comun 1); `cargo fmt --check` y `cargo clippy --all-targets` limpios. `Cargo.toml`/`Cargo.lock` sin cambios.
+- **Regresión E2E:** se reutilizó `tools/evidencia_tranche6.py` sin modificar, con salida a `evidencia/tranche7/`. Debug 40,6 s y release empaquetado sin `CARGO_MANIFEST_DIR` 39,3 s: **0 ERROR/0 WARN**, código 0, mismas oleadas, pausa, derrota, NUEVO RÉCORD y reintento.
+- **FPS con VSync:** 2D **60,0** de media (5 muestras; mín. 59,9) y 3D **59,9** (13 muestras; mín. 58,7) en debug y release, igual que la referencia T6.
+- **Tamaño release:** **187,43 MiB** (196.533.120 B) frente a 187,35 MiB / 196.454.543 B del T6 → **+78.577 B (+0,04 %)**; ZIP 45,80 MiB (48.026.016 B). No se tocó el perfil de release; el ligero crecimiento es de metadatos/inlining al repartir módulos. Wasm compila y se empaqueta con 0 avisos (sin repetir la prueba de navegador en T7).
+- Capturas/GIF de la E2E, logs, `arbol_src.txt` y manifiestos en [`evidencia/tranche7/`](evidencia/tranche7/).
+
+## Evidencia del tranche 6 (histórica)
+
+Evidencia histórica en [`evidencia/tranche6/RESULTADOS.md`](evidencia/tranche6/RESULTADOS.md) (commit `daa614a`):
 
 - **E2E debug** (40,4 s, 0 `ERROR`/0 `WARN`, salida 0): 2D con **120 puntos y 14 partículas**; pausa 2D congelada; arena 3D con 20 enemigos, apuntado con ratón y clic izquierdo, combate con Espacio+D, **180 puntos y 21 partículas**; pausa 3D congelada, reanudar con `P`, botón **VOLVER AL MENU**, botón **ARENA 3D**, registro de 180. Capturas [`01_menu_tranche6.png`](evidencia/tranche6/01_menu_tranche6.png) … [`14_3d_reintento.png`](evidencia/tranche6/14_3d_reintento.png) y GIF [`arena3d.gif`](evidencia/tranche6/arena3d.gif) (8 fotogramas).
 - **Config de prueba** [`config_3d_prueba.toml`](evidencia/tranche6/config_3d_prueba.toml): oleada 1 (8 enemigos) → oleada 2 (12) → sin disparar, **DERROTA 3D con 300 puntos y NUEVO RECORD** → `R` reintenta en oleada 1 → pausa → menú.
@@ -187,6 +208,7 @@ Para probar otro balance 2D/3D a mano: edita `assets/datos/partidas.toml` y ejec
 
 ## Evidencias históricas
 
+- **Tranche 6 (commit `daa614a`):** [`evidencia/tranche6/RESULTADOS.md`](evidencia/tranche6/RESULTADOS.md). Arena 3D jugable con oleadas, disparo, pausa, derrota, reintento y récord; bugfix del disparo 2D tras añadir la segunda cámara. Su E2E (`tools/evidencia_tranche6.py`) se reutiliza como regresión en T7.
 - **Tranche 5 (commit `5b61626`):** [`evidencia/tranche5/RESULTADOS.md`](evidencia/tranche5/RESULTADOS.md). Escena 3D mínima, release Windows, Wasm y comparación de tamaño.
 - **Tranche 4 (commit `ee5ea80`):** [`evidencia/tranche4/RESULTADOS.md`](evidencia/tranche4/RESULTADOS.md). TOML validado con fallback, sprites nuevos, E2E con tres configuraciones sobre el mismo exe, 15 pruebas.
 - **Tranche 3 (commit `6d44412`):** [`evidencia/tranche3/RESULTADOS.md`](evidencia/tranche3/RESULTADOS.md). Menú/pausa/derrota/reinicio, audio, partículas y récord persistente; 60,0 FPS de media en partida, 9 pruebas.
@@ -195,9 +217,10 @@ Para probar otro balance 2D/3D a mano: edita `assets/datos/partidas.toml` y ejec
 
 > No ejecutes los scripts históricos contra el código actual: asumen títulos/estados y assets de su tranche. Para reproducirlos, crea un worktree de su commit (`git worktree add ..\motorGame-tranche5 5b61626`, etc.) y ejecuta allí su script.
 
-## Ideas para después del tranche 6
+## Ideas para después del tranche 7
 
-- Antes de abrir otra fase, esperar el visto bueno de Dani. La arena 3D jugable ya está cerrada y medida.
+- Antes de abrir otra fase, esperar el visto bueno de Dani. El Tranche 7 era deuda técnica (modularización) y no añadió juego; no hay Tranche 8 definido.
+- Si se exige que el release no crezca ni esos 78.577 B respecto al T6, evaluar en un tranche aparte `strip`/LTO en `[profile.release]` (no se tocó en T7 por ser solo reorganización).
 - Pulir la arena 3D: más tipos de enemigos, obstáculos, potenciadores, jefes, cámara con zoom o seguimiento opcional y efectos visuales propios de 3D.
 - Persistir el récord de Wasm en `localStorage`/IndexedDB y cargar la configuración TOML por HTTP.
 - Reducir el peso del sitio Wasm (`wasm-opt`, Brotli/gzip) y probarlo con GPU acelerada, Edge, Firefox y móvil.

@@ -1,0 +1,15 @@
+ANTES (commit daa614a, Tranche 6):
+  src/main.rs  3172 lineas  116495 bytes
+
+DESPUES (Tranche 7):
+  src/arena2d.rs     567 lineas    20153 bytes
+  src/arena3d.rs     747 lineas    26666 bytes
+  src/audio.rs        44 lineas     1416 bytes
+  src/comun.rs       249 lineas     7362 bytes
+  src/config.rs      519 lineas    20458 bytes
+  src/hud.rs         619 lineas    21879 bytes
+  src/inicio.rs      130 lineas     4380 bytes
+  src/main.rs        136 lineas     4585 bytes
+  src/record.rs      344 lineas    12238 bytes
+
+TOTAL: 3355 lineas, 119137 bytes en 9 archivos
