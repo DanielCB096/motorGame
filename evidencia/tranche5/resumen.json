@@ -1,0 +1,258 @@
+{
+  "exe": "C:\\proyectos\\proyectos\\motorGame\\target\\debug\\arena-bevy.exe",
+  "exe_sha256": "d2fe7253c65edec66c8790bcefdf0204d04895953cf4336dd1326045d910861d",
+  "usa_cargo_manifest_dir": true,
+  "cwd": "C:\\proyectos\\proyectos\\motorGame",
+  "entrada": "mensajes Win32 dirigidos a la ventana (teclado y clic de ratón)",
+  "captura": "PrintWindow (PW_RENDERFULLCONTENT) sobre el área cliente",
+  "record_evidencia": "C:\\proyectos\\proyectos\\motorGame\\evidencia\\tranche5\\record_t5.json",
+  "menu_inicial": {
+    "record_en_titulo": 0,
+    "titulo": "Arena Bevy · Tranche 5 · MENU · RECORD 0 · 23 FPS"
+  },
+  "pausa_congela": true,
+  "menu_tras_2d": "Arena Bevy · Tranche 5 · MENU · RECORD 0 · 60 FPS",
+  "escena3d_por_tecla": "Arena Bevy · Tranche 5 · ESCENA 3D · 60 FPS",
+  "diferencia_pixeles_al_mover_3d_pct": 19.76,
+  "menu_tras_3d": "Arena Bevy · Tranche 5 · MENU · RECORD 0 · 60 FPS",
+  "clic_boton_3d": {
+    "x": 640,
+    "y": 430,
+    "cliente": [
+      1280,
+      720
+    ]
+  },
+  "escena3d_por_boton": "Arena Bevy · Tranche 5 · ESCENA 3D · 60 FPS",
+  "clic_boton_3d_ok": true,
+  "menu_final": "Arena Bevy · Tranche 5 · MENU · RECORD 0 · 59 FPS",
+  "cierre_forzado": false,
+  "codigo_salida": 0,
+  "fps_por_estado": {
+    "menu": {
+      "muestras": 4,
+      "min": 22.7,
+      "max": 60.3,
+      "media": 50.8
+    },
+    "jugando": {
+      "muestras": 4,
+      "min": 59.8,
+      "max": 60.1,
+      "media": 60.0
+    },
+    "pausa": {
+      "muestras": 2,
+      "min": 60.0,
+      "max": 60.0,
+      "media": 60.0
+    },
+    "escena3d": {
+      "muestras": 6,
+      "min": 57.7,
+      "max": 60.2,
+      "media": 59.4
+    }
+  },
+  "fps_registros": [
+    {
+      "fps": 22.7,
+      "estado": "menu",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "menu",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 20,
+      "pico": 20,
+      "vida": 100,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 59.8,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 20,
+      "pico": 20,
+      "vida": 100,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 60.1,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 20,
+      "pico": 20,
+      "vida": 90,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "pausa",
+      "oleada": 1,
+      "enemigos": 20,
+      "pico": 20,
+      "vida": 90,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "pausa",
+      "oleada": 1,
+      "enemigos": 20,
+      "pico": 20,
+      "vida": 90,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "menu",
+      "oleada": 1,
+      "enemigos": 20,
+      "pico": 20,
+      "vida": 90,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 57.7,
+      "estado": "escena3d",
+      "oleada": 1,
+      "enemigos": 20,
+      "pico": 20,
+      "vida": 90,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 59.9,
+      "estado": "escena3d",
+      "oleada": 1,
+      "enemigos": 20,
+      "pico": 20,
+      "vida": 90,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 60.2,
+      "estado": "escena3d",
+      "oleada": 1,
+      "enemigos": 20,
+      "pico": 20,
+      "vida": 90,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "escena3d",
+      "oleada": 1,
+      "enemigos": 20,
+      "pico": 20,
+      "vida": 90,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "escena3d",
+      "oleada": 1,
+      "enemigos": 20,
+      "pico": 20,
+      "vida": 90,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 60.3,
+      "estado": "menu",
+      "oleada": 1,
+      "enemigos": 20,
+      "pico": 20,
+      "vida": 90,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 58.8,
+      "estado": "escena3d",
+      "oleada": 1,
+      "enemigos": 20,
+      "pico": 20,
+      "vida": 90,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    }
+  ],
+  "max_particulas": 0,
+  "hitos": [
+    "Configuracion cargada: C:\\proyectos\\proyectos\\motorGame\\assets\\datos\\partidas.toml | version 1 | 7 oleadas | oleada 1: 20 enemigos | max activos 240",
+    "Partida iniciada: oleada 1 con 20 enemigos",
+    "Escena 3D lista: camara, modelo de nave con primitivas, luces y suelo",
+    "Escena 3D lista: camara, modelo de nave con primitivas, luces y suelo"
+  ],
+  "errores_log": [],
+  "avisos_log": [],
+  "capturas": [
+    "01_menu_tranche5.png",
+    "02_partida_2d.png",
+    "03_combate_2d.png",
+    "04_pausa.png",
+    "05_menu_tras_2d.png",
+    "06_escena3d_inicio.png",
+    "07_escena3d_movida.png",
+    "08_menu_tras_3d.png",
+    "09_escena3d_por_boton.png"
+  ],
+  "gif_escena3d": true,
+  "gif_frames": 8,
+  "duracion_total_s": 18.8
+}

@@ -26,10 +26,12 @@ Decidido con Dani el 28 dic 2026: motor en **Rust con Bevy** (Blood queda solo c
 - Configuración de oleadas/enemigos desde archivo (RON/TOML), sin recompilar.
 - Carga de sprites desde carpeta assets con nombres claros.
 
-## Tranche 5 · 3D y empaque
-- Escena 3D mínima sobre el mismo núcleo: cámara, un modelo, luz, movimiento.
-- Build Windows release y prueba Wasm en navegador.
-- Comparar tamaño y rendimiento contra la versión 2D.
+## Tranche 5 · 3D y empaque — implementado y medido (29-dic-2026; evidencia en `evidencia/tranche5/RESULTADOS.md`)
+- Escena 3D mínima sobre el mismo núcleo: cámara, modelo de nave con primitivas, luces con sombras, suelo, balizas y movimiento con seguimiento de cámara. Acceso desde el menú (botón ESCENA 3D / tecla 3) y vuelta con Esc/M. Es una demo, sin combate 3D.
+- Build release de Windows empaquetado con assets (187,05 MiB de exe; 45,73 MiB de ZIP) y probado sin `CARGO_MANIFEST_DIR`. Baseline T4 release (solo 2D): 186,80 MiB; la escena 3D añade 0,25 MiB.
+- Wasm con `wasm-bindgen 0.2.131` probado en Chrome headless: menú, 2D, pausa, escena 3D, movimiento y vuelta al menú, con 0 errores de consola. Límites: configuración por defecto embebida, récord en 0 sin persistencia, sin GPU real en la prueba y sitio de 121,68 MiB.
+- Rendimiento nativo con VSync: 60,0 FPS de media en 2D y 59,4 (debug) / 60,0 (release) en 3D; 16 pruebas unitarias, `fmt`/`clippy` limpios.
+- **Estado:** tranche 5 pendiente del visto bueno de Dani. Es el último tranche del plan original; no hay tranche 6 definido.
 
 ## Riesgos a vigilar
 - Tiempos de compilación de Bevy en la PC de Dani (medir en tranche 1).

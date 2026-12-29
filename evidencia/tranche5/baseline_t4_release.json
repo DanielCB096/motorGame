@@ -1,0 +1,12 @@
+{
+  "commit_t4": "ee5ea80",
+  "perfil": "release",
+  "target": "x86_64-pc-windows-gnu",
+  "compilacion_s": 371.52,
+  "cargo": "Finished `release` profile [optimized] target(s) in 6m 11s",
+  "warnings": 0,
+  "exe_bytes": 195875255,
+  "exe_mib": 186.8,
+  "sha256": "ff043c4eb62f8aa0625f510a1cb9dffe8428c9e6954cf2c89c68ee4049375357",
+  "log": "compilacion_release_t4_base.log"
+}

@@ -1,0 +1,635 @@
+{
+  "sitio": "C:\\proyectos\\proyectos\\motorGame\\dist\\arena-bevy-wasm",
+  "url": "http://127.0.0.1:55104/index.html",
+  "navegador": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "modo": "headless=new, WebGL2 por SwiftShader (software)",
+  "entrada": "DevTools Protocol (Input.dispatchKeyEvent / dispatchMouseEvent)",
+  "inicio": "2026-12-29T09:13:14-0600",
+  "navegador_version": "Chrome/159.0.8154.113",
+  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "estado_inicial": {
+    "listo": {
+      "listo": true
+    },
+    "titulo": "Arena Bevy · Tranche 5 · WebAssembly",
+    "url": "http://127.0.0.1:55104/index.html",
+    "canvas": {
+      "ancho": 1280,
+      "alto": 720,
+      "x": 0,
+      "y": 40,
+      "w": 1280,
+      "h": 720
+    }
+  },
+  "estados": [
+    {
+      "paso": "menu",
+      "listo": {
+        "listo": true
+      },
+      "titulo": "Arena Bevy · Tranche 5 · WebAssembly",
+      "url": "http://127.0.0.1:55104/index.html",
+      "canvas": {
+        "ancho": 1280,
+        "alto": 720,
+        "x": 0,
+        "y": 40,
+        "w": 1280,
+        "h": 720
+      }
+    },
+    {
+      "paso": "2d",
+      "listo": {
+        "listo": true
+      },
+      "titulo": "Arena Bevy · Tranche 5 · WebAssembly",
+      "url": "http://127.0.0.1:55104/index.html",
+      "canvas": {
+        "ancho": 1280,
+        "alto": 720,
+        "x": 0,
+        "y": 40,
+        "w": 1280,
+        "h": 720
+      }
+    },
+    {
+      "paso": "pausa",
+      "listo": {
+        "listo": true
+      },
+      "titulo": "Arena Bevy · Tranche 5 · WebAssembly",
+      "url": "http://127.0.0.1:55104/index.html",
+      "canvas": {
+        "ancho": 1280,
+        "alto": 720,
+        "x": 0,
+        "y": 40,
+        "w": 1280,
+        "h": 720
+      }
+    },
+    {
+      "paso": "menu_tras_2d",
+      "listo": {
+        "listo": true
+      },
+      "titulo": "Arena Bevy · Tranche 5 · WebAssembly",
+      "url": "http://127.0.0.1:55104/index.html",
+      "canvas": {
+        "ancho": 1280,
+        "alto": 720,
+        "x": 0,
+        "y": 40,
+        "w": 1280,
+        "h": 720
+      }
+    },
+    {
+      "paso": "3d",
+      "listo": {
+        "listo": true
+      },
+      "titulo": "Arena Bevy · Tranche 5 · WebAssembly",
+      "url": "http://127.0.0.1:55104/index.html",
+      "canvas": {
+        "ancho": 1280,
+        "alto": 720,
+        "x": 0,
+        "y": 40,
+        "w": 1280,
+        "h": 720
+      }
+    },
+    {
+      "paso": "3d_movida",
+      "listo": {
+        "listo": true
+      },
+      "titulo": "Arena Bevy · Tranche 5 · WebAssembly",
+      "url": "http://127.0.0.1:55104/index.html",
+      "canvas": {
+        "ancho": 1280,
+        "alto": 720,
+        "x": 0,
+        "y": 40,
+        "w": 1280,
+        "h": 720
+      }
+    },
+    {
+      "paso": "menu_final",
+      "listo": {
+        "listo": true
+      },
+      "titulo": "Arena Bevy · Tranche 5 · WebAssembly",
+      "url": "http://127.0.0.1:55104/index.html",
+      "canvas": {
+        "ancho": 1280,
+        "alto": 720,
+        "x": 0,
+        "y": 40,
+        "w": 1280,
+        "h": 720
+      }
+    }
+  ],
+  "capturas": [
+    "01_menu_wasm.png",
+    "02_partida_2d_wasm.png",
+    "03_pausa_wasm.png",
+    "04_escena3d_wasm.png",
+    "wasm_3d_frame_1.png",
+    "wasm_3d_frame_2.png",
+    "wasm_3d_frame_3.png",
+    "wasm_3d_frame_4.png",
+    "wasm_3d_frame_5.png"
+  ],
+  "errores_consola": [],
+  "avisos_consola": [
+    "[.WebGL-0x395c027d7400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (http://127.0.0.1:55104/index.html)",
+    "[.WebGL-0x395c027d7400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (http://127.0.0.1:55104/index.html)",
+    "[.WebGL-0x395c027d7400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (http://127.0.0.1:55104/index.html)",
+    "[.WebGL-0x395c027d7400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat) (http://127.0.0.1:55104/index.html)"
+  ],
+  "fps_por_estado": {
+    "menu": {
+      "muestras": 4,
+      "min": 4.0,
+      "max": 6.9,
+      "media": 4.9
+    },
+    "jugando": {
+      "muestras": 3,
+      "min": 4.1,
+      "max": 5.8,
+      "media": 4.7
+    },
+    "pausa": {
+      "muestras": 2,
+      "min": 4.0,
+      "max": 4.2,
+      "media": 4.1
+    },
+    "escena3d": {
+      "muestras": 15,
+      "min": 4.0,
+      "max": 5.9,
+      "media": 4.4
+    }
+  },
+  "fps_muestras": [
+    {
+      "fps": 6.9,
+      "estado": "menu",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 4.0,
+      "estado": "menu",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 4.8,
+      "estado": "menu",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 4.0,
+      "estado": "menu",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 5.8,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 4.1,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 4,
+      "pico": 4,
+      "vida": 100,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 4.3,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 9,
+      "pico": 9,
+      "vida": 100,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 4.2,
+      "estado": "pausa",
+      "oleada": 1,
+      "enemigos": 9,
+      "pico": 9,
+      "vida": 100,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 4.0,
+      "estado": "pausa",
+      "oleada": 1,
+      "enemigos": 9,
+      "pico": 9,
+      "vida": 100,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 4.0,
+      "estado": "escena3d",
+      "oleada": 1,
+      "enemigos": 9,
+      "pico": 9,
+      "vida": 100,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 5.9,
+      "estado": "escena3d",
+      "oleada": 1,
+      "enemigos": 9,
+      "pico": 9,
+      "vida": 100,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 4.0,
+      "estado": "escena3d",
+      "oleada": 1,
+      "enemigos": 9,
+      "pico": 9,
+      "vida": 100,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 4.0,
+      "estado": "escena3d",
+      "oleada": 1,
+      "enemigos": 9,
+      "pico": 9,
+      "vida": 100,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 4.0,
+      "estado": "escena3d",
+      "oleada": 1,
+      "enemigos": 9,
+      "pico": 9,
+      "vida": 100,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 4.1,
+      "estado": "escena3d",
+      "oleada": 1,
+      "enemigos": 9,
+      "pico": 9,
+      "vida": 100,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 4.3,
+      "estado": "escena3d",
+      "oleada": 1,
+      "enemigos": 9,
+      "pico": 9,
+      "vida": 100,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 4.4,
+      "estado": "escena3d",
+      "oleada": 1,
+      "enemigos": 9,
+      "pico": 9,
+      "vida": 100,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 5.0,
+      "estado": "escena3d",
+      "oleada": 1,
+      "enemigos": 9,
+      "pico": 9,
+      "vida": 100,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 4.3,
+      "estado": "escena3d",
+      "oleada": 1,
+      "enemigos": 9,
+      "pico": 9,
+      "vida": 100,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 4.4,
+      "estado": "escena3d",
+      "oleada": 1,
+      "enemigos": 9,
+      "pico": 9,
+      "vida": 100,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 4.4,
+      "estado": "escena3d",
+      "oleada": 1,
+      "enemigos": 9,
+      "pico": 9,
+      "vida": 100,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 4.3,
+      "estado": "escena3d",
+      "oleada": 1,
+      "enemigos": 9,
+      "pico": 9,
+      "vida": 100,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 4.5,
+      "estado": "escena3d",
+      "oleada": 1,
+      "enemigos": 9,
+      "pico": 9,
+      "vida": 100,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 4.3,
+      "estado": "escena3d",
+      "oleada": 1,
+      "enemigos": 9,
+      "pico": 9,
+      "vida": 100,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    }
+  ],
+  "consola_mensajes": [
+    {
+      "tipo": "log",
+      "texto": "%cINFO%c C:\\proyectos\\proyectos\\motorGame\\.t\\vendor\\bevy_winit-0.20.1\\src\\system.rs:67%c Creating new window Arena Bevy · Tranche 5 (80v0) color: whitesmoke; background: #444 color: gray; font-style: italic color: inherit"
+    },
+    {
+      "tipo": "log",
+      "texto": "%cINFO%c C:\\proyectos\\proyectos\\motorGame\\.t\\vendor\\bevy_render-0.20.1\\src\\renderer\\mod.rs:310%c AdapterInfo { name: \"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)\", vendor: 0, device: 0, device_type: Cpu, device_pci_bus_id: \"\", driver: \"\", driver_info: \"WebGL 2.0 (OpenGL ES 3.0 Chromium)\", backend: Gl, subgroup_min_size: 4, subgroup_max_size: 128, transient_saves_memory: None, limit_bucket: None } color: whitesmoke; background: #444 color: gray; font-style: italic color: inherit"
+    },
+    {
+      "tipo": "log",
+      "texto": "%cWARN%c C:\\proyectos\\proyectos\\motorGame\\.t\\vendor\\bevy_render-0.20.1\\src\\renderer\\mod.rs:313%c The selected adapter is using a driver that only supports software rendering. This is likely to be very slow. See https://bevy.org/learn/errors/b0006/ color: orange; background: #444 color: gray; font-style: italic color: inherit"
+    },
+    {
+      "tipo": "log",
+      "texto": "%cWARN%c C:\\proyectos\\proyectos\\motorGame\\.t\\vendor\\bevy_core_pipeline-0.20.1\\src\\oit\\resolve\\mod.rs:76%c OrderIndependentTransparencyPlugin not loaded. GPU lacks support: DownlevelFlags::FRAGMENT_WRITABLE_STORAGE. color: orange; background: #444 color: gray; font-style: italic color: inherit"
+    },
+    {
+      "tipo": "log",
+      "texto": "%cWARN%c C:\\proyectos\\proyectos\\motorGame\\.t\\vendor\\bevy_core_pipeline-0.20.1\\src\\prepass\\background_motion_vectors.rs:115%c BackgroundMotionVectorsPlugin not loaded. GPU lacks support for required downlevel capability flags: DownlevelFlags(INDEPENDENT_BLEND). color: orange; background: #444 color: gray; font-style: italic color: inherit"
+    },
+    {
+      "tipo": "log",
+      "texto": "%cINFO%c C:\\proyectos\\proyectos\\motorGame\\.t\\vendor\\bevy_pbr-0.20.1\\src\\cluster\\mod.rs:93%c GPU clustering isn't supported on this device; falling back to CPU clustering. color: whitesmoke; background: #444 color: gray; font-style: italic color: inherit"
+    },
+    {
+      "tipo": "log",
+      "texto": "%cINFO%c C:\\proyectos\\proyectos\\motorGame\\.t\\vendor\\bevy_render-0.20.1\\src\\batching\\gpu_preprocessing.rs:1587%c GPU preprocessing is not supported on this device. Falling back to CPU preprocessing. color: whitesmoke; background: #444 color: gray; font-style: italic color: inherit"
+    },
+    {
+      "tipo": "log",
+      "texto": "%cWARN%c C:\\proyectos\\proyectos\\motorGame\\.t\\vendor\\bevy_pbr-0.20.1\\src\\ssao\\mod.rs:68%c ScreenSpaceAmbientOcclusionPlugin not loaded. GPU lacks support: Limits::max_storage_textures_per_shader_stage is less than 5. color: orange; background: #444 color: gray; font-style: italic color: inherit"
+    },
+    {
+      "tipo": "log",
+      "texto": "%cINFO%c C:\\proyectos\\proyectos\\motorGame\\.t\\vendor\\bevy_pbr-0.20.1\\src\\light_probe\\generate.rs:123%c Disabling EnvironmentMapGenerationPlugin because compute is not supported on this platform. This is safe to ignore if you are not using EnvironmentMapGenerationPlugin. color: whitesmoke; background: #444 color: gray; font-style: italic color: inherit"
+    },
+    {
+      "tipo": "log",
+      "texto": "%cWARN%c C:\\proyectos\\proyectos\\motorGame\\.t\\vendor\\bevy_pbr-0.20.1\\src\\atmosphere\\mod.rs:139%c AtmospherePlugin not loaded. GPU lacks support for compute shaders. color: orange; background: #444 color: gray; font-style: italic color: inherit"
+    },
+    {
+      "tipo": "log",
+      "texto": "%cINFO%c src\\main.rs:1195%c Audio: musica en bucle (volumen 0.18) y SFX de disparo e impacto preparados color: whitesmoke; background: #444 color: gray; font-style: italic color: inherit"
+    },
+    {
+      "tipo": "log",
+      "texto": "%cINFO%c src\\main.rs:1158%c Configuracion cargada: assets/datos/partidas.toml | version 1 | 7 oleadas | oleada 1: 20 enemigos | max activos 240 color: whitesmoke; background: #444 color: gray; font-style: italic color: inherit"
+    },
+    {
+      "tipo": "log",
+      "texto": "%cINFO%c src\\main.rs:1166%c Sprites: jugador=sprites/jugador.png | enemigo=sprites/enemigo.png | proyectil=sprites/proyectil.png | particula=sprites/particula.png color: whitesmoke; background: #444 color: gray; font-style: italic color: inherit"
+    },
+    {
+      "tipo": "log",
+      "texto": "%cINFO%c src\\main.rs:1173%c Arena Bevy · Tranche 5 · menu listo | record 0 | archivo arena_bevy_record.json color: whitesmoke; background: #444 color: gray; font-style: italic color: inherit"
+    },
+    {
+      "tipo": "log",
+      "texto": "%cINFO%c C:\\proyectos\\proyectos\\motorGame\\.t\\vendor\\bevy_render-0.20.1\\src\\render_resource\\sparse_buffer_vec.rs:261%c Sparse buffer updates disabled. RenderDevice lacks support: max_storage_buffers_per_shader_stage (0) < 3. color: whitesmoke; background: #444 color: gray; font-style: italic color: inherit"
+    },
+    {
+      "tipo": "log",
+      "texto": "%cINFO%c C:\\proyectos\\proyectos\\motorGame\\.t\\vendor\\bevy_post_process-0.20.1\\src\\dof\\mod.rs:670%c Disabling depth of field on this platform because depth textures aren't supported correctly color: whitesmoke; background: #444 color: gray; font-style: italic color: inherit"
+    },
+    {
+      "tipo": "log",
+      "texto": "%cINFO%c src\\main.rs:2463%c FPS: 6.9 | estado=menu | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=0 | particulas=0 color: whitesmoke; background: #444 color: gray; font-style: italic color: inherit"
+    },
+    {
+      "tipo": "log",
+      "texto": "%cINFO%c src\\main.rs:2463%c FPS: 4.0 | estado=menu | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=0 | particulas=0 color: whitesmoke; background: #444 color: gray; font-style: italic color: inherit"
+    },
+    {
+      "tipo": "log",
+      "texto": "%cINFO%c src\\main.rs:2463%c FPS: 4.8 | estado=menu | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=0 | particulas=0 color: whitesmoke; background: #444 color: gray; font-style: italic color: inherit"
+    },
+    {
+      "tipo": "log",
+      "texto": "%cINFO%c src\\main.rs:2463%c FPS: 4.0 | estado=menu | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=0 | particulas=0 color: whitesmoke; background: #444 color: gray; font-style: italic color: inherit"
+    },
+    {
+      "tipo": "log",
+      "texto": "%cINFO%c src\\main.rs:1533%c Partida iniciada: oleada 1 con 20 enemigos color: whitesmoke; background: #444 color: gray; font-style: italic color: inherit"
+    },
+    {
+      "tipo": "log",
+      "texto": "%cINFO%c src\\main.rs:2463%c FPS: 5.8 | estado=jugando | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=0 | particulas=0 color: whitesmoke; background: #444 color: gray; font-style: italic color: inherit"
+    },
+    {
+      "tipo": "log",
+      "texto": "%cINFO%c src\\main.rs:2463%c FPS: 4.1 | estado=jugando | oleada=1 | enemigos=4 | pico=4 | vida=100 | puntos=0 | record=0 | particulas=0 color: whitesmoke; background: #444 color: gray; font-style: italic color: inherit"
+    },
+    {
+      "tipo": "log",
+      "texto": "%cINFO%c src\\main.rs:2463%c FPS: 4.3 | estado=jugando | oleada=1 | enemigos=9 | pico=9 | vida=100 | puntos=0 | record=0 | particulas=0 color: whitesmoke; background: #444 color: gray; font-style: italic color: inherit"
+    },
+    {
+      "tipo": "log",
+      "texto": "%cINFO%c src\\main.rs:2463%c FPS: 4.2 | estado=pausa | oleada=1 | enemigos=9 | pico=9 | vida=100 | puntos=0 | record=0 | particulas=0 color: whitesmoke; background: #444 color: gray; font-style: italic color: inherit"
+    },
+    {
+      "tipo": "log",
+      "texto": "%cINFO%c src\\main.rs:2463%c FPS: 4.0 | estado=pausa | oleada=1 | enemigos=9 | pico=9 | vida=100 | puntos=0 | record=0 | particulas=0 color: whitesmoke; background: #444 color: gray; font-style: italic color: inherit"
+    },
+    {
+      "tipo": "log",
+      "texto": "%cINFO%c src\\main.rs:1695%c Escena 3D lista: camara, modelo de nave con primitivas, luces y suelo color: whitesmoke; background: #444 color: gray; font-style: italic color: inherit"
+    },
+    {
+      "tipo": "log",
+      "texto": "%cINFO%c src\\main.rs:2463%c FPS: 4.0 | estado=escena3d | oleada=1 | enemigos=9 | pico=9 | vida=100 | puntos=0 | record=0 | particulas=0 color: whitesmoke; background: #444 color: gray; font-style: italic color: inherit"
+    },
+    {
+      "tipo": "log",
+      "texto": "%cINFO%c src\\main.rs:2463%c FPS: 5.9 | estado=escena3d | oleada=1 | enemigos=9 | pico=9 | vida=100 | puntos=0 | record=0 | particulas=0 color: whitesmoke; background: #444 color: gray; font-style: italic color: inherit"
+    },
+    {
+      "tipo": "log",
+      "texto": "%cINFO%c src\\main.rs:2463%c FPS: 4.0 | estado=escena3d | oleada=1 | enemigos=9 | pico=9 | vida=100 | puntos=0 | record=0 | particulas=0 color: whitesmoke; background: #444 color: gray; font-style: italic color: inherit"
+    },
+    {
+      "tipo": "log",
+      "texto": "%cINFO%c src\\main.rs:2463%c FPS: 4.0 | estado=escena3d | oleada=1 | enemigos=9 | pico=9 | vida=100 | puntos=0 | record=0 | particulas=0 color: whitesmoke; background: #444 color: gray; font-style: italic color: inherit"
+    },
+    {
+      "tipo": "log",
+      "texto": "%cINFO%c src\\main.rs:2463%c FPS: 4.0 | estado=escena3d | oleada=1 | enemigos=9 | pico=9 | vida=100 | puntos=0 | record=0 | particulas=0 color: whitesmoke; background: #444 color: gray; font-style: italic color: inherit"
+    },
+    {
+      "tipo": "log",
+      "texto": "%cINFO%c src\\main.rs:2463%c FPS: 4.1 | estado=escena3d | oleada=1 | enemigos=9 | pico=9 | vida=100 | puntos=0 | record=0 | particulas=0 color: whitesmoke; background: #444 color: gray; font-style: italic color: inherit"
+    },
+    {
+      "tipo": "log",
+      "texto": "%cINFO%c src\\main.rs:2463%c FPS: 4.3 | estado=escena3d | oleada=1 | enemigos=9 | pico=9 | vida=100 | puntos=0 | record=0 | particulas=0 color: whitesmoke; background: #444 color: gray; font-style: italic color: inherit"
+    },
+    {
+      "tipo": "log",
+      "texto": "%cINFO%c src\\main.rs:2463%c FPS: 4.4 | estado=escena3d | oleada=1 | enemigos=9 | pico=9 | vida=100 | puntos=0 | record=0 | particulas=0 color: whitesmoke; background: #444 color: gray; font-style: italic color: inherit"
+    },
+    {
+      "tipo": "log",
+      "texto": "%cINFO%c src\\main.rs:2463%c FPS: 5.0 | estado=escena3d | oleada=1 | enemigos=9 | pico=9 | vida=100 | puntos=0 | record=0 | particulas=0 color: whitesmoke; background: #444 color: gray; font-style: italic color: inherit"
+    },
+    {
+      "tipo": "log",
+      "texto": "%cINFO%c src\\main.rs:2463%c FPS: 4.3 | estado=escena3d | oleada=1 | enemigos=9 | pico=9 | vida=100 | puntos=0 | record=0 | particulas=0 color: whitesmoke; background: #444 color: gray; font-style: italic color: inherit"
+    },
+    {
+      "tipo": "log",
+      "texto": "%cINFO%c src\\main.rs:2463%c FPS: 4.4 | estado=escena3d | oleada=1 | enemigos=9 | pico=9 | vida=100 | puntos=0 | record=0 | particulas=0 color: whitesmoke; background: #444 color: gray; font-style: italic color: inherit"
+    },
+    {
+      "tipo": "log",
+      "texto": "%cINFO%c src\\main.rs:2463%c FPS: 4.4 | estado=escena3d | oleada=1 | enemigos=9 | pico=9 | vida=100 | puntos=0 | record=0 | particulas=0 color: whitesmoke; background: #444 color: gray; font-style: italic color: inherit"
+    },
+    {
+      "tipo": "log",
+      "texto": "%cINFO%c src\\main.rs:2463%c FPS: 4.3 | estado=escena3d | oleada=1 | enemigos=9 | pico=9 | vida=100 | puntos=0 | record=0 | particulas=0 color: whitesmoke; background: #444 color: gray; font-style: italic color: inherit"
+    },
+    {
+      "tipo": "log",
+      "texto": "%cINFO%c src\\main.rs:2463%c FPS: 4.5 | estado=escena3d | oleada=1 | enemigos=9 | pico=9 | vida=100 | puntos=0 | record=0 | particulas=0 color: whitesmoke; background: #444 color: gray; font-style: italic color: inherit"
+    },
+    {
+      "tipo": "log",
+      "texto": "%cINFO%c src\\main.rs:2463%c FPS: 4.3 | estado=escena3d | oleada=1 | enemigos=9 | pico=9 | vida=100 | puntos=0 | record=0 | particulas=0 color: whitesmoke; background: #444 color: gray; font-style: italic color: inherit"
+    }
+  ],
+  "wasm": {
+    "arena_bevy.js": {
+      "bytes": 118691,
+      "sha256": "79b85285a5b97a55d967ce22500b693a7be18a9b6b84ce1c83880a8872acbec2"
+    },
+    "arena_bevy_bg.wasm": {
+      "bytes": 127389058,
+      "sha256": "7b15267f8565e18f0a89f656717e97a04de4d7e28c74d73851bfa25ae6f89d3f"
+    },
+    "index.html": {
+      "bytes": 1928,
+      "sha256": "ef51d95ca18771fc2db82d81b5bb646fb825b1e9aa1d7ba4403b2f1fe4c5f7bb"
+    }
+  },
+  "gif_escena3d": true,
+  "duracion_total_s": 32.5
+}

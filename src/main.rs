@@ -1,16 +1,21 @@
-//! Arena Bevy — Tranche 4 · Herramientas y datos
+//! Arena Bevy — Tranche 5 · 3D y empaque
 //!
-//! Sobre el juego cerrado del tranche 3: oleadas y parámetros de jugador,
-//! enemigos, proyectiles y sprites se cargan de `assets/datos/partidas.toml`.
-//! Cambiar ese TOML y relanzar el ejecutable cambia la partida sin recompilar;
-//! si el archivo falta o es inválido se usan los valores por defecto y se avisa.
+//! Sobre el juego cerrado y configurable del tranche 4: escena 3D mínima
+//! (cámara, modelo, luces y movimiento) accesible desde el menú, build release
+//! de Windows y soporte WebAssembly. La configuración TOML y los sprites se
+//! mantienen; en Wasm se usan los valores por defecto embebidos y el récord se
+//! queda en 0 (no hay sistema de archivos síncrono en el navegador).
 //!
 //! La física sigue siendo propia (sin Rapier): distancias y segmentos en 2D.
 
 use std::collections::HashSet;
 use std::fs;
-use std::io::{self, Write};
-use std::path::{Component, Path, PathBuf};
+#[cfg(not(target_arch = "wasm32"))]
+use std::io;
+use std::io::Write;
+#[cfg(not(target_arch = "wasm32"))]
+use std::path::Component;
+use std::path::{Path, PathBuf};
 
 use bevy::audio::Volume;
 use bevy::picking::hover::Hovered;
@@ -68,6 +73,12 @@ const DURACION_PARTICULA: f32 = 0.5;
 const VARIACION_VELOCIDAD_DEFECTO: f32 = 0.10;
 
 const INTERVALO_FPS: f32 = 1.0;
+
+// Escena 3D mínima
+const VELOCIDAD_3D: f32 = 7.5; // unidades por segundo
+const LIMITE_X_3D: f32 = 10.5;
+const LIMITE_Z_3D: f32 = 8.0;
+const ALTURA_NAVE_3D: f32 = 0.35;
 
 // ---------------------------------------------------------------------------
 // Audio y guardado
@@ -271,6 +282,7 @@ impl ConfigPartida {
         base * (1.0 + azar.rango(-variacion, variacion))
     }
 
+    #[cfg(not(target_arch = "wasm32"))]
     fn validar(&self, raiz_assets: Option<&Path>) -> Vec<String> {
         let mut errores = Vec::new();
         if self.version != VERSION_CONFIG {
@@ -387,46 +399,62 @@ impl Default for ConfigJuego {
 
 impl ConfigJuego {
     fn cargar(ruta: PathBuf) -> Self {
-        let raiz_assets = directorio_assets();
-        let respaldo = |ruta: PathBuf, aviso: String| Self {
-            datos: ConfigPartida::default(),
-            ruta,
-            aviso: Some(aviso),
-        };
-        let texto = match fs::read_to_string(&ruta) {
-            Ok(texto) => texto,
-            Err(e) => {
+        // En el navegador no hay sistema de archivos síncrono: se usan los
+        // valores por defecto embebidos, que coinciden con el TOML por defecto.
+        #[cfg(target_arch = "wasm32")]
+        {
+            let _ = &ruta;
+            return Self {
+                datos: ConfigPartida::default(),
+                ruta,
+                aviso: None,
+            };
+        }
+        #[cfg(not(target_arch = "wasm32"))]
+        {
+            let raiz_assets = directorio_assets();
+            let respaldo = |ruta: PathBuf, aviso: String| Self {
+                datos: ConfigPartida::default(),
+                ruta,
+                aviso: Some(aviso),
+            };
+            let texto = match fs::read_to_string(&ruta) {
+                Ok(texto) => texto,
+                Err(e) => {
+                    return respaldo(
+                        ruta,
+                        format!(
+                            "No se pudo leer la configuracion ({e}); se usan los valores por defecto."
+                        ),
+                    );
+                }
+            };
+            let datos = match toml::from_str::<ConfigPartida>(&texto) {
+                Ok(datos) => datos,
+                Err(e) => {
+                    return respaldo(
+                        ruta,
+                        format!(
+                            "Configuracion TOML invalida ({e}); se usan los valores por defecto."
+                        ),
+                    );
+                }
+            };
+            let errores = datos.validar(raiz_assets.as_deref());
+            if let Some(primero) = errores.first() {
                 return respaldo(
                     ruta,
                     format!(
-                        "No se pudo leer la configuracion ({e}); se usan los valores por defecto."
+                        "Configuracion invalida ({}); se usan los valores por defecto.",
+                        primero
                     ),
                 );
             }
-        };
-        let datos = match toml::from_str::<ConfigPartida>(&texto) {
-            Ok(datos) => datos,
-            Err(e) => {
-                return respaldo(
-                    ruta,
-                    format!("Configuracion TOML invalida ({e}); se usan los valores por defecto."),
-                );
-            }
-        };
-        let errores = datos.validar(raiz_assets.as_deref());
-        if let Some(primero) = errores.first() {
-            return respaldo(
+            Self {
+                datos,
                 ruta,
-                format!(
-                    "Configuracion invalida ({}); se usan los valores por defecto.",
-                    primero
-                ),
-            );
-        }
-        Self {
-            datos,
-            ruta,
-            aviso: None,
+                aviso: None,
+            }
         }
     }
 }
@@ -441,6 +469,7 @@ enum EstadoJuego {
     Menu,
     Jugando,
     Derrota,
+    Escena3d,
 }
 
 /// La pausa es un subestado de `Jugando`: no dispara `OnEnter(Jugando)` y por
@@ -452,6 +481,18 @@ struct Pausa {
 
 #[derive(Component)]
 struct EntidadJuego;
+
+#[derive(Component)]
+struct EntidadEscena3d;
+
+#[derive(Component)]
+struct Nave3D;
+
+#[derive(Component)]
+struct Camara2dJuego;
+
+#[derive(Component)]
+struct Camara3dJuego;
 
 #[derive(Component)]
 struct Jugador {
@@ -486,6 +527,7 @@ enum Pantalla {
     Menu,
     Pausa,
     Derrota,
+    Escena3d,
 }
 
 #[derive(Component, Clone, Copy)]
@@ -503,6 +545,7 @@ enum CampoTexto {
 #[derive(Component, Clone, Copy, PartialEq, Eq)]
 enum AccionBoton {
     Jugar,
+    Escena3d,
     Reanudar,
     VolverAlMenu,
     Reintentar,
@@ -694,6 +737,7 @@ struct SpritesJuego {
 // Récord: dato plano versionado, escritura atómica con respaldo y carga defensiva
 // ---------------------------------------------------------------------------
 
+#[cfg(not(target_arch = "wasm32"))]
 #[derive(Debug, PartialEq, Eq)]
 enum ErrorGuardado {
     NoExiste,
@@ -741,6 +785,7 @@ fn ruta_con_sufijo(ruta: &Path, sufijo: &str) -> PathBuf {
 
 /// Extrae un entero de un objeto JSON plano con claves `"version"` y `"record"`.
 /// No es un parser JSON general: el formato es nuestro y solo contiene dos enteros.
+#[cfg(not(target_arch = "wasm32"))]
 fn extraer_entero_json(texto: &str, clave: &str) -> Option<i64> {
     let patron = format!("\"{clave}\"");
     let pos = texto.find(&patron)? + patron.len();
@@ -754,6 +799,7 @@ fn extraer_entero_json(texto: &str, clave: &str) -> Option<i64> {
     resto[..fin].parse::<i64>().ok()
 }
 
+#[cfg(not(target_arch = "wasm32"))]
 fn leer_guardado(ruta: &Path) -> Result<u64, ErrorGuardado> {
     let texto = match fs::read_to_string(ruta) {
         Ok(texto) => texto,
@@ -825,53 +871,71 @@ fn escribir_guardado(ruta: &Path, record: u64) -> Result<(), String> {
 
 impl Record {
     fn cargar(ruta: PathBuf) -> Self {
-        let bak = ruta_con_sufijo(&ruta, ".bak");
-        let mut record = Self {
-            maximo: 0,
-            ruta,
-            aviso: None,
-            permite_guardar: true,
-            pendiente: false,
-            espera: 0.0,
-            nuevo_en_partida: false,
-        };
-        let resultado_principal = leer_guardado(&record.ruta);
-        match resultado_principal {
-            Ok(maximo) => record.maximo = maximo,
-            Err(ErrorGuardado::NoExiste) => {}
-            Err(ErrorGuardado::VersionNueva(version)) => {
-                record.permite_guardar = false;
-                record.aviso = Some(format!(
-                    "El record guardado es de la version {version}; no se sobrescribe."
-                ));
-            }
-            Err(ErrorGuardado::Corrupto(_)) | Err(ErrorGuardado::Io(_)) => {
-                // Principal ilegible: se intenta el respaldo antes de dar el récord por perdido.
-                match leer_guardado(&bak) {
-                    Ok(maximo) => {
-                        record.maximo = maximo;
-                        record.aviso = Some("Se recupero el record desde el respaldo.".into());
-                    }
-                    Err(ErrorGuardado::VersionNueva(version)) => {
-                        record.permite_guardar = false;
-                        record.aviso = Some(format!(
-                            "El respaldo es de la version {version}; no se sobrescribe."
-                        ));
-                    }
-                    Err(ErrorGuardado::NoExiste) => {
-                        record.aviso =
-                            Some("El archivo de record estaba danado; se empieza de cero.".into());
-                    }
-                    Err(ErrorGuardado::Corrupto(_)) | Err(ErrorGuardado::Io(_)) => {
-                        record.aviso = Some(
-                            "El record y su respaldo no se pudieron leer; se empieza de cero."
-                                .into(),
-                        );
+        // En Wasm no se lee ni se persiste el récord: el menú lo muestra en 0.
+        #[cfg(target_arch = "wasm32")]
+        {
+            let _ = &ruta;
+            return Self {
+                maximo: 0,
+                ruta,
+                aviso: None,
+                permite_guardar: false,
+                pendiente: false,
+                espera: 0.0,
+                nuevo_en_partida: false,
+            };
+        }
+        #[cfg(not(target_arch = "wasm32"))]
+        {
+            let bak = ruta_con_sufijo(&ruta, ".bak");
+            let mut record = Self {
+                maximo: 0,
+                ruta,
+                aviso: None,
+                permite_guardar: true,
+                pendiente: false,
+                espera: 0.0,
+                nuevo_en_partida: false,
+            };
+            let resultado_principal = leer_guardado(&record.ruta);
+            match resultado_principal {
+                Ok(maximo) => record.maximo = maximo,
+                Err(ErrorGuardado::NoExiste) => {}
+                Err(ErrorGuardado::VersionNueva(version)) => {
+                    record.permite_guardar = false;
+                    record.aviso = Some(format!(
+                        "El record guardado es de la version {version}; no se sobrescribe."
+                    ));
+                }
+                Err(ErrorGuardado::Corrupto(_)) | Err(ErrorGuardado::Io(_)) => {
+                    // Principal ilegible: se intenta el respaldo antes de dar el récord por perdido.
+                    match leer_guardado(&bak) {
+                        Ok(maximo) => {
+                            record.maximo = maximo;
+                            record.aviso = Some("Se recupero el record desde el respaldo.".into());
+                        }
+                        Err(ErrorGuardado::VersionNueva(version)) => {
+                            record.permite_guardar = false;
+                            record.aviso = Some(format!(
+                                "El respaldo es de la version {version}; no se sobrescribe."
+                            ));
+                        }
+                        Err(ErrorGuardado::NoExiste) => {
+                            record.aviso = Some(
+                                "El archivo de record estaba danado; se empieza de cero.".into(),
+                            );
+                        }
+                        Err(ErrorGuardado::Corrupto(_)) | Err(ErrorGuardado::Io(_)) => {
+                            record.aviso = Some(
+                                "El record y su respaldo no se pudieron leer; se empieza de cero."
+                                    .into(),
+                            );
+                        }
                     }
                 }
             }
+            record
         }
-        record
     }
 
     fn anotar(&mut self, puntos: u64) {
@@ -912,6 +976,21 @@ impl Record {
 // Arranque
 // ---------------------------------------------------------------------------
 
+// En el navegador no hay archivos .meta junto a los assets; sondearlos deja
+// 404 en la consola. En Windows se mantiene la comprobación por defecto.
+#[cfg(target_arch = "wasm32")]
+fn plugin_assets() -> AssetPlugin {
+    AssetPlugin {
+        meta_check: bevy::asset::AssetMetaCheck::Never,
+        ..default()
+    }
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+fn plugin_assets() -> AssetPlugin {
+    AssetPlugin::default()
+}
+
 fn main() {
     App::new()
         .insert_resource(ClearColor(Color::srgb(0.028, 0.036, 0.065)))
@@ -927,14 +1006,18 @@ fn main() {
         .init_resource::<Aparicion>()
         .init_resource::<CadenciaDisparo>()
         .init_resource::<Azar>()
-        .add_plugins(DefaultPlugins.set(WindowPlugin {
-            primary_window: Some(Window {
-                title: "Arena Bevy · Tranche 4".into(),
-                resolution: (ANCHO_VENTANA, ALTO_VENTANA).into(),
-                ..default()
-            }),
-            ..default()
-        }))
+        .add_plugins(
+            DefaultPlugins
+                .set(WindowPlugin {
+                    primary_window: Some(Window {
+                        title: "Arena Bevy · Tranche 5".into(),
+                        resolution: (ANCHO_VENTANA, ALTO_VENTANA).into(),
+                        ..default()
+                    }),
+                    ..default()
+                })
+                .set(plugin_assets()),
+        )
         .init_state::<EstadoJuego>()
         .configure_sets(
             Update,
@@ -947,7 +1030,14 @@ fn main() {
         )
         .add_systems(Startup, iniciar)
         .add_systems(OnEnter(EstadoJuego::Jugando), iniciar_partida)
-        .add_systems(OnEnter(EstadoJuego::Menu), limpiar_partida)
+        .add_systems(
+            OnEnter(EstadoJuego::Menu),
+            (limpiar_partida, activar_camara_2d).chain(),
+        )
+        .add_systems(
+            OnEnter(EstadoJuego::Escena3d),
+            (iniciar_escena_3d, activar_camara_3d).chain(),
+        )
         .add_systems(Update, controlar_entrada.in_set(FaseUpdate::Entrada))
         .add_systems(
             Update,
@@ -964,6 +1054,13 @@ fn main() {
                 .chain()
                 .run_if(in_state(EstadoJuego::Jugando))
                 .run_if(partida_sin_pausa)
+                .in_set(FaseUpdate::Simulacion),
+        )
+        .add_systems(
+            Update,
+            (mover_nave_3d, seguir_camara_3d)
+                .chain()
+                .run_if(in_state(EstadoJuego::Escena3d))
                 .in_set(FaseUpdate::Simulacion),
         )
         .add_systems(
@@ -1001,7 +1098,21 @@ fn iniciar(
     mut oleada: ResMut<Oleada>,
     mut azar: ResMut<Azar>,
 ) {
-    commands.spawn(Camera2d);
+    commands.spawn((Camara2dJuego, Camera2d, IsDefaultUiCamera));
+    commands.spawn((
+        Camara3dJuego,
+        Camera3d::default(),
+        AmbientLight {
+            color: Color::srgb(0.72, 0.8, 1.0),
+            brightness: 180.0,
+            ..default()
+        },
+        Camera {
+            is_active: false,
+            ..default()
+        },
+        Transform::from_xyz(0.0, 6.0, 11.0).looking_at(Vec3::ZERO, Vec3::Y),
+    ));
 
     // Suelo y bordes de la arena (cámara cenital fija, 1 unidad = 1 píxel lógico).
     let color_suelo = Color::srgb(0.075, 0.102, 0.172);
@@ -1060,7 +1171,7 @@ fn iniciar(
         config.datos.sprites.particula
     );
     info!(
-        "Arena Bevy · Tranche 4 · menu listo | record {} | archivo {}",
+        "Arena Bevy · Tranche 5 · menu listo | record {} | archivo {}",
         record.maximo,
         record.ruta.display()
     );
@@ -1208,7 +1319,7 @@ fn crear_interfaz(commands: &mut Commands) {
                 sombra,
             ));
             menu.spawn((
-                Text::new("Tranche 4 - Arena de disparos"),
+                Text::new("Tranche 5 - Arena 2D + escena 3D"),
                 TextFont::from_font_size(24.0),
                 TextColor(Color::srgb(0.60, 0.78, 0.93)),
                 sombra,
@@ -1221,6 +1332,7 @@ fn crear_interfaz(commands: &mut Commands) {
                 CampoTexto::RecordMenu,
             ));
             boton_ui!(menu, "JUGAR", AccionBoton::Jugar);
+            boton_ui!(menu, "ESCENA 3D", AccionBoton::Escena3d);
             menu.spawn((
                 Text::new(""),
                 TextFont::from_font_size(19.0),
@@ -1235,9 +1347,42 @@ fn crear_interfaz(commands: &mut Commands) {
                 sombra,
             ));
             menu.spawn((
-                Text::new("Enter / Espacio: jugar"),
+                Text::new("Enter / Espacio: jugar  |  3: escena 3D"),
                 TextFont::from_font_size(21.0),
                 TextColor(Color::srgb(0.95, 0.97, 1.0)),
+                sombra,
+            ));
+        });
+
+    // --- Escena 3D ---
+    commands
+        .spawn((
+            Pantalla::Escena3d,
+            Node {
+                display: Display::None,
+                position_type: PositionType::Absolute,
+                left: Val::Px(0.0),
+                top: Val::Px(0.0),
+                width: Val::Percent(100.0),
+                height: Val::Percent(100.0),
+                flex_direction: FlexDirection::Column,
+                justify_content: JustifyContent::SpaceBetween,
+                align_items: AlignItems::Center,
+                padding: UiRect::all(Val::Px(22.0)),
+                ..default()
+            },
+        ))
+        .with_children(|escena| {
+            escena.spawn((
+                Text::new("ESCENA 3D"),
+                TextFont::from_font_size(44.0),
+                TextColor(Color::srgb(1.0, 0.82, 0.42)),
+                sombra,
+            ));
+            escena.spawn((
+                Text::new("WASD/Flechas o stick: mover la nave  |  Esc / M: volver al menu"),
+                TextFont::from_font_size(20.0),
+                TextColor(Color::srgb(0.82, 0.88, 0.97)),
                 sombra,
             ));
         });
@@ -1340,7 +1485,11 @@ fn crear_interfaz(commands: &mut Commands) {
 // Transiciones de partida
 // ---------------------------------------------------------------------------
 
-fn limpiar_partida(mut commands: Commands, entidades: Query<Entity, With<EntidadJuego>>) {
+#[allow(clippy::type_complexity)]
+fn limpiar_partida(
+    mut commands: Commands,
+    entidades: Query<Entity, Or<(With<EntidadJuego>, With<EntidadEscena3d>)>>,
+) {
     for entidad in &entidades {
         commands.entity(entidad).despawn();
     }
@@ -1391,6 +1540,222 @@ fn iniciar_partida(
 // Entrada: teclado, mando y botones UI
 // ---------------------------------------------------------------------------
 
+// ---------------------------------------------------------------------------
+// Escena 3D mínima: cámara, modelo, luces y movimiento
+// ---------------------------------------------------------------------------
+
+#[allow(clippy::type_complexity)]
+fn activar_camara_2d(
+    mut commands: Commands,
+    mut camaras_2d: Query<(Entity, &mut Camera), (With<Camara2dJuego>, Without<Camara3dJuego>)>,
+    mut camaras_3d: Query<(Entity, &mut Camera), (With<Camara3dJuego>, Without<Camara2dJuego>)>,
+) {
+    for (entidad, mut camara) in &mut camaras_2d {
+        camara.is_active = true;
+        commands.entity(entidad).insert(IsDefaultUiCamera);
+    }
+    for (entidad, mut camara) in &mut camaras_3d {
+        camara.is_active = false;
+        commands.entity(entidad).remove::<IsDefaultUiCamera>();
+    }
+}
+
+#[allow(clippy::type_complexity)]
+fn activar_camara_3d(
+    mut commands: Commands,
+    mut camaras_2d: Query<(Entity, &mut Camera), (With<Camara2dJuego>, Without<Camara3dJuego>)>,
+    mut camaras_3d: Query<(Entity, &mut Camera), (With<Camara3dJuego>, Without<Camara2dJuego>)>,
+) {
+    for (entidad, mut camara) in &mut camaras_3d {
+        camara.is_active = true;
+        commands.entity(entidad).insert(IsDefaultUiCamera);
+    }
+    for (entidad, mut camara) in &mut camaras_2d {
+        camara.is_active = false;
+        commands.entity(entidad).remove::<IsDefaultUiCamera>();
+    }
+}
+
+fn iniciar_escena_3d(
+    mut commands: Commands,
+    mut meshes: ResMut<Assets<Mesh>>,
+    mut materiales: ResMut<Assets<StandardMaterial>>,
+) {
+    let cubo = meshes.add(Cuboid::new(1.0, 1.0, 1.0));
+    let oro = materiales.add(StandardMaterial {
+        base_color: Color::srgb(0.96, 0.68, 0.22),
+        metallic: 0.35,
+        perceptual_roughness: 0.32,
+        ..default()
+    });
+    let oro_oscuro = materiales.add(StandardMaterial {
+        base_color: Color::srgb(0.76, 0.42, 0.12),
+        metallic: 0.3,
+        perceptual_roughness: 0.42,
+        ..default()
+    });
+    let cabina = materiales.add(StandardMaterial {
+        base_color: Color::srgb(0.16, 0.74, 0.95),
+        metallic: 0.45,
+        perceptual_roughness: 0.12,
+        ..default()
+    });
+    let motor = materiales.add(StandardMaterial {
+        base_color: Color::srgb(1.0, 0.38, 0.12),
+        ..default()
+    });
+    let suelo = materiales.add(StandardMaterial {
+        base_color: Color::srgb(0.055, 0.085, 0.15),
+        metallic: 0.15,
+        perceptual_roughness: 0.78,
+        ..default()
+    });
+    let baliza = materiales.add(StandardMaterial {
+        base_color: Color::srgb(0.16, 0.5, 0.72),
+        metallic: 0.25,
+        perceptual_roughness: 0.35,
+        ..default()
+    });
+
+    // Modelo de la nave: un padre Nave3D con piezas (primitivas) hijas.
+    commands
+        .spawn((
+            EntidadEscena3d,
+            Nave3D,
+            Transform::from_xyz(0.0, ALTURA_NAVE_3D, 0.0),
+            Visibility::default(),
+        ))
+        .with_children(|nave| {
+            nave.spawn((
+                Mesh3d(cubo.clone()),
+                MeshMaterial3d(oro.clone()),
+                Transform::from_xyz(0.0, 0.35, 0.0).with_scale(Vec3::new(1.0, 0.35, 2.0)),
+            ));
+            nave.spawn((
+                Mesh3d(cubo.clone()),
+                MeshMaterial3d(oro.clone()),
+                Transform::from_xyz(0.0, 0.35, -1.15).with_scale(Vec3::new(0.55, 0.25, 0.55)),
+            ));
+            for lado in [-1.0_f32, 1.0] {
+                nave.spawn((
+                    Mesh3d(cubo.clone()),
+                    MeshMaterial3d(oro_oscuro.clone()),
+                    Transform::from_xyz(lado * 0.88, 0.24, 0.25)
+                        .with_scale(Vec3::new(1.0, 0.14, 0.85)),
+                ));
+                nave.spawn((
+                    Mesh3d(cubo.clone()),
+                    MeshMaterial3d(motor.clone()),
+                    Transform::from_xyz(lado * 0.35, 0.31, 1.05)
+                        .with_scale(Vec3::new(0.22, 0.2, 0.25)),
+                ));
+            }
+            nave.spawn((
+                Mesh3d(cubo.clone()),
+                MeshMaterial3d(cabina.clone()),
+                Transform::from_xyz(0.0, 0.56, -0.3).with_scale(Vec3::new(0.5, 0.25, 0.75)),
+            ));
+        });
+
+    // Suelo, cuatro balizas y luces para dar profundidad y sombras.
+    commands.spawn((
+        EntidadEscena3d,
+        Mesh3d(cubo.clone()),
+        MeshMaterial3d(suelo),
+        Transform::from_xyz(0.0, -0.15, 0.0).with_scale(Vec3::new(36.0, 0.3, 30.0)),
+    ));
+    for (x, z) in [(-7.0, -4.0), (7.0, -4.0), (-7.0, 4.0), (7.0, 4.0)] {
+        commands.spawn((
+            EntidadEscena3d,
+            Mesh3d(cubo.clone()),
+            MeshMaterial3d(baliza.clone()),
+            Transform::from_xyz(x, 0.8, z).with_scale(Vec3::new(0.55, 1.6, 0.55)),
+        ));
+    }
+    commands.spawn((
+        EntidadEscena3d,
+        DirectionalLight {
+            illuminance: 12_000.0,
+            shadow_maps_enabled: true,
+            ..default()
+        },
+        Transform::from_xyz(5.0, 9.0, 4.0).looking_at(Vec3::ZERO, Vec3::Y),
+    ));
+    commands.spawn((
+        EntidadEscena3d,
+        PointLight {
+            color: Color::srgb(0.35, 0.72, 1.0),
+            intensity: 1_200_000.0,
+            range: 28.0,
+            shadow_maps_enabled: false,
+            ..default()
+        },
+        Transform::from_xyz(-5.0, 4.0, -5.0),
+    ));
+    info!("Escena 3D lista: camara, modelo de nave con primitivas, luces y suelo");
+}
+
+fn rotacion_hacia_3d(direccion: Vec3) -> Quat {
+    if let Some(dir) = direccion.try_normalize() {
+        // El morro de la nave apunta a -Z; se gira sobre Y para mirar a `dir`.
+        Quat::from_rotation_y((-dir.x).atan2(-dir.z))
+    } else {
+        Quat::IDENTITY
+    }
+}
+
+fn mover_nave_3d(
+    tiempo: Res<Time>,
+    teclas: Res<ButtonInput<KeyCode>>,
+    mandos: Query<&Gamepad>,
+    mut nave: Single<&mut Transform, With<Nave3D>>,
+) {
+    let mut direccion = Vec3::ZERO;
+    if teclas.pressed(KeyCode::KeyW) || teclas.pressed(KeyCode::ArrowUp) {
+        direccion.z -= 1.0;
+    }
+    if teclas.pressed(KeyCode::KeyS) || teclas.pressed(KeyCode::ArrowDown) {
+        direccion.z += 1.0;
+    }
+    if teclas.pressed(KeyCode::KeyA) || teclas.pressed(KeyCode::ArrowLeft) {
+        direccion.x -= 1.0;
+    }
+    if teclas.pressed(KeyCode::KeyD) || teclas.pressed(KeyCode::ArrowRight) {
+        direccion.x += 1.0;
+    }
+    for mando in &mandos {
+        let stick = mando.left_stick();
+        if stick.length() > ZONA_MUERTA_MANDO {
+            direccion.x += stick.x;
+            direccion.z -= stick.y;
+        }
+        let dpad = mando.dpad();
+        direccion.x += dpad.x;
+        direccion.z -= dpad.y;
+    }
+
+    if let Some(dir) = direccion.try_normalize() {
+        let desplazamiento = dir * VELOCIDAD_3D * tiempo.delta_secs();
+        nave.translation += desplazamiento;
+        nave.rotation = rotacion_hacia_3d(dir);
+    }
+    nave.translation.x = nave.translation.x.clamp(-LIMITE_X_3D, LIMITE_X_3D);
+    nave.translation.z = nave.translation.z.clamp(-LIMITE_Z_3D, LIMITE_Z_3D);
+    nave.translation.y = ALTURA_NAVE_3D;
+}
+
+#[allow(clippy::type_complexity)]
+fn seguir_camara_3d(
+    tiempo: Res<Time>,
+    nave: Single<&Transform, (With<Nave3D>, Without<Camara3dJuego>)>,
+    mut camara: Single<&mut Transform, (With<Camara3dJuego>, Without<Nave3D>)>,
+) {
+    let objetivo = nave.translation + Vec3::new(0.0, 5.2, 10.5);
+    let suavizado = 1.0 - (-4.5 * tiempo.delta_secs()).exp();
+    camara.translation = camara.translation.lerp(objetivo, suavizado);
+    camara.look_at(nave.translation + Vec3::new(0.0, 0.5, -1.0), Vec3::Y);
+}
+
 fn controlar_entrada(
     teclas: Res<ButtonInput<KeyCode>>,
     mandos: Query<&Gamepad>,
@@ -1405,7 +1770,9 @@ fn controlar_entrada(
 
     match estado.get() {
         EstadoJuego::Menu => {
-            if teclas.just_pressed(KeyCode::Enter)
+            if teclas.just_pressed(KeyCode::Digit3) || teclas.just_pressed(KeyCode::Numpad3) {
+                siguiente.set(EstadoJuego::Escena3d);
+            } else if teclas.just_pressed(KeyCode::Enter)
                 || teclas.just_pressed(KeyCode::NumpadEnter)
                 || teclas.just_pressed(KeyCode::Space)
                 || mando_confirmar
@@ -1435,6 +1802,11 @@ fn controlar_entrada(
                 siguiente.set(EstadoJuego::Jugando);
             }
         }
+        EstadoJuego::Escena3d => {
+            if teclas.just_pressed(KeyCode::Escape) || teclas.just_pressed(KeyCode::KeyM) {
+                siguiente.set(EstadoJuego::Menu);
+            }
+        }
     }
 }
 
@@ -1451,6 +1823,7 @@ fn al_activar_boton(
     };
     match (*estado.get(), *accion) {
         (EstadoJuego::Menu, AccionBoton::Jugar) => siguiente.set(EstadoJuego::Jugando),
+        (EstadoJuego::Menu, AccionBoton::Escena3d) => siguiente.set(EstadoJuego::Escena3d),
         (EstadoJuego::Jugando, AccionBoton::Reanudar) if pausa.activa => {
             pausa.activa = false;
         }
@@ -1962,11 +2335,12 @@ fn actualizar_pantallas(
 ) {
     for (pantalla, mut nodo) in &mut pantallas {
         let mostrar = match pantalla {
-            Pantalla::Hud => *estado.get() != EstadoJuego::Menu,
-            Pantalla::Pista => *estado.get() != EstadoJuego::Menu,
+            Pantalla::Hud => matches!(estado.get(), EstadoJuego::Jugando | EstadoJuego::Derrota),
+            Pantalla::Pista => matches!(estado.get(), EstadoJuego::Jugando | EstadoJuego::Derrota),
             Pantalla::Menu => *estado.get() == EstadoJuego::Menu,
             Pantalla::Pausa => *estado.get() == EstadoJuego::Jugando && pausa.activa,
             Pantalla::Derrota => *estado.get() == EstadoJuego::Derrota,
+            Pantalla::Escena3d => *estado.get() == EstadoJuego::Escena3d,
         };
         let deseado = if mostrar {
             Display::Flex
@@ -2082,6 +2456,7 @@ fn mostrar_fps(
         let nombre_estado = match (*estado.get(), pausa.activa) {
             (EstadoJuego::Menu, _) => "menu",
             (EstadoJuego::Derrota, _) => "derrota",
+            (EstadoJuego::Escena3d, _) => "escena3d",
             (EstadoJuego::Jugando, true) => "pausa",
             (EstadoJuego::Jugando, false) => "jugando",
         };
@@ -2102,19 +2477,23 @@ fn mostrar_fps(
     // El título resume el estado (lo usa también la evidencia, sin OCR).
     let titulo = match (*estado.get(), pausa.activa) {
         (EstadoJuego::Menu, _) => format!(
-            "Arena Bevy · Tranche 4 · MENU · RECORD {} · {:.0} FPS",
+            "Arena Bevy · Tranche 5 · MENU · RECORD {} · {:.0} FPS",
             record.maximo, contador.ultimo
         ),
         (EstadoJuego::Jugando, true) => format!(
-            "Arena Bevy · Tranche 4 · PAUSA · O{} E{} · {:.0} FPS",
+            "Arena Bevy · Tranche 5 · PAUSA · O{} E{} · {:.0} FPS",
             oleada.numero, oleada.vivos, contador.ultimo
         ),
         (EstadoJuego::Jugando, false) => format!(
-            "Arena Bevy · Tranche 4 · O{} E{} · {:.0} FPS",
+            "Arena Bevy · Tranche 5 · O{} E{} · {:.0} FPS",
             oleada.numero, oleada.vivos, contador.ultimo
         ),
+        (EstadoJuego::Escena3d, _) => format!(
+            "Arena Bevy · Tranche 5 · ESCENA 3D · {:.0} FPS",
+            contador.ultimo
+        ),
         (EstadoJuego::Derrota, _) => format!(
-            "Arena Bevy · Tranche 4 · DERROTA · {} pts · RECORD {}{}",
+            "Arena Bevy · Tranche 5 · DERROTA · {} pts · RECORD {}{}",
             puntaje.0,
             record.maximo,
             if record.nuevo_en_partida {
@@ -2351,6 +2730,24 @@ mod pruebas {
         assert_eq!(cargado.datos, ConfigPartida::default());
         assert!(cargado.aviso.is_some());
         let _ = fs::remove_file(&ruta);
+    }
+
+    #[test]
+    fn rotacion_nave_3d_apunta_en_la_direccion_de_movimiento() {
+        for direccion in [
+            Vec3::new(0.0, 0.0, -1.0),
+            Vec3::new(1.0, 0.0, 0.0),
+            Vec3::new(0.0, 0.0, 1.0),
+            Vec3::new(-1.0, 0.0, 0.0),
+            Vec3::new(0.6, 0.0, -0.8).normalize(),
+        ] {
+            let giro = rotacion_hacia_3d(direccion);
+            let morro = giro * Vec3::NEG_Z;
+            assert!(
+                (morro - direccion).length() < 1e-4,
+                "{direccion:?} -> {morro:?}"
+            );
+        }
     }
 
     #[test]
