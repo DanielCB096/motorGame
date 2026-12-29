@@ -1,0 +1,2245 @@
+{
+  "pid": 49156,
+  "rapido": false,
+  "entrada": "mensajes Win32 dirigidos a la ventana (WM_KEYDOWN/WM_KEYUP, WM_MOUSEMOVE/WM_LBUTTONDOWN/UP)",
+  "captura": "PrintWindow con PW_RENDERFULLCONTENT sobre el área cliente",
+  "t_ventana_s": 3.09,
+  "prueba_raton_titulo": "Arena Bevy · Tranche 2 · O1 E20 · 51 FPS",
+  "t_liberacion_disparo_s": 60.12,
+  "t_captura_100_s": 64.03,
+  "enemigos_en_captura": 110,
+  "max_oleada_titulo": 7,
+  "max_enemigos_titulo": 110,
+  "capturas": [
+    "01_inicio.png",
+    "06_apuntado_manual_raton.png",
+    "02_combate_oleada2.png",
+    "03_combate_oleada4.png",
+    "04_combate_oleada6.png",
+    "05_oleada7_100_o_mas_enemigos.png"
+  ],
+  "cierre_forzado": false,
+  "codigo_salida": 0,
+  "duracion_total_s": 64.8,
+  "muestras_titulo": [
+    {
+      "t": 6.67,
+      "oleada": 1,
+      "enemigos": 19,
+      "fps_titulo": 51
+    },
+    {
+      "t": 6.89,
+      "oleada": 1,
+      "enemigos": 17,
+      "fps_titulo": 51
+    },
+    {
+      "t": 7.1,
+      "oleada": 1,
+      "enemigos": 15,
+      "fps_titulo": 59
+    },
+    {
+      "t": 7.31,
+      "oleada": 1,
+      "enemigos": 12,
+      "fps_titulo": 59
+    },
+    {
+      "t": 7.52,
+      "oleada": 1,
+      "enemigos": 11,
+      "fps_titulo": 59
+    },
+    {
+      "t": 7.73,
+      "oleada": 1,
+      "enemigos": 9,
+      "fps_titulo": 59
+    },
+    {
+      "t": 7.96,
+      "oleada": 1,
+      "enemigos": 8,
+      "fps_titulo": 59
+    },
+    {
+      "t": 8.17,
+      "oleada": 1,
+      "enemigos": 8,
+      "fps_titulo": 61
+    },
+    {
+      "t": 8.37,
+      "oleada": 1,
+      "enemigos": 6,
+      "fps_titulo": 61
+    },
+    {
+      "t": 8.58,
+      "oleada": 1,
+      "enemigos": 5,
+      "fps_titulo": 61
+    },
+    {
+      "t": 8.78,
+      "oleada": 1,
+      "enemigos": 3,
+      "fps_titulo": 61
+    },
+    {
+      "t": 9.03,
+      "oleada": 1,
+      "enemigos": 2,
+      "fps_titulo": 61
+    },
+    {
+      "t": 9.23,
+      "oleada": 1,
+      "enemigos": 2,
+      "fps_titulo": 60
+    },
+    {
+      "t": 9.43,
+      "oleada": 1,
+      "enemigos": 2,
+      "fps_titulo": 60
+    },
+    {
+      "t": 9.64,
+      "oleada": 1,
+      "enemigos": 1,
+      "fps_titulo": 60
+    },
+    {
+      "t": 9.84,
+      "oleada": 1,
+      "enemigos": 1,
+      "fps_titulo": 60
+    },
+    {
+      "t": 10.04,
+      "oleada": 2,
+      "enemigos": 0,
+      "fps_titulo": 60
+    },
+    {
+      "t": 10.25,
+      "oleada": 2,
+      "enemigos": 0,
+      "fps_titulo": 60
+    },
+    {
+      "t": 10.49,
+      "oleada": 2,
+      "enemigos": 0,
+      "fps_titulo": 60
+    },
+    {
+      "t": 10.7,
+      "oleada": 2,
+      "enemigos": 0,
+      "fps_titulo": 60
+    },
+    {
+      "t": 10.9,
+      "oleada": 2,
+      "enemigos": 0,
+      "fps_titulo": 60
+    },
+    {
+      "t": 11.1,
+      "oleada": 2,
+      "enemigos": 0,
+      "fps_titulo": 60
+    },
+    {
+      "t": 11.31,
+      "oleada": 2,
+      "enemigos": 5,
+      "fps_titulo": 60
+    },
+    {
+      "t": 11.51,
+      "oleada": 2,
+      "enemigos": 15,
+      "fps_titulo": 60
+    },
+    {
+      "t": 11.72,
+      "oleada": 2,
+      "enemigos": 24,
+      "fps_titulo": 60
+    },
+    {
+      "t": 11.96,
+      "oleada": 2,
+      "enemigos": 33,
+      "fps_titulo": 60
+    },
+    {
+      "t": 12.16,
+      "oleada": 2,
+      "enemigos": 31,
+      "fps_titulo": 60
+    },
+    {
+      "t": 12.37,
+      "oleada": 2,
+      "enemigos": 30,
+      "fps_titulo": 60
+    },
+    {
+      "t": 12.58,
+      "oleada": 2,
+      "enemigos": 29,
+      "fps_titulo": 60
+    },
+    {
+      "t": 12.78,
+      "oleada": 2,
+      "enemigos": 27,
+      "fps_titulo": 60
+    },
+    {
+      "t": 13.04,
+      "oleada": 2,
+      "enemigos": 24,
+      "fps_titulo": 60
+    },
+    {
+      "t": 13.24,
+      "oleada": 2,
+      "enemigos": 22,
+      "fps_titulo": 60
+    },
+    {
+      "t": 13.46,
+      "oleada": 2,
+      "enemigos": 21,
+      "fps_titulo": 60
+    },
+    {
+      "t": 13.66,
+      "oleada": 2,
+      "enemigos": 20,
+      "fps_titulo": 60
+    },
+    {
+      "t": 13.88,
+      "oleada": 2,
+      "enemigos": 18,
+      "fps_titulo": 60
+    },
+    {
+      "t": 14.11,
+      "oleada": 2,
+      "enemigos": 17,
+      "fps_titulo": 60
+    },
+    {
+      "t": 14.31,
+      "oleada": 2,
+      "enemigos": 17,
+      "fps_titulo": 60
+    },
+    {
+      "t": 14.51,
+      "oleada": 2,
+      "enemigos": 15,
+      "fps_titulo": 60
+    },
+    {
+      "t": 14.72,
+      "oleada": 2,
+      "enemigos": 13,
+      "fps_titulo": 60
+    },
+    {
+      "t": 14.93,
+      "oleada": 2,
+      "enemigos": 12,
+      "fps_titulo": 60
+    },
+    {
+      "t": 15.13,
+      "oleada": 2,
+      "enemigos": 10,
+      "fps_titulo": 60
+    },
+    {
+      "t": 15.33,
+      "oleada": 2,
+      "enemigos": 10,
+      "fps_titulo": 60
+    },
+    {
+      "t": 15.58,
+      "oleada": 2,
+      "enemigos": 9,
+      "fps_titulo": 60
+    },
+    {
+      "t": 15.79,
+      "oleada": 2,
+      "enemigos": 8,
+      "fps_titulo": 60
+    },
+    {
+      "t": 15.99,
+      "oleada": 2,
+      "enemigos": 6,
+      "fps_titulo": 60
+    },
+    {
+      "t": 16.19,
+      "oleada": 2,
+      "enemigos": 5,
+      "fps_titulo": 60
+    },
+    {
+      "t": 16.4,
+      "oleada": 2,
+      "enemigos": 5,
+      "fps_titulo": 60
+    },
+    {
+      "t": 16.66,
+      "oleada": 2,
+      "enemigos": 4,
+      "fps_titulo": 60
+    },
+    {
+      "t": 16.86,
+      "oleada": 2,
+      "enemigos": 3,
+      "fps_titulo": 60
+    },
+    {
+      "t": 17.07,
+      "oleada": 2,
+      "enemigos": 2,
+      "fps_titulo": 60
+    },
+    {
+      "t": 17.27,
+      "oleada": 2,
+      "enemigos": 2,
+      "fps_titulo": 60
+    },
+    {
+      "t": 17.47,
+      "oleada": 2,
+      "enemigos": 1,
+      "fps_titulo": 60
+    },
+    {
+      "t": 17.68,
+      "oleada": 2,
+      "enemigos": 1,
+      "fps_titulo": 60
+    },
+    {
+      "t": 17.88,
+      "oleada": 3,
+      "enemigos": 0,
+      "fps_titulo": 60
+    },
+    {
+      "t": 18.11,
+      "oleada": 3,
+      "enemigos": 0,
+      "fps_titulo": 60
+    },
+    {
+      "t": 18.32,
+      "oleada": 3,
+      "enemigos": 0,
+      "fps_titulo": 60
+    },
+    {
+      "t": 18.53,
+      "oleada": 3,
+      "enemigos": 0,
+      "fps_titulo": 60
+    },
+    {
+      "t": 18.74,
+      "oleada": 3,
+      "enemigos": 0,
+      "fps_titulo": 60
+    },
+    {
+      "t": 18.95,
+      "oleada": 3,
+      "enemigos": 0,
+      "fps_titulo": 60
+    },
+    {
+      "t": 19.19,
+      "oleada": 3,
+      "enemigos": 9,
+      "fps_titulo": 60
+    },
+    {
+      "t": 19.39,
+      "oleada": 3,
+      "enemigos": 18,
+      "fps_titulo": 60
+    },
+    {
+      "t": 19.6,
+      "oleada": 3,
+      "enemigos": 27,
+      "fps_titulo": 60
+    },
+    {
+      "t": 19.81,
+      "oleada": 3,
+      "enemigos": 36,
+      "fps_titulo": 60
+    },
+    {
+      "t": 20.01,
+      "oleada": 3,
+      "enemigos": 44,
+      "fps_titulo": 60
+    },
+    {
+      "t": 20.27,
+      "oleada": 3,
+      "enemigos": 43,
+      "fps_titulo": 60
+    },
+    {
+      "t": 20.48,
+      "oleada": 3,
+      "enemigos": 41,
+      "fps_titulo": 60
+    },
+    {
+      "t": 20.68,
+      "oleada": 3,
+      "enemigos": 40,
+      "fps_titulo": 60
+    },
+    {
+      "t": 20.89,
+      "oleada": 3,
+      "enemigos": 37,
+      "fps_titulo": 60
+    },
+    {
+      "t": 21.09,
+      "oleada": 3,
+      "enemigos": 35,
+      "fps_titulo": 60
+    },
+    {
+      "t": 21.36,
+      "oleada": 3,
+      "enemigos": 33,
+      "fps_titulo": 60
+    },
+    {
+      "t": 21.56,
+      "oleada": 3,
+      "enemigos": 32,
+      "fps_titulo": 60
+    },
+    {
+      "t": 21.77,
+      "oleada": 3,
+      "enemigos": 31,
+      "fps_titulo": 60
+    },
+    {
+      "t": 21.97,
+      "oleada": 3,
+      "enemigos": 30,
+      "fps_titulo": 60
+    },
+    {
+      "t": 22.18,
+      "oleada": 3,
+      "enemigos": 28,
+      "fps_titulo": 60
+    },
+    {
+      "t": 22.42,
+      "oleada": 3,
+      "enemigos": 25,
+      "fps_titulo": 57
+    },
+    {
+      "t": 22.63,
+      "oleada": 3,
+      "enemigos": 24,
+      "fps_titulo": 57
+    },
+    {
+      "t": 22.83,
+      "oleada": 3,
+      "enemigos": 22,
+      "fps_titulo": 57
+    },
+    {
+      "t": 23.04,
+      "oleada": 3,
+      "enemigos": 22,
+      "fps_titulo": 57
+    },
+    {
+      "t": 23.24,
+      "oleada": 3,
+      "enemigos": 21,
+      "fps_titulo": 62
+    },
+    {
+      "t": 23.44,
+      "oleada": 3,
+      "enemigos": 19,
+      "fps_titulo": 62
+    },
+    {
+      "t": 23.65,
+      "oleada": 3,
+      "enemigos": 18,
+      "fps_titulo": 62
+    },
+    {
+      "t": 23.91,
+      "oleada": 3,
+      "enemigos": 15,
+      "fps_titulo": 62
+    },
+    {
+      "t": 24.11,
+      "oleada": 3,
+      "enemigos": 14,
+      "fps_titulo": 62
+    },
+    {
+      "t": 24.32,
+      "oleada": 3,
+      "enemigos": 14,
+      "fps_titulo": 60
+    },
+    {
+      "t": 24.52,
+      "oleada": 3,
+      "enemigos": 13,
+      "fps_titulo": 60
+    },
+    {
+      "t": 24.73,
+      "oleada": 3,
+      "enemigos": 12,
+      "fps_titulo": 60
+    },
+    {
+      "t": 24.93,
+      "oleada": 3,
+      "enemigos": 12,
+      "fps_titulo": 60
+    },
+    {
+      "t": 25.15,
+      "oleada": 3,
+      "enemigos": 10,
+      "fps_titulo": 60
+    },
+    {
+      "t": 25.38,
+      "oleada": 3,
+      "enemigos": 9,
+      "fps_titulo": 60
+    },
+    {
+      "t": 25.58,
+      "oleada": 3,
+      "enemigos": 8,
+      "fps_titulo": 60
+    },
+    {
+      "t": 25.79,
+      "oleada": 3,
+      "enemigos": 6,
+      "fps_titulo": 60
+    },
+    {
+      "t": 25.99,
+      "oleada": 3,
+      "enemigos": 6,
+      "fps_titulo": 60
+    },
+    {
+      "t": 26.19,
+      "oleada": 3,
+      "enemigos": 6,
+      "fps_titulo": 60
+    },
+    {
+      "t": 26.4,
+      "oleada": 3,
+      "enemigos": 5,
+      "fps_titulo": 60
+    },
+    {
+      "t": 26.62,
+      "oleada": 3,
+      "enemigos": 3,
+      "fps_titulo": 60
+    },
+    {
+      "t": 26.84,
+      "oleada": 3,
+      "enemigos": 2,
+      "fps_titulo": 60
+    },
+    {
+      "t": 27.05,
+      "oleada": 3,
+      "enemigos": 1,
+      "fps_titulo": 60
+    },
+    {
+      "t": 27.25,
+      "oleada": 3,
+      "enemigos": 1,
+      "fps_titulo": 60
+    },
+    {
+      "t": 27.46,
+      "oleada": 4,
+      "enemigos": 0,
+      "fps_titulo": 60
+    },
+    {
+      "t": 27.68,
+      "oleada": 4,
+      "enemigos": 0,
+      "fps_titulo": 60
+    },
+    {
+      "t": 27.93,
+      "oleada": 4,
+      "enemigos": 0,
+      "fps_titulo": 60
+    },
+    {
+      "t": 28.13,
+      "oleada": 4,
+      "enemigos": 0,
+      "fps_titulo": 60
+    },
+    {
+      "t": 28.33,
+      "oleada": 4,
+      "enemigos": 0,
+      "fps_titulo": 60
+    },
+    {
+      "t": 28.54,
+      "oleada": 4,
+      "enemigos": 0,
+      "fps_titulo": 60
+    },
+    {
+      "t": 28.74,
+      "oleada": 4,
+      "enemigos": 10,
+      "fps_titulo": 60
+    },
+    {
+      "t": 28.95,
+      "oleada": 4,
+      "enemigos": 18,
+      "fps_titulo": 60
+    },
+    {
+      "t": 29.21,
+      "oleada": 4,
+      "enemigos": 30,
+      "fps_titulo": 60
+    },
+    {
+      "t": 29.42,
+      "oleada": 4,
+      "enemigos": 39,
+      "fps_titulo": 60
+    },
+    {
+      "t": 29.62,
+      "oleada": 4,
+      "enemigos": 48,
+      "fps_titulo": 60
+    },
+    {
+      "t": 29.83,
+      "oleada": 4,
+      "enemigos": 57,
+      "fps_titulo": 60
+    },
+    {
+      "t": 30.03,
+      "oleada": 4,
+      "enemigos": 55,
+      "fps_titulo": 60
+    },
+    {
+      "t": 30.24,
+      "oleada": 4,
+      "enemigos": 54,
+      "fps_titulo": 60
+    },
+    {
+      "t": 30.44,
+      "oleada": 4,
+      "enemigos": 52,
+      "fps_titulo": 60
+    },
+    {
+      "t": 30.65,
+      "oleada": 4,
+      "enemigos": 49,
+      "fps_titulo": 60
+    },
+    {
+      "t": 30.85,
+      "oleada": 4,
+      "enemigos": 48,
+      "fps_titulo": 60
+    },
+    {
+      "t": 31.06,
+      "oleada": 4,
+      "enemigos": 47,
+      "fps_titulo": 60
+    },
+    {
+      "t": 31.26,
+      "oleada": 4,
+      "enemigos": 45,
+      "fps_titulo": 60
+    },
+    {
+      "t": 31.47,
+      "oleada": 4,
+      "enemigos": 44,
+      "fps_titulo": 60
+    },
+    {
+      "t": 31.67,
+      "oleada": 4,
+      "enemigos": 43,
+      "fps_titulo": 60
+    },
+    {
+      "t": 31.88,
+      "oleada": 4,
+      "enemigos": 41,
+      "fps_titulo": 60
+    },
+    {
+      "t": 32.09,
+      "oleada": 4,
+      "enemigos": 39,
+      "fps_titulo": 60
+    },
+    {
+      "t": 32.29,
+      "oleada": 4,
+      "enemigos": 37,
+      "fps_titulo": 59
+    },
+    {
+      "t": 32.5,
+      "oleada": 4,
+      "enemigos": 35,
+      "fps_titulo": 59
+    },
+    {
+      "t": 32.7,
+      "oleada": 4,
+      "enemigos": 33,
+      "fps_titulo": 59
+    },
+    {
+      "t": 32.91,
+      "oleada": 4,
+      "enemigos": 32,
+      "fps_titulo": 59
+    },
+    {
+      "t": 33.11,
+      "oleada": 4,
+      "enemigos": 31,
+      "fps_titulo": 59
+    },
+    {
+      "t": 33.32,
+      "oleada": 4,
+      "enemigos": 30,
+      "fps_titulo": 61
+    },
+    {
+      "t": 33.52,
+      "oleada": 4,
+      "enemigos": 30,
+      "fps_titulo": 61
+    },
+    {
+      "t": 33.73,
+      "oleada": 4,
+      "enemigos": 28,
+      "fps_titulo": 61
+    },
+    {
+      "t": 33.94,
+      "oleada": 4,
+      "enemigos": 28,
+      "fps_titulo": 61
+    },
+    {
+      "t": 34.14,
+      "oleada": 4,
+      "enemigos": 27,
+      "fps_titulo": 61
+    },
+    {
+      "t": 34.35,
+      "oleada": 4,
+      "enemigos": 24,
+      "fps_titulo": 60
+    },
+    {
+      "t": 34.56,
+      "oleada": 4,
+      "enemigos": 22,
+      "fps_titulo": 60
+    },
+    {
+      "t": 34.76,
+      "oleada": 4,
+      "enemigos": 20,
+      "fps_titulo": 60
+    },
+    {
+      "t": 34.96,
+      "oleada": 4,
+      "enemigos": 18,
+      "fps_titulo": 60
+    },
+    {
+      "t": 35.17,
+      "oleada": 4,
+      "enemigos": 16,
+      "fps_titulo": 60
+    },
+    {
+      "t": 35.38,
+      "oleada": 4,
+      "enemigos": 15,
+      "fps_titulo": 60
+    },
+    {
+      "t": 35.58,
+      "oleada": 4,
+      "enemigos": 13,
+      "fps_titulo": 60
+    },
+    {
+      "t": 35.79,
+      "oleada": 4,
+      "enemigos": 12,
+      "fps_titulo": 60
+    },
+    {
+      "t": 36.0,
+      "oleada": 4,
+      "enemigos": 9,
+      "fps_titulo": 60
+    },
+    {
+      "t": 36.2,
+      "oleada": 4,
+      "enemigos": 8,
+      "fps_titulo": 60
+    },
+    {
+      "t": 36.41,
+      "oleada": 4,
+      "enemigos": 8,
+      "fps_titulo": 60
+    },
+    {
+      "t": 36.61,
+      "oleada": 4,
+      "enemigos": 7,
+      "fps_titulo": 60
+    },
+    {
+      "t": 36.82,
+      "oleada": 4,
+      "enemigos": 6,
+      "fps_titulo": 60
+    },
+    {
+      "t": 37.02,
+      "oleada": 4,
+      "enemigos": 5,
+      "fps_titulo": 60
+    },
+    {
+      "t": 37.23,
+      "oleada": 4,
+      "enemigos": 5,
+      "fps_titulo": 60
+    },
+    {
+      "t": 37.43,
+      "oleada": 4,
+      "enemigos": 3,
+      "fps_titulo": 60
+    },
+    {
+      "t": 37.64,
+      "oleada": 4,
+      "enemigos": 2,
+      "fps_titulo": 60
+    },
+    {
+      "t": 37.85,
+      "oleada": 4,
+      "enemigos": 1,
+      "fps_titulo": 60
+    },
+    {
+      "t": 38.05,
+      "oleada": 4,
+      "enemigos": 1,
+      "fps_titulo": 60
+    },
+    {
+      "t": 38.26,
+      "oleada": 5,
+      "enemigos": 0,
+      "fps_titulo": 60
+    },
+    {
+      "t": 38.46,
+      "oleada": 5,
+      "enemigos": 0,
+      "fps_titulo": 60
+    },
+    {
+      "t": 38.67,
+      "oleada": 5,
+      "enemigos": 0,
+      "fps_titulo": 60
+    },
+    {
+      "t": 38.88,
+      "oleada": 5,
+      "enemigos": 0,
+      "fps_titulo": 60
+    },
+    {
+      "t": 39.08,
+      "oleada": 5,
+      "enemigos": 0,
+      "fps_titulo": 60
+    },
+    {
+      "t": 39.29,
+      "oleada": 5,
+      "enemigos": 0,
+      "fps_titulo": 60
+    },
+    {
+      "t": 39.49,
+      "oleada": 5,
+      "enemigos": 6,
+      "fps_titulo": 60
+    },
+    {
+      "t": 39.69,
+      "oleada": 5,
+      "enemigos": 16,
+      "fps_titulo": 60
+    },
+    {
+      "t": 39.9,
+      "oleada": 5,
+      "enemigos": 26,
+      "fps_titulo": 60
+    },
+    {
+      "t": 40.1,
+      "oleada": 5,
+      "enemigos": 30,
+      "fps_titulo": 60
+    },
+    {
+      "t": 40.31,
+      "oleada": 5,
+      "enemigos": 39,
+      "fps_titulo": 60
+    },
+    {
+      "t": 40.51,
+      "oleada": 5,
+      "enemigos": 48,
+      "fps_titulo": 60
+    },
+    {
+      "t": 40.72,
+      "oleada": 5,
+      "enemigos": 56,
+      "fps_titulo": 60
+    },
+    {
+      "t": 40.92,
+      "oleada": 5,
+      "enemigos": 65,
+      "fps_titulo": 60
+    },
+    {
+      "t": 41.13,
+      "oleada": 5,
+      "enemigos": 65,
+      "fps_titulo": 60
+    },
+    {
+      "t": 41.33,
+      "oleada": 5,
+      "enemigos": 62,
+      "fps_titulo": 60
+    },
+    {
+      "t": 41.54,
+      "oleada": 5,
+      "enemigos": 60,
+      "fps_titulo": 60
+    },
+    {
+      "t": 41.74,
+      "oleada": 5,
+      "enemigos": 58,
+      "fps_titulo": 60
+    },
+    {
+      "t": 41.95,
+      "oleada": 5,
+      "enemigos": 56,
+      "fps_titulo": 60
+    },
+    {
+      "t": 42.15,
+      "oleada": 5,
+      "enemigos": 54,
+      "fps_titulo": 60
+    },
+    {
+      "t": 42.36,
+      "oleada": 5,
+      "enemigos": 52,
+      "fps_titulo": 60
+    },
+    {
+      "t": 42.57,
+      "oleada": 5,
+      "enemigos": 50,
+      "fps_titulo": 60
+    },
+    {
+      "t": 42.77,
+      "oleada": 5,
+      "enemigos": 48,
+      "fps_titulo": 60
+    },
+    {
+      "t": 42.98,
+      "oleada": 5,
+      "enemigos": 46,
+      "fps_titulo": 60
+    },
+    {
+      "t": 43.18,
+      "oleada": 5,
+      "enemigos": 44,
+      "fps_titulo": 60
+    },
+    {
+      "t": 43.39,
+      "oleada": 5,
+      "enemigos": 42,
+      "fps_titulo": 60
+    },
+    {
+      "t": 43.59,
+      "oleada": 5,
+      "enemigos": 40,
+      "fps_titulo": 60
+    },
+    {
+      "t": 43.8,
+      "oleada": 5,
+      "enemigos": 38,
+      "fps_titulo": 60
+    },
+    {
+      "t": 44.0,
+      "oleada": 5,
+      "enemigos": 36,
+      "fps_titulo": 60
+    },
+    {
+      "t": 44.21,
+      "oleada": 5,
+      "enemigos": 34,
+      "fps_titulo": 60
+    },
+    {
+      "t": 44.41,
+      "oleada": 5,
+      "enemigos": 31,
+      "fps_titulo": 60
+    },
+    {
+      "t": 44.62,
+      "oleada": 5,
+      "enemigos": 30,
+      "fps_titulo": 60
+    },
+    {
+      "t": 44.82,
+      "oleada": 5,
+      "enemigos": 28,
+      "fps_titulo": 60
+    },
+    {
+      "t": 45.03,
+      "oleada": 5,
+      "enemigos": 26,
+      "fps_titulo": 60
+    },
+    {
+      "t": 45.24,
+      "oleada": 5,
+      "enemigos": 25,
+      "fps_titulo": 60
+    },
+    {
+      "t": 45.44,
+      "oleada": 5,
+      "enemigos": 24,
+      "fps_titulo": 60
+    },
+    {
+      "t": 45.65,
+      "oleada": 5,
+      "enemigos": 23,
+      "fps_titulo": 60
+    },
+    {
+      "t": 45.85,
+      "oleada": 5,
+      "enemigos": 22,
+      "fps_titulo": 60
+    },
+    {
+      "t": 46.06,
+      "oleada": 5,
+      "enemigos": 20,
+      "fps_titulo": 60
+    },
+    {
+      "t": 46.26,
+      "oleada": 5,
+      "enemigos": 18,
+      "fps_titulo": 60
+    },
+    {
+      "t": 46.47,
+      "oleada": 5,
+      "enemigos": 17,
+      "fps_titulo": 60
+    },
+    {
+      "t": 46.68,
+      "oleada": 5,
+      "enemigos": 16,
+      "fps_titulo": 60
+    },
+    {
+      "t": 46.88,
+      "oleada": 5,
+      "enemigos": 13,
+      "fps_titulo": 60
+    },
+    {
+      "t": 47.09,
+      "oleada": 5,
+      "enemigos": 12,
+      "fps_titulo": 60
+    },
+    {
+      "t": 47.29,
+      "oleada": 5,
+      "enemigos": 10,
+      "fps_titulo": 60
+    },
+    {
+      "t": 47.5,
+      "oleada": 5,
+      "enemigos": 8,
+      "fps_titulo": 60
+    },
+    {
+      "t": 47.71,
+      "oleada": 5,
+      "enemigos": 7,
+      "fps_titulo": 60
+    },
+    {
+      "t": 47.92,
+      "oleada": 5,
+      "enemigos": 5,
+      "fps_titulo": 60
+    },
+    {
+      "t": 48.13,
+      "oleada": 5,
+      "enemigos": 3,
+      "fps_titulo": 60
+    },
+    {
+      "t": 48.34,
+      "oleada": 5,
+      "enemigos": 2,
+      "fps_titulo": 60
+    },
+    {
+      "t": 48.54,
+      "oleada": 5,
+      "enemigos": 1,
+      "fps_titulo": 60
+    },
+    {
+      "t": 48.75,
+      "oleada": 6,
+      "enemigos": 0,
+      "fps_titulo": 60
+    },
+    {
+      "t": 48.96,
+      "oleada": 6,
+      "enemigos": 0,
+      "fps_titulo": 60
+    },
+    {
+      "t": 49.17,
+      "oleada": 6,
+      "enemigos": 0,
+      "fps_titulo": 60
+    },
+    {
+      "t": 49.37,
+      "oleada": 6,
+      "enemigos": 0,
+      "fps_titulo": 60
+    },
+    {
+      "t": 49.58,
+      "oleada": 6,
+      "enemigos": 0,
+      "fps_titulo": 60
+    },
+    {
+      "t": 49.78,
+      "oleada": 6,
+      "enemigos": 0,
+      "fps_titulo": 60
+    },
+    {
+      "t": 49.99,
+      "oleada": 6,
+      "enemigos": 8,
+      "fps_titulo": 60
+    },
+    {
+      "t": 50.19,
+      "oleada": 6,
+      "enemigos": 19,
+      "fps_titulo": 60
+    },
+    {
+      "t": 50.4,
+      "oleada": 6,
+      "enemigos": 29,
+      "fps_titulo": 60
+    },
+    {
+      "t": 50.6,
+      "oleada": 6,
+      "enemigos": 39,
+      "fps_titulo": 60
+    },
+    {
+      "t": 50.81,
+      "oleada": 6,
+      "enemigos": 45,
+      "fps_titulo": 60
+    },
+    {
+      "t": 51.01,
+      "oleada": 6,
+      "enemigos": 48,
+      "fps_titulo": 60
+    },
+    {
+      "t": 51.21,
+      "oleada": 6,
+      "enemigos": 56,
+      "fps_titulo": 60
+    },
+    {
+      "t": 51.42,
+      "oleada": 6,
+      "enemigos": 63,
+      "fps_titulo": 60
+    },
+    {
+      "t": 51.63,
+      "oleada": 6,
+      "enemigos": 71,
+      "fps_titulo": 60
+    },
+    {
+      "t": 51.83,
+      "oleada": 6,
+      "enemigos": 76,
+      "fps_titulo": 60
+    },
+    {
+      "t": 52.04,
+      "oleada": 6,
+      "enemigos": 74,
+      "fps_titulo": 60
+    },
+    {
+      "t": 52.25,
+      "oleada": 6,
+      "enemigos": 72,
+      "fps_titulo": 60
+    },
+    {
+      "t": 52.45,
+      "oleada": 6,
+      "enemigos": 70,
+      "fps_titulo": 60
+    },
+    {
+      "t": 52.66,
+      "oleada": 6,
+      "enemigos": 67,
+      "fps_titulo": 60
+    },
+    {
+      "t": 52.86,
+      "oleada": 6,
+      "enemigos": 65,
+      "fps_titulo": 60
+    },
+    {
+      "t": 53.07,
+      "oleada": 6,
+      "enemigos": 63,
+      "fps_titulo": 60
+    },
+    {
+      "t": 53.27,
+      "oleada": 6,
+      "enemigos": 61,
+      "fps_titulo": 60
+    },
+    {
+      "t": 53.48,
+      "oleada": 6,
+      "enemigos": 59,
+      "fps_titulo": 60
+    },
+    {
+      "t": 53.69,
+      "oleada": 6,
+      "enemigos": 57,
+      "fps_titulo": 60
+    },
+    {
+      "t": 53.89,
+      "oleada": 6,
+      "enemigos": 55,
+      "fps_titulo": 60
+    },
+    {
+      "t": 54.09,
+      "oleada": 6,
+      "enemigos": 53,
+      "fps_titulo": 60
+    },
+    {
+      "t": 54.3,
+      "oleada": 6,
+      "enemigos": 51,
+      "fps_titulo": 60
+    },
+    {
+      "t": 54.5,
+      "oleada": 6,
+      "enemigos": 49,
+      "fps_titulo": 60
+    },
+    {
+      "t": 54.71,
+      "oleada": 6,
+      "enemigos": 47,
+      "fps_titulo": 60
+    },
+    {
+      "t": 54.92,
+      "oleada": 6,
+      "enemigos": 45,
+      "fps_titulo": 60
+    },
+    {
+      "t": 55.12,
+      "oleada": 6,
+      "enemigos": 43,
+      "fps_titulo": 60
+    },
+    {
+      "t": 55.33,
+      "oleada": 6,
+      "enemigos": 41,
+      "fps_titulo": 60
+    },
+    {
+      "t": 55.53,
+      "oleada": 6,
+      "enemigos": 39,
+      "fps_titulo": 60
+    },
+    {
+      "t": 55.74,
+      "oleada": 6,
+      "enemigos": 37,
+      "fps_titulo": 60
+    },
+    {
+      "t": 55.94,
+      "oleada": 6,
+      "enemigos": 37,
+      "fps_titulo": 60
+    },
+    {
+      "t": 56.15,
+      "oleada": 6,
+      "enemigos": 36,
+      "fps_titulo": 60
+    },
+    {
+      "t": 56.35,
+      "oleada": 6,
+      "enemigos": 34,
+      "fps_titulo": 60
+    },
+    {
+      "t": 56.55,
+      "oleada": 6,
+      "enemigos": 33,
+      "fps_titulo": 60
+    },
+    {
+      "t": 56.76,
+      "oleada": 6,
+      "enemigos": 30,
+      "fps_titulo": 60
+    },
+    {
+      "t": 56.96,
+      "oleada": 6,
+      "enemigos": 28,
+      "fps_titulo": 60
+    },
+    {
+      "t": 57.17,
+      "oleada": 6,
+      "enemigos": 26,
+      "fps_titulo": 60
+    },
+    {
+      "t": 57.38,
+      "oleada": 6,
+      "enemigos": 25,
+      "fps_titulo": 60
+    },
+    {
+      "t": 57.58,
+      "oleada": 6,
+      "enemigos": 23,
+      "fps_titulo": 59
+    },
+    {
+      "t": 57.79,
+      "oleada": 6,
+      "enemigos": 21,
+      "fps_titulo": 59
+    },
+    {
+      "t": 57.99,
+      "oleada": 6,
+      "enemigos": 19,
+      "fps_titulo": 59
+    },
+    {
+      "t": 58.2,
+      "oleada": 6,
+      "enemigos": 17,
+      "fps_titulo": 59
+    },
+    {
+      "t": 58.4,
+      "oleada": 6,
+      "enemigos": 16,
+      "fps_titulo": 59
+    },
+    {
+      "t": 58.61,
+      "oleada": 6,
+      "enemigos": 15,
+      "fps_titulo": 60
+    },
+    {
+      "t": 58.82,
+      "oleada": 6,
+      "enemigos": 13,
+      "fps_titulo": 60
+    },
+    {
+      "t": 59.02,
+      "oleada": 6,
+      "enemigos": 11,
+      "fps_titulo": 60
+    },
+    {
+      "t": 59.23,
+      "oleada": 6,
+      "enemigos": 9,
+      "fps_titulo": 60
+    },
+    {
+      "t": 59.44,
+      "oleada": 6,
+      "enemigos": 6,
+      "fps_titulo": 60
+    },
+    {
+      "t": 59.64,
+      "oleada": 6,
+      "enemigos": 5,
+      "fps_titulo": 59
+    },
+    {
+      "t": 59.85,
+      "oleada": 6,
+      "enemigos": 3,
+      "fps_titulo": 59
+    },
+    {
+      "t": 60.06,
+      "oleada": 6,
+      "enemigos": 1,
+      "fps_titulo": 59
+    },
+    {
+      "t": 60.29,
+      "oleada": 7,
+      "enemigos": 0,
+      "fps_titulo": 59
+    },
+    {
+      "t": 60.49,
+      "oleada": 7,
+      "enemigos": 0,
+      "fps_titulo": 59
+    },
+    {
+      "t": 60.74,
+      "oleada": 7,
+      "enemigos": 0,
+      "fps_titulo": 59
+    },
+    {
+      "t": 60.95,
+      "oleada": 7,
+      "enemigos": 0,
+      "fps_titulo": 59
+    },
+    {
+      "t": 61.21,
+      "oleada": 7,
+      "enemigos": 0,
+      "fps_titulo": 59
+    },
+    {
+      "t": 61.41,
+      "oleada": 7,
+      "enemigos": 2,
+      "fps_titulo": 59
+    },
+    {
+      "t": 61.67,
+      "oleada": 7,
+      "enemigos": 14,
+      "fps_titulo": 60
+    },
+    {
+      "t": 61.88,
+      "oleada": 7,
+      "enemigos": 25,
+      "fps_titulo": 60
+    },
+    {
+      "t": 62.12,
+      "oleada": 7,
+      "enemigos": 37,
+      "fps_titulo": 60
+    },
+    {
+      "t": 62.37,
+      "oleada": 7,
+      "enemigos": 50,
+      "fps_titulo": 60
+    },
+    {
+      "t": 62.58,
+      "oleada": 7,
+      "enemigos": 60,
+      "fps_titulo": 60
+    },
+    {
+      "t": 62.83,
+      "oleada": 7,
+      "enemigos": 73,
+      "fps_titulo": 60
+    },
+    {
+      "t": 63.07,
+      "oleada": 7,
+      "enemigos": 85,
+      "fps_titulo": 60
+    },
+    {
+      "t": 63.28,
+      "oleada": 7,
+      "enemigos": 95,
+      "fps_titulo": 60
+    },
+    {
+      "t": 63.52,
+      "oleada": 7,
+      "enemigos": 108,
+      "fps_titulo": 60
+    },
+    {
+      "t": 63.72,
+      "oleada": 7,
+      "enemigos": 110,
+      "fps_titulo": 60
+    },
+    {
+      "t": 63.94,
+      "oleada": 7,
+      "enemigos": 110,
+      "fps_titulo": 60
+    }
+  ],
+  "gif_combate": true,
+  "gif_oleada7": true,
+  "fps": {
+    "muestras": 61,
+    "min": 17.8,
+    "max": 61.8,
+    "media": 58.9
+  },
+  "fps_registros": [
+    {
+      "fps": 17.8,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0
+    },
+    {
+      "fps": 53.8,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 20,
+      "pico": 20,
+      "vida": 100,
+      "puntos": 0
+    },
+    {
+      "fps": 54.7,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 20,
+      "pico": 20,
+      "vida": 100,
+      "puntos": 0
+    },
+    {
+      "fps": 50.9,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 20,
+      "pico": 20,
+      "vida": 100,
+      "puntos": 0
+    },
+    {
+      "fps": 59.1,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 16,
+      "pico": 20,
+      "vida": 100,
+      "puntos": 40
+    },
+    {
+      "fps": 61.5,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 8,
+      "pico": 20,
+      "vida": 100,
+      "puntos": 120
+    },
+    {
+      "fps": 59.9,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 2,
+      "pico": 20,
+      "vida": 100,
+      "puntos": 180
+    },
+    {
+      "fps": 60.2,
+      "estado": "jugando",
+      "oleada": 2,
+      "enemigos": 0,
+      "pico": 20,
+      "vida": 100,
+      "puntos": 250
+    },
+    {
+      "fps": 59.8,
+      "estado": "jugando",
+      "oleada": 2,
+      "enemigos": 0,
+      "pico": 20,
+      "vida": 100,
+      "puntos": 250
+    },
+    {
+      "fps": 60.1,
+      "estado": "jugando",
+      "oleada": 2,
+      "enemigos": 32,
+      "pico": 34,
+      "vida": 100,
+      "puntos": 280
+    },
+    {
+      "fps": 59.9,
+      "estado": "jugando",
+      "oleada": 2,
+      "enemigos": 24,
+      "pico": 34,
+      "vida": 100,
+      "puntos": 360
+    },
+    {
+      "fps": 60.0,
+      "estado": "jugando",
+      "oleada": 2,
+      "enemigos": 17,
+      "pico": 34,
+      "vida": 100,
+      "puntos": 430
+    },
+    {
+      "fps": 60.1,
+      "estado": "jugando",
+      "oleada": 2,
+      "enemigos": 10,
+      "pico": 34,
+      "vida": 100,
+      "puntos": 500
+    },
+    {
+      "fps": 60.1,
+      "estado": "jugando",
+      "oleada": 2,
+      "enemigos": 5,
+      "pico": 34,
+      "vida": 100,
+      "puntos": 550
+    },
+    {
+      "fps": 60.1,
+      "estado": "jugando",
+      "oleada": 2,
+      "enemigos": 2,
+      "pico": 34,
+      "vida": 100,
+      "puntos": 580
+    },
+    {
+      "fps": 59.8,
+      "estado": "jugando",
+      "oleada": 3,
+      "enemigos": 0,
+      "pico": 34,
+      "vida": 100,
+      "puntos": 700
+    },
+    {
+      "fps": 60.0,
+      "estado": "jugando",
+      "oleada": 3,
+      "enemigos": 8,
+      "pico": 34,
+      "vida": 100,
+      "puntos": 700
+    },
+    {
+      "fps": 60.0,
+      "estado": "jugando",
+      "oleada": 3,
+      "enemigos": 44,
+      "pico": 45,
+      "vida": 100,
+      "puntos": 760
+    },
+    {
+      "fps": 60.0,
+      "estado": "jugando",
+      "oleada": 3,
+      "enemigos": 35,
+      "pico": 45,
+      "vida": 100,
+      "puntos": 850
+    },
+    {
+      "fps": 57.2,
+      "estado": "jugando",
+      "oleada": 3,
+      "enemigos": 27,
+      "pico": 45,
+      "vida": 100,
+      "puntos": 930
+    },
+    {
+      "fps": 61.8,
+      "estado": "jugando",
+      "oleada": 3,
+      "enemigos": 21,
+      "pico": 45,
+      "vida": 100,
+      "puntos": 990
+    },
+    {
+      "fps": 60.1,
+      "estado": "jugando",
+      "oleada": 3,
+      "enemigos": 14,
+      "pico": 45,
+      "vida": 100,
+      "puntos": 1060
+    },
+    {
+      "fps": 60.0,
+      "estado": "jugando",
+      "oleada": 3,
+      "enemigos": 10,
+      "pico": 45,
+      "vida": 100,
+      "puntos": 1100
+    },
+    {
+      "fps": 60.0,
+      "estado": "jugando",
+      "oleada": 3,
+      "enemigos": 6,
+      "pico": 45,
+      "vida": 100,
+      "puntos": 1140
+    },
+    {
+      "fps": 60.0,
+      "estado": "jugando",
+      "oleada": 3,
+      "enemigos": 1,
+      "pico": 45,
+      "vida": 100,
+      "puntos": 1190
+    },
+    {
+      "fps": 60.0,
+      "estado": "jugando",
+      "oleada": 4,
+      "enemigos": 0,
+      "pico": 45,
+      "vida": 100,
+      "puntos": 1350
+    },
+    {
+      "fps": 59.9,
+      "estado": "jugando",
+      "oleada": 4,
+      "enemigos": 32,
+      "pico": 45,
+      "vida": 100,
+      "puntos": 1390
+    },
+    {
+      "fps": 60.1,
+      "estado": "jugando",
+      "oleada": 4,
+      "enemigos": 53,
+      "pico": 57,
+      "vida": 100,
+      "puntos": 1470
+    },
+    {
+      "fps": 60.0,
+      "estado": "jugando",
+      "oleada": 4,
+      "enemigos": 45,
+      "pico": 57,
+      "vida": 100,
+      "puntos": 1550
+    },
+    {
+      "fps": 59.4,
+      "estado": "jugando",
+      "oleada": 4,
+      "enemigos": 37,
+      "pico": 57,
+      "vida": 100,
+      "puntos": 1630
+    },
+    {
+      "fps": 60.5,
+      "estado": "jugando",
+      "oleada": 4,
+      "enemigos": 30,
+      "pico": 57,
+      "vida": 100,
+      "puntos": 1700
+    },
+    {
+      "fps": 60.0,
+      "estado": "jugando",
+      "oleada": 4,
+      "enemigos": 24,
+      "pico": 57,
+      "vida": 100,
+      "puntos": 1760
+    },
+    {
+      "fps": 60.1,
+      "estado": "jugando",
+      "oleada": 4,
+      "enemigos": 15,
+      "pico": 57,
+      "vida": 100,
+      "puntos": 1850
+    },
+    {
+      "fps": 60.0,
+      "estado": "jugando",
+      "oleada": 4,
+      "enemigos": 8,
+      "pico": 57,
+      "vida": 100,
+      "puntos": 1920
+    },
+    {
+      "fps": 60.0,
+      "estado": "jugando",
+      "oleada": 4,
+      "enemigos": 4,
+      "pico": 57,
+      "vida": 100,
+      "puntos": 1960
+    },
+    {
+      "fps": 59.9,
+      "estado": "jugando",
+      "oleada": 5,
+      "enemigos": 0,
+      "pico": 57,
+      "vida": 100,
+      "puntos": 2200
+    },
+    {
+      "fps": 59.8,
+      "estado": "jugando",
+      "oleada": 5,
+      "enemigos": 0,
+      "pico": 57,
+      "vida": 100,
+      "puntos": 2200
+    },
+    {
+      "fps": 60.4,
+      "estado": "jugando",
+      "oleada": 5,
+      "enemigos": 41,
+      "pico": 57,
+      "vida": 100,
+      "puntos": 2280
+    },
+    {
+      "fps": 59.8,
+      "estado": "jugando",
+      "oleada": 5,
+      "enemigos": 62,
+      "pico": 66,
+      "vida": 100,
+      "puntos": 2380
+    },
+    {
+      "fps": 60.0,
+      "estado": "jugando",
+      "oleada": 5,
+      "enemigos": 52,
+      "pico": 66,
+      "vida": 90,
+      "puntos": 2480
+    },
+    {
+      "fps": 59.7,
+      "estado": "jugando",
+      "oleada": 5,
+      "enemigos": 42,
+      "pico": 66,
+      "vida": 90,
+      "puntos": 2580
+    },
+    {
+      "fps": 60.4,
+      "estado": "jugando",
+      "oleada": 5,
+      "enemigos": 31,
+      "pico": 66,
+      "vida": 90,
+      "puntos": 2690
+    },
+    {
+      "fps": 60.0,
+      "estado": "jugando",
+      "oleada": 5,
+      "enemigos": 24,
+      "pico": 66,
+      "vida": 80,
+      "puntos": 2760
+    },
+    {
+      "fps": 60.0,
+      "estado": "jugando",
+      "oleada": 5,
+      "enemigos": 17,
+      "pico": 66,
+      "vida": 80,
+      "puntos": 2830
+    },
+    {
+      "fps": 60.1,
+      "estado": "jugando",
+      "oleada": 5,
+      "enemigos": 9,
+      "pico": 66,
+      "vida": 80,
+      "puntos": 2910
+    },
+    {
+      "fps": 59.8,
+      "estado": "jugando",
+      "oleada": 5,
+      "enemigos": 1,
+      "pico": 66,
+      "vida": 80,
+      "puntos": 2990
+    },
+    {
+      "fps": 60.0,
+      "estado": "jugando",
+      "oleada": 6,
+      "enemigos": 0,
+      "pico": 66,
+      "vida": 80,
+      "puntos": 3250
+    },
+    {
+      "fps": 59.9,
+      "estado": "jugando",
+      "oleada": 6,
+      "enemigos": 32,
+      "pico": 66,
+      "vida": 80,
+      "puntos": 3250
+    },
+    {
+      "fps": 60.2,
+      "estado": "jugando",
+      "oleada": 6,
+      "enemigos": 66,
+      "pico": 66,
+      "vida": 80,
+      "puntos": 3400
+    },
+    {
+      "fps": 59.9,
+      "estado": "jugando",
+      "oleada": 6,
+      "enemigos": 69,
+      "pico": 77,
+      "vida": 80,
+      "puntos": 3510
+    },
+    {
+      "fps": 60.2,
+      "estado": "jugando",
+      "oleada": 6,
+      "enemigos": 59,
+      "pico": 77,
+      "vida": 70,
+      "puntos": 3610
+    },
+    {
+      "fps": 59.9,
+      "estado": "jugando",
+      "oleada": 6,
+      "enemigos": 49,
+      "pico": 77,
+      "vida": 60,
+      "puntos": 3710
+    },
+    {
+      "fps": 60.1,
+      "estado": "jugando",
+      "oleada": 6,
+      "enemigos": 39,
+      "pico": 77,
+      "vida": 50,
+      "puntos": 3810
+    },
+    {
+      "fps": 59.9,
+      "estado": "jugando",
+      "oleada": 6,
+      "enemigos": 33,
+      "pico": 77,
+      "vida": 40,
+      "puntos": 3870
+    },
+    {
+      "fps": 59.0,
+      "estado": "jugando",
+      "oleada": 6,
+      "enemigos": 23,
+      "pico": 77,
+      "vida": 30,
+      "puntos": 3970
+    },
+    {
+      "fps": 60.0,
+      "estado": "jugando",
+      "oleada": 6,
+      "enemigos": 15,
+      "pico": 77,
+      "vida": 30,
+      "puntos": 4050
+    },
+    {
+      "fps": 59.0,
+      "estado": "jugando",
+      "oleada": 6,
+      "enemigos": 5,
+      "pico": 77,
+      "vida": 30,
+      "puntos": 4150
+    },
+    {
+      "fps": 59.0,
+      "estado": "jugando",
+      "oleada": 7,
+      "enemigos": 0,
+      "pico": 77,
+      "vida": 30,
+      "puntos": 4500
+    },
+    {
+      "fps": 59.9,
+      "estado": "jugando",
+      "oleada": 7,
+      "enemigos": 10,
+      "pico": 77,
+      "vida": 30,
+      "puntos": 4500
+    },
+    {
+      "fps": 59.8,
+      "estado": "jugando",
+      "oleada": 7,
+      "enemigos": 61,
+      "pico": 77,
+      "vida": 30,
+      "puntos": 4500
+    },
+    {
+      "fps": 60.3,
+      "estado": "jugando",
+      "oleada": 7,
+      "enemigos": 110,
+      "pico": 110,
+      "vida": 30,
+      "puntos": 4500
+    }
+  ],
+  "hitos": [
+    "100 enemigos activos simultaneos en la oleada 7"
+  ],
+  "oleadas_vistas_log": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "errores_log": [],
+  "avisos_log": [],
+  "pico_enemigos_log": 110,
+  "pico_registrado_log": 110
+}

@@ -1,0 +1,97 @@
+2026-12-29T01:24:13.430190Z  INFO bevy_diagnostic::system_information_diagnostics_plugin::internal: SystemInfo { os: "Windows 11 Pro", kernel: "26300", cpu: "AMD Ryzen 7 5700X 8-Core Processor", core_count: "8", memory: "31.9 GiB" }
+2026-12-29T01:24:13.967711Z  INFO bevy_render::renderer: AdapterInfo { name: "NVIDIA GeForce RTX 4060", vendor: 4318, device: 10370, device_type: DiscreteGpu, device_pci_bus_id: "0000:0b:00.0", driver: "NVIDIA", driver_info: "610.88", backend: Vulkan, subgroup_min_size: 32, subgroup_max_size: 32, transient_saves_memory: Some(false), limit_bucket: None }
+2026-12-29T01:24:14.544956Z  INFO bevy_pbr::cluster: GPU clustering is supported on this device.
+2026-12-29T01:24:14.545226Z  INFO bevy_render::batching::gpu_preprocessing: GPU preprocessing is fully supported on this device.
+2026-12-29T01:24:14.551225Z  INFO bevy_winit::system: Creating new window Arena Bevy · Tranche 2 (78v0)
+2026-12-29T01:24:14.622914Z  INFO arena_bevy: Arena Bevy · Tranche 2 · empieza la oleada 1 con 20 enemigos
+2026-12-29T01:24:16.328861Z  INFO arena_bevy: FPS: 17.8 | estado=jugando | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0
+2026-12-29T01:24:16.994435Z  INFO arena_bevy: Oleada 1 desplegada: 20 enemigos en pantalla (activos: 20)
+2026-12-29T01:24:17.334121Z  INFO arena_bevy: FPS: 53.8 | estado=jugando | oleada=1 | enemigos=20 | pico=20 | vida=100 | puntos=0
+2026-12-29T01:24:18.340431Z  INFO arena_bevy: FPS: 54.7 | estado=jugando | oleada=1 | enemigos=20 | pico=20 | vida=100 | puntos=0
+2026-12-29T01:24:19.344284Z  INFO arena_bevy: FPS: 50.9 | estado=jugando | oleada=1 | enemigos=20 | pico=20 | vida=100 | puntos=0
+2026-12-29T01:24:20.360494Z  INFO arena_bevy: FPS: 59.1 | estado=jugando | oleada=1 | enemigos=16 | pico=20 | vida=100 | puntos=40
+2026-12-29T01:24:21.365502Z  INFO arena_bevy: FPS: 61.5 | estado=jugando | oleada=1 | enemigos=8 | pico=20 | vida=100 | puntos=120
+2026-12-29T01:24:22.365923Z  INFO arena_bevy: FPS: 59.9 | estado=jugando | oleada=1 | enemigos=2 | pico=20 | vida=100 | puntos=180
+2026-12-29T01:24:23.284120Z  INFO arena_bevy: Oleada 1 superada: +50 puntos (total 250)
+2026-12-29T01:24:23.284215Z  INFO arena_bevy: Oleada 2: 35 enemigos
+2026-12-29T01:24:23.378500Z  INFO arena_bevy: FPS: 60.2 | estado=jugando | oleada=2 | enemigos=0 | pico=20 | vida=100 | puntos=250
+2026-12-29T01:24:24.382968Z  INFO arena_bevy: FPS: 59.8 | estado=jugando | oleada=2 | enemigos=0 | pico=20 | vida=100 | puntos=250
+2026-12-29T01:24:25.233288Z  INFO arena_bevy: Oleada 2 desplegada: 35 enemigos en pantalla (activos: 34)
+2026-12-29T01:24:25.398340Z  INFO arena_bevy: FPS: 60.1 | estado=jugando | oleada=2 | enemigos=32 | pico=34 | vida=100 | puntos=280
+2026-12-29T01:24:26.415607Z  INFO arena_bevy: FPS: 59.9 | estado=jugando | oleada=2 | enemigos=24 | pico=34 | vida=100 | puntos=360
+2026-12-29T01:24:27.432848Z  INFO arena_bevy: FPS: 60.0 | estado=jugando | oleada=2 | enemigos=17 | pico=34 | vida=100 | puntos=430
+2026-12-29T01:24:28.448745Z  INFO arena_bevy: FPS: 60.1 | estado=jugando | oleada=2 | enemigos=10 | pico=34 | vida=100 | puntos=500
+2026-12-29T01:24:29.463254Z  INFO arena_bevy: FPS: 60.1 | estado=jugando | oleada=2 | enemigos=5 | pico=34 | vida=100 | puntos=550
+2026-12-29T01:24:30.477666Z  INFO arena_bevy: FPS: 60.1 | estado=jugando | oleada=2 | enemigos=2 | pico=34 | vida=100 | puntos=580
+2026-12-29T01:24:31.080613Z  INFO arena_bevy: Oleada 2 superada: +100 puntos (total 700)
+2026-12-29T01:24:31.080660Z  INFO arena_bevy: Oleada 3: 50 enemigos
+2026-12-29T01:24:31.479887Z  INFO arena_bevy: FPS: 59.8 | estado=jugando | oleada=3 | enemigos=0 | pico=34 | vida=100 | puntos=700
+2026-12-29T01:24:32.497040Z  INFO arena_bevy: FPS: 60.0 | estado=jugando | oleada=3 | enemigos=8 | pico=34 | vida=100 | puntos=700
+2026-12-29T01:24:33.346913Z  INFO arena_bevy: Oleada 3 desplegada: 50 enemigos en pantalla (activos: 45)
+2026-12-29T01:24:33.512774Z  INFO arena_bevy: FPS: 60.0 | estado=jugando | oleada=3 | enemigos=44 | pico=45 | vida=100 | puntos=760
+2026-12-29T01:24:34.513238Z  INFO arena_bevy: FPS: 60.0 | estado=jugando | oleada=3 | enemigos=35 | pico=45 | vida=100 | puntos=850
+2026-12-29T01:24:35.528252Z  INFO arena_bevy: FPS: 57.2 | estado=jugando | oleada=3 | enemigos=27 | pico=45 | vida=100 | puntos=930
+2026-12-29T01:24:36.530107Z  INFO arena_bevy: FPS: 61.8 | estado=jugando | oleada=3 | enemigos=21 | pico=45 | vida=100 | puntos=990
+2026-12-29T01:24:37.544021Z  INFO arena_bevy: FPS: 60.1 | estado=jugando | oleada=3 | enemigos=14 | pico=45 | vida=100 | puntos=1060
+2026-12-29T01:24:38.545506Z  INFO arena_bevy: FPS: 60.0 | estado=jugando | oleada=3 | enemigos=10 | pico=45 | vida=100 | puntos=1100
+2026-12-29T01:24:39.546654Z  INFO arena_bevy: FPS: 60.0 | estado=jugando | oleada=3 | enemigos=6 | pico=45 | vida=100 | puntos=1140
+2026-12-29T01:24:40.562523Z  INFO arena_bevy: FPS: 60.0 | estado=jugando | oleada=3 | enemigos=1 | pico=45 | vida=100 | puntos=1190
+2026-12-29T01:24:40.595834Z  INFO arena_bevy: Oleada 3 superada: +150 puntos (total 1350)
+2026-12-29T01:24:40.595878Z  INFO arena_bevy: Oleada 4: 65 enemigos
+2026-12-29T01:24:41.578545Z  INFO arena_bevy: FPS: 60.0 | estado=jugando | oleada=4 | enemigos=0 | pico=45 | vida=100 | puntos=1350
+2026-12-29T01:24:42.580248Z  INFO arena_bevy: FPS: 59.9 | estado=jugando | oleada=4 | enemigos=32 | pico=45 | vida=100 | puntos=1390
+2026-12-29T01:24:43.144441Z  INFO arena_bevy: Oleada 4 desplegada: 65 enemigos en pantalla (activos: 57)
+2026-12-29T01:24:43.595163Z  INFO arena_bevy: FPS: 60.1 | estado=jugando | oleada=4 | enemigos=53 | pico=57 | vida=100 | puntos=1470
+2026-12-29T01:24:44.597086Z  INFO arena_bevy: FPS: 60.0 | estado=jugando | oleada=4 | enemigos=45 | pico=57 | vida=100 | puntos=1550
+2026-12-29T01:24:45.607304Z  INFO arena_bevy: FPS: 59.4 | estado=jugando | oleada=4 | enemigos=37 | pico=57 | vida=100 | puntos=1630
+2026-12-29T01:24:46.613020Z  INFO arena_bevy: FPS: 60.5 | estado=jugando | oleada=4 | enemigos=30 | pico=57 | vida=100 | puntos=1700
+2026-12-29T01:24:47.612778Z  INFO arena_bevy: FPS: 60.0 | estado=jugando | oleada=4 | enemigos=24 | pico=57 | vida=100 | puntos=1760
+2026-12-29T01:24:48.628820Z  INFO arena_bevy: FPS: 60.1 | estado=jugando | oleada=4 | enemigos=15 | pico=57 | vida=100 | puntos=1850
+2026-12-29T01:24:49.628512Z  INFO arena_bevy: FPS: 60.0 | estado=jugando | oleada=4 | enemigos=8 | pico=57 | vida=100 | puntos=1920
+2026-12-29T01:24:50.630720Z  INFO arena_bevy: FPS: 60.0 | estado=jugando | oleada=4 | enemigos=4 | pico=57 | vida=100 | puntos=1960
+2026-12-29T01:24:51.449993Z  INFO arena_bevy: Oleada 4 superada: +200 puntos (total 2200)
+2026-12-29T01:24:51.450059Z  INFO arena_bevy: Oleada 5: 80 enemigos
+2026-12-29T01:24:51.648100Z  INFO arena_bevy: FPS: 59.9 | estado=jugando | oleada=5 | enemigos=0 | pico=57 | vida=100 | puntos=2200
+2026-12-29T01:24:52.669400Z  INFO arena_bevy: FPS: 59.8 | estado=jugando | oleada=5 | enemigos=0 | pico=57 | vida=100 | puntos=2200
+2026-12-29T01:24:53.679026Z  INFO arena_bevy: FPS: 60.4 | estado=jugando | oleada=5 | enemigos=41 | pico=57 | vida=100 | puntos=2280
+2026-12-29T01:24:54.295263Z  INFO arena_bevy: Oleada 5 desplegada: 80 enemigos en pantalla (activos: 66)
+2026-12-29T01:24:54.680721Z  INFO arena_bevy: FPS: 59.8 | estado=jugando | oleada=5 | enemigos=62 | pico=66 | vida=100 | puntos=2380
+2026-12-29T01:24:54.762603Z  INFO arena_bevy: Impacto: vida 90/100
+2026-12-29T01:24:55.696551Z  INFO arena_bevy: FPS: 60.0 | estado=jugando | oleada=5 | enemigos=52 | pico=66 | vida=90 | puntos=2480
+2026-12-29T01:24:56.706146Z  INFO arena_bevy: FPS: 59.7 | estado=jugando | oleada=5 | enemigos=42 | pico=66 | vida=90 | puntos=2580
+2026-12-29T01:24:57.715093Z  INFO arena_bevy: FPS: 60.4 | estado=jugando | oleada=5 | enemigos=31 | pico=66 | vida=90 | puntos=2690
+2026-12-29T01:24:57.818862Z  INFO arena_bevy: Impacto: vida 80/100
+2026-12-29T01:24:58.714232Z  INFO arena_bevy: FPS: 60.0 | estado=jugando | oleada=5 | enemigos=24 | pico=66 | vida=80 | puntos=2760
+2026-12-29T01:24:59.729987Z  INFO arena_bevy: FPS: 60.0 | estado=jugando | oleada=5 | enemigos=17 | pico=66 | vida=80 | puntos=2830
+2026-12-29T01:25:00.744133Z  INFO arena_bevy: FPS: 60.1 | estado=jugando | oleada=5 | enemigos=9 | pico=66 | vida=80 | puntos=2910
+2026-12-29T01:25:01.765102Z  INFO arena_bevy: FPS: 59.8 | estado=jugando | oleada=5 | enemigos=1 | pico=66 | vida=80 | puntos=2990
+2026-12-29T01:25:01.881571Z  INFO arena_bevy: Oleada 5 superada: +250 puntos (total 3250)
+2026-12-29T01:25:01.881695Z  INFO arena_bevy: Oleada 6: 95 enemigos
+2026-12-29T01:25:02.783173Z  INFO arena_bevy: FPS: 60.0 | estado=jugando | oleada=6 | enemigos=0 | pico=66 | vida=80 | puntos=3250
+2026-12-29T01:25:03.784990Z  INFO arena_bevy: FPS: 59.9 | estado=jugando | oleada=6 | enemigos=32 | pico=66 | vida=80 | puntos=3250
+2026-12-29T01:25:04.798397Z  INFO arena_bevy: FPS: 60.2 | estado=jugando | oleada=6 | enemigos=66 | pico=66 | vida=80 | puntos=3400
+2026-12-29T01:25:05.082039Z  INFO arena_bevy: Oleada 6 desplegada: 95 enemigos en pantalla (activos: 77)
+2026-12-29T01:25:05.799316Z  INFO arena_bevy: FPS: 59.9 | estado=jugando | oleada=6 | enemigos=69 | pico=77 | vida=80 | puntos=3510
+2026-12-29T01:25:06.297119Z  INFO arena_bevy: Impacto: vida 70/100
+2026-12-29T01:25:06.813086Z  INFO arena_bevy: FPS: 60.2 | estado=jugando | oleada=6 | enemigos=59 | pico=77 | vida=70 | puntos=3610
+2026-12-29T01:25:07.160456Z  INFO arena_bevy: Impacto: vida 60/100
+2026-12-29T01:25:07.814203Z  INFO arena_bevy: FPS: 59.9 | estado=jugando | oleada=6 | enemigos=49 | pico=77 | vida=60 | puntos=3710
+2026-12-29T01:25:08.229457Z  INFO arena_bevy: Impacto: vida 50/100
+2026-12-29T01:25:08.827441Z  INFO arena_bevy: FPS: 60.1 | estado=jugando | oleada=6 | enemigos=39 | pico=77 | vida=50 | puntos=3810
+2026-12-29T01:25:09.096126Z  INFO arena_bevy: Impacto: vida 40/100
+2026-12-29T01:25:09.828604Z  INFO arena_bevy: FPS: 59.9 | estado=jugando | oleada=6 | enemigos=33 | pico=77 | vida=40 | puntos=3870
+2026-12-29T01:25:09.962108Z  INFO arena_bevy: Impacto: vida 30/100
+2026-12-29T01:25:10.864747Z  INFO arena_bevy: FPS: 59.0 | estado=jugando | oleada=6 | enemigos=23 | pico=77 | vida=30 | puntos=3970
+2026-12-29T01:25:11.863798Z  INFO arena_bevy: FPS: 60.0 | estado=jugando | oleada=6 | enemigos=15 | pico=77 | vida=30 | puntos=4050
+2026-12-29T01:25:12.881159Z  INFO arena_bevy: FPS: 59.0 | estado=jugando | oleada=6 | enemigos=5 | pico=77 | vida=30 | puntos=4150
+2026-12-29T01:25:13.435099Z  INFO arena_bevy: Oleada 6 superada: +300 puntos (total 4500)
+2026-12-29T01:25:13.435171Z  INFO arena_bevy: Oleada 7: 110 enemigos
+2026-12-29T01:25:13.897556Z  INFO arena_bevy: FPS: 59.0 | estado=jugando | oleada=7 | enemigos=0 | pico=77 | vida=30 | puntos=4500
+2026-12-29T01:25:14.898892Z  INFO arena_bevy: FPS: 59.9 | estado=jugando | oleada=7 | enemigos=10 | pico=77 | vida=30 | puntos=4500
+2026-12-29T01:25:15.922120Z  INFO arena_bevy: FPS: 59.8 | estado=jugando | oleada=7 | enemigos=61 | pico=77 | vida=30 | puntos=4500
+2026-12-29T01:25:16.681731Z  INFO arena_bevy: HITO: 100 enemigos activos simultaneos en la oleada 7
+2026-12-29T01:25:16.892791Z  INFO arena_bevy: Oleada 7 desplegada: 110 enemigos en pantalla (activos: 110)
+2026-12-29T01:25:16.930197Z  INFO arena_bevy: FPS: 60.3 | estado=jugando | oleada=7 | enemigos=110 | pico=110 | vida=30 | puntos=4500
+2026-12-29T01:25:17.030972Z  INFO arena_bevy: Impacto: vida 20/100
+2026-12-29T01:25:17.866576Z  INFO bevy_window::system: No windows are open, exiting
+2026-12-29T01:25:17.866715Z  INFO bevy_winit::system: Closing window 78v0

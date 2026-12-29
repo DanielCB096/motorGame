@@ -4,13 +4,13 @@ Decidido con Dani el 28 dic 2026: motor en **Rust con Bevy** (Blood queda solo c
 
 **Método:** Mugiwara marca el camino, DeepSeek ejecuta en la PC Windows de Dani, mide y trae evidencia; al decidir, 2-3 opciones con datos y Dani elige. Cada tranche jugable antes de seguir.
 
-## Tranche 1 · Base
+## Tranche 1 · Base — implementado y medido (28-dic-2026)
 - Instalar/confirmar Rust (rustup) y crear proyecto con Bevy.
 - Ventana, loop, input teclado + mando, un sprite que se mueve con WASD/flechas.
 - Evidencia: captura/video corto, tiempo de compilación en frío y en caliente, FPS.
 - Criterio de cierre: corre en Windows sin errores de consola.
 
-## Tranche 2 · Núcleo 2D
+## Tranche 2 · Núcleo 2D — implementado y medido (28-dic-2026; evidencia en `evidencia/tranche2/RESULTADOS.md`)
 - Cámara cenital, arena con límites, entidades ECS: jugador, enemigos que persiguen, proyectiles.
 - Colisiones círculo-círculo, vida/daño, oleadas crecientes.
 - HUD mínimo: vida, oleada, puntaje.

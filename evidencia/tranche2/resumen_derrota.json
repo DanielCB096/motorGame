@@ -1,0 +1,128 @@
+{
+  "pid": 56652,
+  "modo": "derrota",
+  "t_derrota_s": 14.8,
+  "titulo_final": "Arena Bevy · Tranche 2 · DERROTA · 0 puntos",
+  "cierre_forzado": false,
+  "codigo_salida": 0,
+  "duracion_total_s": 15.7,
+  "fps": {
+    "muestras": 12,
+    "min": 21.0,
+    "max": 61.0,
+    "media": 56.8
+  },
+  "fps_registros": [
+    {
+      "fps": 21.0,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0
+    },
+    {
+      "fps": 61.0,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 20,
+      "pico": 20,
+      "vida": 100,
+      "puntos": 0
+    },
+    {
+      "fps": 59.9,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 20,
+      "pico": 20,
+      "vida": 100,
+      "puntos": 0
+    },
+    {
+      "fps": 60.2,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 20,
+      "pico": 20,
+      "vida": 100,
+      "puntos": 0
+    },
+    {
+      "fps": 60.1,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 20,
+      "pico": 20,
+      "vida": 90,
+      "puntos": 0
+    },
+    {
+      "fps": 59.9,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 20,
+      "pico": 20,
+      "vida": 80,
+      "puntos": 0
+    },
+    {
+      "fps": 60.1,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 20,
+      "pico": 20,
+      "vida": 70,
+      "puntos": 0
+    },
+    {
+      "fps": 59.9,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 20,
+      "pico": 20,
+      "vida": 60,
+      "puntos": 0
+    },
+    {
+      "fps": 60.1,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 20,
+      "pico": 20,
+      "vida": 50,
+      "puntos": 0
+    },
+    {
+      "fps": 58.9,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 20,
+      "pico": 20,
+      "vida": 30,
+      "puntos": 0
+    },
+    {
+      "fps": 60.2,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 20,
+      "pico": 20,
+      "vida": 20,
+      "puntos": 0
+    },
+    {
+      "fps": 59.8,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 20,
+      "pico": 20,
+      "vida": 10,
+      "puntos": 0
+    }
+  ],
+  "errores_log": [],
+  "avisos_log": [],
+  "derrota_en_log": true
+}
