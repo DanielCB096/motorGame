@@ -258,6 +258,72 @@ pub(crate) fn guardar_record_si_toca(
     record.escribir_pendiente();
 }
 
+/// Récord del juego de plataformas: guarda el **mejor tiempo** (en milisegundos)
+/// en su propio archivo para no pisar el récord de la arena.
+#[derive(Resource)]
+pub(crate) struct RecordPlataformas {
+    base: Record,
+    pub(crate) nuevo_en_partida: bool,
+}
+impl Default for RecordPlataformas {
+    fn default() -> Self {
+        Self::cargar(ruta_record_plataformas())
+    }
+}
+pub(crate) fn ruta_record_plataformas() -> PathBuf {
+    if let Some(ruta) = std::env::var_os("ARENA_BEVY_RECORD_PLATAFORMAS_FILE")
+        && !ruta.is_empty()
+    {
+        return PathBuf::from(ruta);
+    }
+    if let Some(base) = std::env::var_os("LOCALAPPDATA").or_else(|| std::env::var_os("APPDATA"))
+        && !base.is_empty()
+    {
+        return PathBuf::from(base)
+            .join("ArenaBevy")
+            .join("record_plataformas.json");
+    }
+    PathBuf::from("arena_bevy_record_plataformas.json")
+}
+impl RecordPlataformas {
+    pub(crate) fn cargar(ruta: PathBuf) -> Self {
+        Self {
+            base: Record::cargar(ruta),
+            nuevo_en_partida: false,
+        }
+    }
+    pub(crate) fn mejor_tiempo_ms(&self) -> u64 {
+        self.base.maximo
+    }
+    pub(crate) fn aviso(&self) -> Option<&str> {
+        self.base.aviso.as_deref()
+    }
+    /// Devuelve `true` si el tiempo es un nuevo mejor tiempo. Un tiempo 0 en
+    /// disco significa "sin récord"; el menor tiempo gana.
+    pub(crate) fn registrar_tiempo(&mut self, tiempo_ms: u64) -> bool {
+        if !self.base.permite_guardar || (self.base.maximo != 0 && tiempo_ms >= self.base.maximo) {
+            return false;
+        }
+        self.base.maximo = tiempo_ms;
+        self.nuevo_en_partida = true;
+        match escribir_guardado(&self.base.ruta, tiempo_ms) {
+            Ok(()) => {
+                self.base.aviso = None;
+                info!(
+                    "Record de plataformas guardado: {} ms en {}",
+                    tiempo_ms,
+                    self.base.ruta.display()
+                );
+            }
+            Err(e) => {
+                self.base.aviso = Some("No se pudo guardar el record de plataformas.".into());
+                error!("No se pudo guardar el record de plataformas: {e}");
+            }
+        }
+        true
+    }
+}
+
 #[cfg(test)]
 mod pruebas {
     use super::*;
@@ -340,5 +406,27 @@ mod pruebas {
         assert_eq!(cargado.maximo, 0);
         assert!(cargado.aviso.is_none());
         assert!(cargado.permite_guardar);
+    }
+
+    #[test]
+    fn record_plataformas_guarda_el_menor_tiempo() {
+        let ruta = ruta_prueba("plataformas");
+        limpiar_guardado(&ruta);
+        let mut record = RecordPlataformas::cargar(ruta.clone());
+        assert_eq!(record.mejor_tiempo_ms(), 0);
+        assert!(record.registrar_tiempo(2500));
+        assert_eq!(record.mejor_tiempo_ms(), 2500);
+        assert!(record.nuevo_en_partida);
+        record.nuevo_en_partida = false;
+        assert!(!record.registrar_tiempo(3000));
+        assert_eq!(record.mejor_tiempo_ms(), 2500);
+        assert!(!record.nuevo_en_partida);
+        assert!(record.registrar_tiempo(2000));
+        assert_eq!(record.mejor_tiempo_ms(), 2000);
+        assert!(record.nuevo_en_partida);
+        let recargado = RecordPlataformas::cargar(ruta.clone());
+        assert_eq!(recargado.mejor_tiempo_ms(), 2000);
+        assert!(!recargado.nuevo_en_partida);
+        limpiar_guardado(&ruta);
     }
 }

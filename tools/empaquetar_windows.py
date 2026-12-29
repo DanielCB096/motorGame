@@ -34,7 +34,7 @@ NOMBRE = "arena-bevy-windows"
 DESTINO = os.path.join(DIST, NOMBRE)
 ZIP = os.path.join(DIST, NOMBRE + ".zip")
 
-LEEME = """ARENA BEVY - Tranches 1 a 6 (Windows x64, build release)
+LEEME = """ARENA BEVY - Tranches 1 a 8 (Windows x64, build release)
 
 Ejecuta arena-bevy.exe. Deja la carpeta assets junto al ejecutable.
 
@@ -45,10 +45,18 @@ Contenido:
   - Menu principal con botones JUGAR (2D) y ARENA 3D (o Enter/Espacio y tecla 3).
     En la arena 3D la camara es cenital inclinada y fija; se juega en el plano XZ
     con la misma mecanica de oleadas, vidas, puntos, pausa y derrota.
-  - El record es comun para 2D y 3D y se guarda en arena_bevy_record.json junto
-    al ejecutable (en navegador no se persiste).
-  - Las oleadas, vidas, dano, velocidad, puntos y sprites se leen de
-    assets/datos/partidas.toml; el TOML afecta tambien a la arena 3D.
+  - Mini juego de plataformas de un nivel con la tecla P del menu: A/D o flechas
+    para moverse, Espacio/W/Arriba para saltar. Hay 6 bloques, 5 monedas y una
+    meta visible. Caer fuera del nivel reaparece en el inicio. Esc/P pausa,
+    M vuelve al menu desde la pausa y R/Enter reintenta en la pantalla de fin.
+  - El record de arena es comun para 2D y 3D; el de plataformas es el mejor tiempo.
+    Se guardan por separado en %LOCALAPPDATA%\\ArenaBevy\\record.json y
+    record_plataformas.json (o junto al ejecutable si no hay LOCALAPPDATA).
+    En navegador no se persisten.
+  - Las oleadas, vidas, dano, velocidad, puntos, sprites y el nivel de plataformas
+    se leen de assets/datos/partidas.toml; el TOML afecta tambien a la arena 3D.
+  - Audio: musica, disparo e impacto para la arena; salto, moneda y meta para
+    plataformas.
 
 Mandos: mando Xbox/estandar con stick izquierdo/derecho y botones A/Sur/Start/RT
 (implementado y compilado; no se ha probado con un mando fisico).

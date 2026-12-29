@@ -1,0 +1,74 @@
+{
+  "carpeta": "C:\\proyectos\\proyectos\\motorGame\\dist\\arena-bevy-windows",
+  "zip": "C:\\proyectos\\proyectos\\motorGame\\dist\\arena-bevy-windows.zip",
+  "exe_bytes": 196838264,
+  "zip_bytes": 48115971,
+  "archivos": [
+    {
+      "ruta": "LEEME.txt",
+      "bytes": 1688,
+      "sha256": "0b001cc05e2bdcd56593be7a6801106fdcad581071447b6022e4512bf626bd38"
+    },
+    {
+      "ruta": "arena-bevy.exe",
+      "bytes": 196838264,
+      "sha256": "6876fd92dfbade77268a10ffb34ec1c7cd1a9a2fbf4c6691395bf3d789875225"
+    },
+    {
+      "ruta": "assets/audio/disparo.ogg",
+      "bytes": 5020,
+      "sha256": "05aea247bd52a2dd5c138755e72a51c32be5e6b0515080801b4b5de57490878e"
+    },
+    {
+      "ruta": "assets/audio/impacto.ogg",
+      "bytes": 5694,
+      "sha256": "b85d49457e6198ecb101f521e9c123a80491afb0422d271da090a03e0ba19bf6"
+    },
+    {
+      "ruta": "assets/audio/meta.ogg",
+      "bytes": 8784,
+      "sha256": "1d620e35494784bcb42ea876301903d47757c28ae97e4a020ef50ec7cd1336e5"
+    },
+    {
+      "ruta": "assets/audio/moneda.ogg",
+      "bytes": 5442,
+      "sha256": "147b8695d106b70b5d8d3f636c5e1563390884746df37e8b43c75537a97f3598"
+    },
+    {
+      "ruta": "assets/audio/musica.ogg",
+      "bytes": 70537,
+      "sha256": "23daf59960f6b9ab10fb8f1ef109cc4e98fbd91b2c28df221103e736a8c394e6"
+    },
+    {
+      "ruta": "assets/audio/salto.ogg",
+      "bytes": 4257,
+      "sha256": "1ddb3154735f041394d2e7db8bf7d356a58943e08f7abf207a4f3eb9eb4c7d7a"
+    },
+    {
+      "ruta": "assets/datos/partidas.toml",
+      "bytes": 2958,
+      "sha256": "1ca39fcf805aa6c4131ab9488a3c713ac2cd5d462e57887ec3530912bc25d4e0"
+    },
+    {
+      "ruta": "assets/sprites/enemigo.png",
+      "bytes": 322,
+      "sha256": "eb6dc1d31ce91a21421e3f8d9670fa70554879e2408dc4c356ef74e4b39cab0a"
+    },
+    {
+      "ruta": "assets/sprites/jugador.png",
+      "bytes": 863,
+      "sha256": "05536f64002bad3401a847a90cf3dfd88f03b477ae890d07554e663a7b20f1c9"
+    },
+    {
+      "ruta": "assets/sprites/particula.png",
+      "bytes": 115,
+      "sha256": "48d5937b1b5889e2a8ec93bc4ce4f61f3d69032b862206410dbda411bbfe5668"
+    },
+    {
+      "ruta": "assets/sprites/proyectil.png",
+      "bytes": 162,
+      "sha256": "206610f1b829ecc36cbc9df5f7077ed965e1eb91f2d8432d5eebb6f88debfa1c"
+    }
+  ],
+  "duracion_s": 4.81
+}

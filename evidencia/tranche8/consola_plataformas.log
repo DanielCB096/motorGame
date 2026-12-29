@@ -1,0 +1,65 @@
+2026-12-29T17:22:36.375477Z  INFO bevy_diagnostic::system_information_diagnostics_plugin::internal: SystemInfo { os: "Windows 11 Pro", kernel: "26300", cpu: "AMD Ryzen 7 5700X 8-Core Processor", core_count: "8", memory: "31.9 GiB" }
+2026-12-29T17:22:36.749657Z  INFO bevy_render::renderer: AdapterInfo { name: "NVIDIA GeForce RTX 4060", vendor: 4318, device: 10370, device_type: DiscreteGpu, device_pci_bus_id: "0000:0b:00.0", driver: "NVIDIA", driver_info: "610.88", backend: Vulkan, subgroup_min_size: 32, subgroup_max_size: 32, transient_saves_memory: Some(false), limit_bucket: None }
+2026-12-29T17:22:37.079512Z  INFO bevy_pbr::cluster: GPU clustering is supported on this device.
+2026-12-29T17:22:37.079683Z  INFO bevy_render::batching::gpu_preprocessing: GPU preprocessing is fully supported on this device.
+2026-12-29T17:22:37.082476Z  INFO bevy_winit::system: Creating new window Arena Bevy · Tranche 8 (82v0)
+2026-12-29T17:22:37.121071Z  INFO arena_bevy::audio: Audio: musica en bucle (volumen 0.18) y SFX de disparo e impacto preparados
+2026-12-29T17:22:37.121115Z  INFO arena_bevy::audio: Audio de plataformas: salto, moneda y meta preparados
+2026-12-29T17:22:37.121163Z  INFO arena_bevy::inicio: Configuracion cargada: C:\proyectos\proyectos\motorGame\assets\datos\partidas.toml | version 1 | 7 oleadas | oleada 1: 20 enemigos | max activos 240
+2026-12-29T17:22:37.121182Z  INFO arena_bevy::inicio: Sprites: jugador=sprites/jugador.png | enemigo=sprites/enemigo.png | proyectil=sprites/proyectil.png | particula=sprites/particula.png
+2026-12-29T17:22:37.121195Z  INFO arena_bevy::inicio: Arena Bevy · Tranche 8 · menu listo | record 777 | archivo C:\proyectos\proyectos\motorGame\evidencia\tranche8\record_arena.json
+2026-12-29T17:22:38.520875Z  INFO arena_bevy::hud: FPS: 27.6 | estado=menu | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=777 | particulas=0
+2026-12-29T17:22:39.402955Z  INFO arena_bevy::plataformas: Plataformas iniciada: 6 bloques, 5 monedas, meta en (590, -208)
+2026-12-29T17:22:39.537040Z  INFO arena_bevy::hud: FPS: 60.0 | estado=plataformas | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=777 | particulas=0
+2026-12-29T17:22:40.120778Z  INFO arena_bevy::plataformas: Moneda de plataformas recogida: 1/5
+2026-12-29T17:22:40.553341Z  INFO arena_bevy::hud: FPS: 60.0 | estado=plataformas | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=777 | particulas=0
+2026-12-29T17:22:40.936330Z  INFO arena_bevy::plataformas: Moneda de plataformas recogida: 2/5
+2026-12-29T17:22:41.553468Z  INFO arena_bevy::hud: FPS: 59.9 | estado=plataformas | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=777 | particulas=0
+2026-12-29T17:22:41.786267Z  INFO arena_bevy::plataformas: Moneda de plataformas recogida: 3/5
+2026-12-29T17:22:42.553870Z  INFO arena_bevy::hud: FPS: 60.0 | estado=plataformas | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=777 | particulas=0
+2026-12-29T17:22:42.638164Z  INFO arena_bevy::plataformas: Moneda de plataformas recogida: 4/5
+2026-12-29T17:22:43.570242Z  INFO arena_bevy::hud: FPS: 60.0 | estado=plataformas | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=777 | particulas=0
+2026-12-29T17:22:44.019901Z  INFO arena_bevy::plataformas: Moneda de plataformas recogida: 5/5
+2026-12-29T17:22:44.587589Z  INFO arena_bevy::hud: FPS: 60.0 | estado=plataformas | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=777 | particulas=0
+2026-12-29T17:22:45.456428Z  INFO arena_bevy::record: Record de plataformas guardado: 6067 ms en C:\proyectos\proyectos\motorGame\evidencia\tranche8\record_plataformas.json
+2026-12-29T17:22:45.456463Z  INFO arena_bevy::plataformas: Plataformas completadas: tiempo 6.07 s (6067 ms), monedas 5/5, nuevo record: true
+2026-12-29T17:22:45.603530Z  INFO arena_bevy::hud: FPS: 60.0 | estado=fin_plataformas | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=777 | particulas=0
+2026-12-29T17:22:46.620145Z  INFO arena_bevy::hud: FPS: 60.0 | estado=fin_plataformas | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=777 | particulas=0
+2026-12-29T17:22:46.753510Z  INFO arena_bevy::plataformas: Plataformas iniciada: 6 bloques, 5 monedas, meta en (590, -208)
+2026-12-29T17:22:47.636880Z  INFO arena_bevy::hud: FPS: 60.0 | estado=pausa_plataformas | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=777 | particulas=0
+2026-12-29T17:22:48.653176Z  INFO arena_bevy::hud: FPS: 60.0 | estado=pausa_plataformas | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=777 | particulas=0
+2026-12-29T17:22:49.437050Z  INFO arena_bevy::plataformas: Moneda de plataformas recogida: 1/5
+2026-12-29T17:22:49.669989Z  INFO arena_bevy::hud: FPS: 60.0 | estado=plataformas | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=777 | particulas=0
+2026-12-29T17:22:50.236650Z  INFO arena_bevy::plataformas: Moneda de plataformas recogida: 2/5
+2026-12-29T17:22:50.669548Z  INFO arena_bevy::hud: FPS: 60.0 | estado=plataformas | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=777 | particulas=0
+2026-12-29T17:22:51.069920Z  INFO arena_bevy::plataformas: Moneda de plataformas recogida: 3/5
+2026-12-29T17:22:51.670149Z  INFO arena_bevy::hud: FPS: 60.0 | estado=plataformas | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=777 | particulas=0
+2026-12-29T17:22:51.904368Z  INFO arena_bevy::plataformas: Moneda de plataformas recogida: 4/5
+2026-12-29T17:22:52.686854Z  INFO arena_bevy::hud: FPS: 60.0 | estado=plataformas | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=777 | particulas=0
+2026-12-29T17:22:53.136357Z  INFO arena_bevy::plataformas: Moneda de plataformas recogida: 5/5
+2026-12-29T17:22:53.703735Z  INFO arena_bevy::hud: FPS: 60.0 | estado=plataformas | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=777 | particulas=0
+2026-12-29T17:22:54.506208Z  INFO arena_bevy::record: Record de plataformas guardado: 5933 ms en C:\proyectos\proyectos\motorGame\evidencia\tranche8\record_plataformas.json
+2026-12-29T17:22:54.506241Z  INFO arena_bevy::plataformas: Plataformas completadas: tiempo 5.93 s (5933 ms), monedas 5/5, nuevo record: true
+2026-12-29T17:22:54.703499Z  INFO arena_bevy::hud: FPS: 60.0 | estado=fin_plataformas | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=777 | particulas=0
+2026-12-29T17:22:55.186080Z  INFO arena_bevy::plataformas: Plataformas iniciada: 6 bloques, 5 monedas, meta en (590, -208)
+2026-12-29T17:22:55.719710Z  INFO arena_bevy::hud: FPS: 60.0 | estado=plataformas | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=777 | particulas=0
+2026-12-29T17:22:56.219888Z  INFO arena_bevy::plataformas: Plataformas: caida; reaparicion en el inicio
+2026-12-29T17:22:56.736428Z  INFO arena_bevy::hud: FPS: 60.0 | estado=plataformas | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=777 | particulas=0
+2026-12-29T17:22:57.119090Z  INFO arena_bevy::plataformas: Moneda de plataformas recogida: 1/5
+2026-12-29T17:22:57.352443Z  INFO arena_bevy::plataformas: Moneda de plataformas recogida: 2/5
+2026-12-29T17:22:57.752942Z  INFO arena_bevy::hud: FPS: 60.0 | estado=plataformas | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=777 | particulas=0
+2026-12-29T17:22:58.002755Z  INFO arena_bevy::plataformas: Moneda de plataformas recogida: 3/5
+2026-12-29T17:22:58.652624Z  INFO arena_bevy::plataformas: Moneda de plataformas recogida: 4/5
+2026-12-29T17:22:58.769443Z  INFO arena_bevy::hud: FPS: 60.0 | estado=plataformas | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=777 | particulas=0
+2026-12-29T17:22:59.502955Z  INFO arena_bevy::plataformas: Moneda de plataformas recogida: 5/5
+2026-12-29T17:22:59.769849Z  INFO arena_bevy::hud: FPS: 60.0 | estado=plataformas | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=777 | particulas=0
+2026-12-29T17:23:00.455990Z  INFO arena_bevy::record: Record de plataformas guardado: 5283 ms en C:\proyectos\proyectos\motorGame\evidencia\tranche8\record_plataformas.json
+2026-12-29T17:23:00.456025Z  INFO arena_bevy::plataformas: Plataformas completadas: tiempo 5.28 s (5283 ms), monedas 5/5, nuevo record: true
+2026-12-29T17:23:00.769634Z  INFO arena_bevy::hud: FPS: 60.0 | estado=fin_plataformas | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=777 | particulas=0
+2026-12-29T17:23:01.786501Z  INFO arena_bevy::hud: FPS: 60.0 | estado=menu | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=777 | particulas=0
+2026-12-29T17:23:02.120700Z  INFO arena_bevy::plataformas: Plataformas iniciada: 6 bloques, 5 monedas, meta en (590, -208)
+2026-12-29T17:23:02.802781Z  INFO arena_bevy::hud: FPS: 60.0 | estado=plataformas | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=777 | particulas=0
+2026-12-29T17:23:03.803465Z  INFO arena_bevy::hud: FPS: 60.0 | estado=menu | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=777 | particulas=0
+2026-12-29T17:23:03.835859Z  INFO arena_bevy::plataformas: Plataformas iniciada: 6 bloques, 5 monedas, meta en (590, -208)
+2026-12-29T17:23:04.356985Z  INFO bevy_window::system: No windows are open, exiting
+2026-12-29T17:23:04.357074Z  INFO bevy_winit::system: Closing window 82v0

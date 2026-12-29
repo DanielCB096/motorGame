@@ -43,6 +43,9 @@ pub(crate) struct ConfigPartida {
     pub(crate) enemigos: ConfigEnemigos,
     pub(crate) oleadas: ConfigOleadas,
     pub(crate) sprites: ConfigSprites,
+    // Opcional para no invalidar los TOML de los tranches 4 y 6 que no lo traen.
+    #[serde(default)]
+    pub(crate) plataformas: ConfigPlataformas,
 }
 #[derive(Debug, Clone, PartialEq, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -88,6 +91,124 @@ pub(crate) struct ConfigSprites {
     pub(crate) proyectil: String,
     pub(crate) particula: String,
 }
+#[derive(Debug, Clone, PartialEq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(crate) struct ConfigPlataformas {
+    pub(crate) gravedad: f32,
+    pub(crate) velocidad: f32,
+    pub(crate) velocidad_salto: f32,
+    pub(crate) ancho_jugador: f32,
+    pub(crate) alto_jugador: f32,
+    pub(crate) ancho_nivel: f32,
+    pub(crate) alto_nivel: f32,
+    pub(crate) suelo: ConfigRect,
+    pub(crate) bloques: Vec<ConfigRect>,
+    pub(crate) monedas: Vec<ConfigPunto>,
+    pub(crate) meta: ConfigRect,
+    pub(crate) inicio: ConfigPunto,
+}
+#[derive(Debug, Clone, Copy, PartialEq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(crate) struct ConfigRect {
+    pub(crate) x: f32,
+    pub(crate) y: f32,
+    pub(crate) ancho: f32,
+    pub(crate) alto: f32,
+}
+#[derive(Debug, Clone, Copy, PartialEq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(crate) struct ConfigPunto {
+    pub(crate) x: f32,
+    pub(crate) y: f32,
+}
+impl Default for ConfigPlataformas {
+    fn default() -> Self {
+        Self {
+            gravedad: 1800.0,
+            velocidad: 320.0,
+            velocidad_salto: 620.0,
+            ancho_jugador: 34.0,
+            alto_jugador: 44.0,
+            ancho_nivel: 1280.0,
+            alto_nivel: 720.0,
+            // El suelo empieza en x=-500: a su izquierda hay un foso para poder
+            // caer fuera del nivel y reaparecer en el inicio.
+            suelo: ConfigRect {
+                x: 70.0,
+                y: -340.0,
+                ancho: 1140.0,
+                alto: 40.0,
+            },
+            // Seis bloques: la plataforma de meta (derecha) y cinco islas para
+            // las monedas. Todos los saltos son alcanzables con la gravedad y
+            // el salto por defecto.
+            bloques: vec![
+                ConfigRect {
+                    x: 545.0,
+                    y: -260.0,
+                    ancho: 170.0,
+                    alto: 24.0,
+                },
+                ConfigRect {
+                    x: -360.0,
+                    y: -245.0,
+                    ancho: 150.0,
+                    alto: 22.0,
+                },
+                ConfigRect {
+                    x: -150.0,
+                    y: -170.0,
+                    ancho: 150.0,
+                    alto: 22.0,
+                },
+                ConfigRect {
+                    x: 60.0,
+                    y: -105.0,
+                    ancho: 150.0,
+                    alto: 22.0,
+                },
+                ConfigRect {
+                    x: 250.0,
+                    y: -170.0,
+                    ancho: 150.0,
+                    alto: 22.0,
+                },
+                ConfigRect {
+                    x: 330.0,
+                    y: -100.0,
+                    ancho: 130.0,
+                    alto: 22.0,
+                },
+            ],
+            monedas: vec![
+                ConfigPunto {
+                    x: -430.0,
+                    y: -262.0,
+                },
+                ConfigPunto {
+                    x: -360.0,
+                    y: -205.0,
+                },
+                ConfigPunto {
+                    x: -150.0,
+                    y: -130.0,
+                },
+                ConfigPunto { x: 60.0, y: -65.0 },
+                ConfigPunto { x: 330.0, y: -55.0 },
+            ],
+            meta: ConfigRect {
+                x: 590.0,
+                y: -208.0,
+                ancho: 40.0,
+                alto: 80.0,
+            },
+            inicio: ConfigPunto {
+                x: -430.0,
+                y: -297.0,
+            },
+        }
+    }
+}
 impl Default for ConfigPartida {
     fn default() -> Self {
         Self {
@@ -130,6 +251,7 @@ impl Default for ConfigPartida {
                 proyectil: "sprites/proyectil.png".into(),
                 particula: "sprites/particula.png".into(),
             },
+            plataformas: ConfigPlataformas::default(),
         }
     }
 }
@@ -287,6 +409,62 @@ impl ConfigPartida {
         }
         if o.velocidad.iter().any(|&v| !(1.0..=5000.0).contains(&v)) {
             errores.push("cada velocidad de oleada debe estar entre 1 y 5000".into());
+        }
+        let p = &self.plataformas;
+        if !(100.0..=20_000.0).contains(&p.gravedad) {
+            errores.push("plataformas.gravedad debe estar entre 100 y 20000".into());
+        }
+        if !(10.0..=5000.0).contains(&p.velocidad) {
+            errores.push("plataformas.velocidad debe estar entre 10 y 5000".into());
+        }
+        if !(10.0..=5000.0).contains(&p.velocidad_salto) {
+            errores.push("plataformas.velocidad_salto debe estar entre 10 y 5000".into());
+        }
+        if !(1.0..=500.0).contains(&p.ancho_jugador) {
+            errores.push("plataformas.ancho_jugador debe estar entre 1 y 500".into());
+        }
+        if !(1.0..=500.0).contains(&p.alto_jugador) {
+            errores.push("plataformas.alto_jugador debe estar entre 1 y 500".into());
+        }
+        if !(320.0..=10_000.0).contains(&p.ancho_nivel) {
+            errores.push("plataformas.ancho_nivel debe estar entre 320 y 10000".into());
+        }
+        if !(240.0..=10_000.0).contains(&p.alto_nivel) {
+            errores.push("plataformas.alto_nivel debe estar entre 240 y 10000".into());
+        }
+        let rect_valido = |r: &ConfigRect| {
+            r.x.is_finite()
+                && r.y.is_finite()
+                && r.ancho.is_finite()
+                && r.alto.is_finite()
+                && r.ancho > 0.0
+                && r.alto > 0.0
+        };
+        if !rect_valido(&p.suelo) {
+            errores.push("plataformas.suelo debe tener posicion finita y tamano positivo".into());
+        }
+        if !rect_valido(&p.meta) {
+            errores.push("plataformas.meta debe tener posicion finita y tamano positivo".into());
+        }
+        if p.bloques.len() > 64 {
+            errores.push("plataformas.bloques no puede tener mas de 64 entradas".into());
+        }
+        if p.bloques.iter().any(|r| !rect_valido(r)) {
+            errores.push(
+                "cada bloque de plataformas debe tener posicion finita y tamano positivo".into(),
+            );
+        }
+        if p.monedas.len() > 64 {
+            errores.push("plataformas.monedas no puede tener mas de 64 entradas".into());
+        }
+        if p.monedas
+            .iter()
+            .any(|m| !m.x.is_finite() || !m.y.is_finite())
+        {
+            errores.push("cada moneda de plataformas debe tener una posicion finita".into());
+        }
+        if !p.inicio.x.is_finite() || !p.inicio.y.is_finite() {
+            errores.push("plataformas.inicio debe tener una posicion finita".into());
         }
         for (nombre, ruta) in [
             ("jugador", &self.sprites.jugador),

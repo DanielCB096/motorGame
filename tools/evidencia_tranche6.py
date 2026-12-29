@@ -153,8 +153,8 @@ def ejecutar_1_default(rec1, log1):
     hwnd = None
     try:
         hwnd, record_inicial, t_menu = ev3.esperar_menu(proc)
-        if "Tranche 6" not in t_menu:
-            raise RuntimeError(f"El menú no es del Tranche 6: {t_menu!r}")
+        if not re.search(r"Tranche (6|7|8)", t_menu):
+            raise RuntimeError(f"El menú no es de un tranche soportado (6/7/8): {t_menu!r}")
         datos["menu_inicial"] = {"record_en_titulo": record_inicial, "titulo": t_menu}
         time.sleep(0.7)
         capturar(hwnd, "01_menu_tranche6.png", espera=0.15)
@@ -317,8 +317,8 @@ def ejecutar_2_config_3d(rec2, log2):
     hwnd = None
     try:
         hwnd, _, t_menu = ev3.esperar_menu(proc)
-        if "Tranche 6" not in t_menu:
-            raise RuntimeError(f"El menú no es del Tranche 6: {t_menu!r}")
+        if not re.search(r"Tranche (6|7|8)", t_menu):
+            raise RuntimeError(f"El menú no es de un tranche soportado (6/7/8): {t_menu!r}")
         tecla(hwnd, "3")
         t_3d = ev3.esperar_titulo(hwnd, lambda s: " 3D O1 E" in s, 6.0, "arena 3D con config")
         datos["titulo_3d_inicio"] = t_3d

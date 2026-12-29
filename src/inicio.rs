@@ -12,6 +12,7 @@ use crate::comun::{
 };
 use crate::config::ConfigJuego;
 use crate::hud::crear_interfaz;
+use crate::plataformas::EntidadPlataformas;
 use crate::record::Record;
 
 #[cfg(target_arch = "wasm32")]
@@ -108,7 +109,7 @@ pub(crate) fn iniciar(
         config.datos.sprites.particula
     );
     info!(
-        "Arena Bevy · Tranche 6 · menu listo | record {} | archivo {}",
+        "Arena Bevy · Tranche 8 · menu listo | record {} | archivo {}",
         record.maximo,
         record.ruta.display()
     );
@@ -122,7 +123,14 @@ pub(crate) fn iniciar(
 #[allow(clippy::type_complexity)]
 pub(crate) fn limpiar_partida(
     mut commands: Commands,
-    entidades: Query<Entity, Or<(With<EntidadJuego>, With<EntidadEscena3d>)>>,
+    entidades: Query<
+        Entity,
+        Or<(
+            With<EntidadJuego>,
+            With<EntidadEscena3d>,
+            With<EntidadPlataformas>,
+        )>,
+    >,
 ) {
     for entidad in &entidades {
         commands.entity(entidad).despawn();

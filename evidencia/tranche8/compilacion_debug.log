@@ -1,0 +1,6 @@
+﻿Comando: cargo build --offline
+Salida estandar/error:
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.81s
+
+Codigo de salida: 0
+

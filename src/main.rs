@@ -1,8 +1,8 @@
-//! Arena Bevy — Tranche 7 · código modular.
+//! Arena Bevy — Tranche 8 · arena 2D/3D y mini juego de plataformas.
 //!
 //! Este archivo solo declara los módulos y registra plugins, recursos, estados y
 //! sistemas. La lógica de juego vive en `config`, `comun`, `arena2d`, `arena3d`,
-//! `hud`, `audio`, `record` e `inicio`.
+//! `hud`, `audio`, `record`, `inicio` y `plataformas`.
 
 mod arena2d;
 mod arena3d;
@@ -11,6 +11,7 @@ mod comun;
 mod config;
 mod hud;
 mod inicio;
+mod plataformas;
 mod record;
 
 use bevy::prelude::*;
@@ -35,7 +36,11 @@ use crate::hud::{
     al_activar_boton, controlar_entrada, mostrar_fps,
 };
 use crate::inicio::{iniciar, limpiar_partida, plugin_assets};
-use crate::record::{Record, guardar_record_si_toca};
+use crate::plataformas::{
+    ProgresoPlataformas, actualizar_tiempo_plataformas, comprobar_meta_plataformas,
+    iniciar_plataformas, mover_jugador_plataformas, recoger_monedas_plataformas,
+};
+use crate::record::{Record, RecordPlataformas, guardar_record_si_toca};
 
 fn main() {
     App::new()
@@ -46,6 +51,8 @@ fn main() {
         .init_resource::<Pausa>()
         .init_resource::<ConfigJuego>()
         .init_resource::<Record>()
+        .init_resource::<RecordPlataformas>()
+        .init_resource::<ProgresoPlataformas>()
         .init_resource::<SaludJugador>()
         .init_resource::<Puntaje>()
         .init_resource::<Oleada>()
@@ -56,7 +63,7 @@ fn main() {
             DefaultPlugins
                 .set(WindowPlugin {
                     primary_window: Some(Window {
-                        title: "Arena Bevy · Tranche 6".into(),
+                        title: "Arena Bevy · Tranche 8".into(),
                         resolution: (ANCHO_VENTANA, ALTO_VENTANA).into(),
                         ..default()
                     }),
@@ -83,6 +90,10 @@ fn main() {
         .add_systems(
             OnEnter(EstadoJuego::Escena3d),
             (iniciar_arena_3d, activar_camara_3d).chain(),
+        )
+        .add_systems(
+            OnEnter(EstadoJuego::Plataformas),
+            (iniciar_plataformas, activar_camara_2d).chain(),
         )
         .add_systems(Update, controlar_entrada.in_set(FaseUpdate::Entrada))
         .add_systems(
@@ -116,6 +127,19 @@ fn main() {
             )
                 .chain()
                 .run_if(in_state(EstadoJuego::Escena3d))
+                .run_if(partida_sin_pausa)
+                .in_set(FaseUpdate::Simulacion),
+        )
+        .add_systems(
+            Update,
+            (
+                actualizar_tiempo_plataformas,
+                mover_jugador_plataformas,
+                recoger_monedas_plataformas,
+                comprobar_meta_plataformas,
+            )
+                .chain()
+                .run_if(in_state(EstadoJuego::Plataformas))
                 .run_if(partida_sin_pausa)
                 .in_set(FaseUpdate::Simulacion),
         )

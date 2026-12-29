@@ -1,11 +1,12 @@
-"""Genera los OGG de Arena Bevy (música en bucle, disparo e impacto).
+"""Genera los OGG de Arena Bevy (música, disparo, impacto, salto, moneda y meta).
 
 No usa samples externos: todo es síntesis aditiva con la librería estándar.
 Requiere `ffmpeg` con el codificador `libvorbis` en el PATH para pasar de WAV a OGG.
 
 Uso:
     python tools/generar_audio.py
-Salida: assets/audio/musica.ogg, disparo.ogg, impacto.ogg
+    python tools/generar_audio.py --solo-plataformas   # solo salto/moneda/meta
+Salida: assets/audio/musica.ogg, disparo.ogg, impacto.ogg, salto.ogg, moneda.ogg, meta.ogg
 """
 from __future__ import annotations
 
@@ -171,6 +172,45 @@ def generar_impacto() -> list[float]:
     return buf
 
 
+def generar_salto() -> list[float]:
+    """Salto: barrido de tono ascendente y corto."""
+    duracion = 0.18
+    n = int(duracion * SR)
+    buf = [0.0] * n
+    fase = 0.0
+    for i in range(n):
+        t = i / SR
+        f = 280.0 + 430.0 * (t / duracion) ** 0.7
+        fase += math.tau * f / SR
+        env = min(1.0, t / 0.008) * math.exp(-t * 10.0)
+        env *= min(1.0, max(0.0, (duracion - t) / 0.035))
+        buf[i] = (math.sin(fase) * 0.58 + math.sin(2.0 * fase) * 0.10) * env
+    return buf
+
+
+def generar_moneda() -> list[float]:
+    """Moneda: dos notas brillantes rápidas (B5 -> E6)."""
+    buf = [0.0] * int(0.24 * SR)
+    añadir_tono(buf, 0.0, 0.075, 987.77, 0.34, "triangulo",
+                ataque=0.002, liberacion=0.012, decaimiento=7.0)
+    añadir_tono(buf, 0.06, 0.16, 1318.51, 0.34, "triangulo",
+                ataque=0.002, liberacion=0.035, decaimiento=9.0)
+    añadir_tono(buf, 0.06, 0.16, 2637.02, 0.07, "seno",
+                ataque=0.002, liberacion=0.035, decaimiento=11.0)
+    return buf
+
+
+def generar_meta() -> list[float]:
+    """Meta: arpegio ascendente C5-E5-G5-C6."""
+    buf = [0.0] * int(0.62 * SR)
+    for t, f in ((0.0, 523.25), (0.09, 659.25), (0.18, 783.99), (0.27, 1046.50)):
+        añadir_tono(buf, t, 0.32, f, 0.32, "triangulo",
+                    ataque=0.004, liberacion=0.09, decaimiento=4.0)
+        añadir_tono(buf, t, 0.32, f * 2.0, 0.08, "seno",
+                    ataque=0.004, liberacion=0.09, decaimiento=6.0)
+    return buf
+
+
 def main() -> int:
     try:
         subprocess.run(["ffmpeg", "-version"], capture_output=True, check=True)
@@ -178,9 +218,17 @@ def main() -> int:
         print("Falta ffmpeg con libvorbis en el PATH:", exc)
         return 1
     print("Generando audio sintetizado en assets/audio/ ...")
+    if "--solo-plataformas" in sys.argv:
+        guardar_ogg("salto", generar_salto())
+        guardar_ogg("moneda", generar_moneda())
+        guardar_ogg("meta", generar_meta())
+        return 0
     guardar_ogg("musica", generar_musica())
     guardar_ogg("disparo", generar_disparo())
     guardar_ogg("impacto", generar_impacto())
+    guardar_ogg("salto", generar_salto())
+    guardar_ogg("moneda", generar_moneda())
+    guardar_ogg("meta", generar_meta())
     return 0
 
 

@@ -49,7 +49,19 @@ Decidido con Dani el 28 dic 2026: motor en **Rust con Bevy** (Blood queda solo c
 - Regresión con el mismo `tools/evidencia_tranche6.py` sin modificar: debug 40,6 s y release 39,3 s, 0 `ERROR`/0 `WARN`, código 0, pausa/derrota/reintento completos; 60,0 FPS de media en 2D y 59,9 en 3D (VSync) en debug y release.
 - Release T7 196.533.120 B (187,43 MiB), **+78.577 B (+0,04 %)** frente a T6 (187,35 MiB); ZIP 45,80 MiB. No se tocó el perfil release. Wasm compila y se empaqueta con 0 avisos; no se repitió su prueba de navegador.
 - Evidencia: capturas, GIF, logs, `arbol_src.txt`, manifiestos y `RESULTADOS.md` en `evidencia/tranche7/`.
-- **Estado:** pendiente de visto bueno de Dani. No se inicia el Tranche 8 sin indicación.
+- **Estado:** aprobado por Dani; dio paso al Tranche 8.
+
+## Tranche 8 · Mini segundo juego: plataformas de un nivel — implementado y medido (29-dic-2026; evidencia en `evidencia/tranche8/RESULTADOS.md`)
+- **Juego nuevo en `src/plataformas.rs`** (527 líneas): nivel de una pantalla con suelo, 6 bloques, 5 monedas, meta visible y jugador con gravedad, salto y aterrizaje. Caer fuera del nivel reaparece en el inicio. La meta muestra la pantalla de fin con tiempo, monedas y récord; el mejor tiempo (menor, en ms) se guarda aparte del récord de arena. Pausa y vuelta al menú comparten la máquina de estados y el HUD de la arena.
+- **Acceso:** tecla `P` en el menú (sin tercer botón, para conservar el layout y la E2E de arena). Controles: `A/D` o flechas para moverse; `Espacio/W/Arriba` para saltar; `Esc/P` pausa; `M` en pausa vuelve al menú; `R/Enter` o botones en el fin.
+- **Reuso, sin copiar arena:** `config.rs` gana la sección opcional `[plataformas]` (compatible con TOML antiguos), `hud.rs` los estados/HUD/fin, `audio.rs` los SFX `salto/moneda/meta`, `record.rs` `RecordPlataformas` con archivo y variable de entorno propios, y `comun.rs` solo dos variantes de `EstadoJuego`. **No se extrajo código a `comun.rs` ni se tocaron `arena2d.rs`/`arena3d.rs`**; la física AABB es propia de `plataformas.rs`. Sin dependencias nuevas (`Cargo.toml`/`Cargo.lock` intactos).
+- **Pruebas:** **25/25** en verde (17 previas + 7 de física/monedas/meta/caída/tiempo + 1 de récord de plataformas); `fmt --check` y `clippy --all-targets` limpios. 4.398 líneas / 155.716 bytes en 10 archivos; `plataformas.rs` es el cuarto mayor con 527 líneas.
+- **E2E plataformas:** debug 28,3 s y release 27,5 s; tres finalizaciones con **5/5 monedas**, mejor tiempo 5,283 s (debug) y 5,284 s (release), pausa congelada (HUD sin cambios), caída con reaparición, botones de fin y pausa, `R`, `P`, `M`, y récord de arena centinela 777 intacto. **0 ERROR / 0 WARN**, código 0.
+- **Regresión arena:** debug 40,5 s y release 39,1 s, **0 ERROR / 0 WARN**, código 0; 2D/3D, botones, pausas, oleada 2, derrota 300 con NUEVO RECORD y reintento. El script `evidencia_tranche6.py` solo cambió dos comprobaciones de versión para aceptar `Tranche (6|7|8)`; no se relajó ninguna otra aserción.
+- **FPS VSync:** 2D y 3D 60,0 FPS de media en debug y release; plataformas **60,0** de media en debug (17 muestras) y release (18 muestras); pausa y fin ~60,0.
+- **Tamaño release:** **196.838.264 B (187,72 MiB)** frente a 196.533.120 B (187,43 MiB) de T7 → **+305.144 B (+0,16 %)**; ZIP 45,89 MiB (48.115.971 B), +89.955 B (+0,19 %). Wasm compila/empaqueta con 0 avisos; `.wasm` 122,06 MiB y sitio 122,27 MiB (+0,17 %). No se repitió la prueba de navegador Wasm.
+- **Fecha:** 29-dic-2026. Evidencia, capturas, GIF, logs, manifiestos y árbol en `evidencia/tranche8/`.
+- **Estado:** pendiente de visto bueno de Dani. **No se inicia el Tranche 9.**
 
 ## Riesgos a vigilar
 - Tiempos de compilación de Bevy en la PC de Dani (medir en tranche 1).

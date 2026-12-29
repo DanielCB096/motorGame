@@ -7,9 +7,14 @@ use bevy::ui_widgets::{Activate, ActivateOnPress, Button as BotonWidget};
 
 use crate::comun::{EstadoJuego, Oleada, Particula, Pausa, Puntaje, SaludJugador};
 use crate::config::ConfigJuego;
-use crate::record::Record;
+use crate::plataformas::{ProgresoPlataformas, formatear_tiempo, formatear_tiempo_ms};
+use crate::record::{Record, RecordPlataformas};
 
 pub(crate) const INTERVALO_FPS: f32 = 1.0;
+const PISTA_ARENA: &str =
+    "WASD/flechas: mover  |  raton: apuntar  |  clic o Espacio: disparar  |  Esc/P: pausa";
+const PISTA_PLATAFORMAS: &str =
+    "A/D o flechas: mover  |  Espacio/W/arriba: saltar  |  Esc/P: pausa";
 #[derive(Component, Clone, Copy)]
 pub(crate) enum Pantalla {
     Hud,
@@ -17,6 +22,7 @@ pub(crate) enum Pantalla {
     Menu,
     Pausa,
     Derrota,
+    FinPlataformas,
 }
 #[derive(Component, Clone, Copy)]
 pub(crate) enum CampoTexto {
@@ -28,6 +34,9 @@ pub(crate) enum CampoTexto {
     Derrota,
     NuevoRecord,
     Pausa,
+    Pista,
+    FinPlataformas,
+    NuevoRecordPlataformas,
 }
 #[derive(Component, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum AccionBoton {
@@ -130,20 +139,21 @@ pub(crate) fn crear_interfaz(commands: &mut Commands) {
         .spawn((
             Pantalla::Pista,
             Node {
-            position_type: PositionType::Absolute,
-            left: Val::Px(0.0),
-            bottom: Val::Px(14.0),
-            width: Val::Percent(100.0),
-            justify_content: JustifyContent::Center,
-            ..default()
+                position_type: PositionType::Absolute,
+                left: Val::Px(0.0),
+                bottom: Val::Px(14.0),
+                width: Val::Percent(100.0),
+                justify_content: JustifyContent::Center,
+                ..default()
             },
         ))
         .with_children(|pie| {
             pie.spawn((
-                Text::new("WASD/flechas: mover  |  raton: apuntar  |  clic o Espacio: disparar  |  Esc/P: pausa"),
+                Text::new(PISTA_ARENA),
                 TextFont::from_font_size(17.0),
                 TextColor(Color::srgb(0.64, 0.71, 0.83)),
                 sombra,
+                CampoTexto::Pista,
             ));
         });
 
@@ -174,7 +184,7 @@ pub(crate) fn crear_interfaz(commands: &mut Commands) {
                 sombra,
             ));
             menu.spawn((
-                Text::new("Tranche 6 - Arena 2D + arena 3D"),
+                Text::new("Tranche 8 - Arena 2D + arena 3D + plataformas"),
                 TextFont::from_font_size(24.0),
                 TextColor(Color::srgb(0.60, 0.78, 0.93)),
                 sombra,
@@ -196,13 +206,13 @@ pub(crate) fn crear_interfaz(commands: &mut Commands) {
                 CampoTexto::AvisoMenu,
             ));
             menu.spawn((
-                Text::new("WASD/flechas: mover  |  raton: apuntar  |  clic izq. o Espacio: disparar\nElige JUGAR (2D) o ARENA 3D: elimina oleadas y consigue la mayor puntuacion\nEsc/P: pausa  |  Mando: stick izquierdo/derecho, Sur o Start"),
+                Text::new("WASD/flechas: mover  |  raton: apuntar  |  clic izq. o Espacio: disparar\nJUGAR (2D), ARENA 3D (oleadas) o P: plataformas (salta y junta monedas)\nEsc/P: pausa  |  Mando: stick izquierdo/derecho, Sur o Start"),
                 TextFont::from_font_size(19.0),
                 TextColor(Color::srgb(0.72, 0.79, 0.90)),
                 sombra,
             ));
             menu.spawn((
-                Text::new("Enter / Espacio: jugar 2D  |  3: arena 3D"),
+                Text::new("Enter / Espacio: jugar 2D  |  3: arena 3D  |  P: plataformas"),
                 TextFont::from_font_size(21.0),
                 TextColor(Color::srgb(0.95, 0.97, 1.0)),
                 sombra,
@@ -301,6 +311,56 @@ pub(crate) fn crear_interfaz(commands: &mut Commands) {
                 sombra,
             ));
         });
+
+    // --- Fin del nivel de plataformas ---
+    commands
+        .spawn((
+            Pantalla::FinPlataformas,
+            Node {
+                display: Display::None,
+                position_type: PositionType::Absolute,
+                left: Val::Px(0.0),
+                top: Val::Px(0.0),
+                width: Val::Percent(100.0),
+                height: Val::Percent(100.0),
+                flex_direction: FlexDirection::Column,
+                justify_content: JustifyContent::Center,
+                align_items: AlignItems::Center,
+                row_gap: Val::Px(14.0),
+                ..default()
+            },
+            BackgroundColor(Color::srgba(0.012, 0.040, 0.028, 0.88)),
+        ))
+        .with_children(|fin| {
+            fin.spawn((
+                Text::new("NIVEL COMPLETADO"),
+                TextFont::from_font_size(64.0),
+                TextColor(Color::srgb(0.45, 0.95, 0.55)),
+                sombra,
+            ));
+            fin.spawn((
+                Text::new("Tiempo 00:00.0 | Monedas 0/5 | Mejor --"),
+                TextFont::from_font_size(28.0),
+                TextColor(Color::srgb(0.93, 0.95, 1.0)),
+                sombra,
+                CampoTexto::FinPlataformas,
+            ));
+            fin.spawn((
+                Text::new(""),
+                TextFont::from_font_size(32.0),
+                TextColor(Color::srgb(1.0, 0.82, 0.42)),
+                sombra,
+                CampoTexto::NuevoRecordPlataformas,
+            ));
+            boton_ui!(fin, "REINTENTAR", AccionBoton::Reintentar);
+            boton_ui!(fin, "VOLVER AL MENU", AccionBoton::VolverAlMenu);
+            fin.spawn((
+                Text::new("R / Enter: reintentar"),
+                TextFont::from_font_size(20.0),
+                TextColor(Color::srgb(0.72, 0.79, 0.90)),
+                sombra,
+            ));
+        });
 }
 pub(crate) fn controlar_entrada(
     teclas: Res<ButtonInput<KeyCode>>,
@@ -316,7 +376,10 @@ pub(crate) fn controlar_entrada(
 
     match estado.get() {
         EstadoJuego::Menu => {
-            if teclas.just_pressed(KeyCode::Digit3) || teclas.just_pressed(KeyCode::Numpad3) {
+            if teclas.just_pressed(KeyCode::KeyP) {
+                siguiente.set(EstadoJuego::Plataformas);
+            } else if teclas.just_pressed(KeyCode::Digit3) || teclas.just_pressed(KeyCode::Numpad3)
+            {
                 siguiente.set(EstadoJuego::Escena3d);
             } else if teclas.just_pressed(KeyCode::Enter)
                 || teclas.just_pressed(KeyCode::NumpadEnter)
@@ -368,6 +431,26 @@ pub(crate) fn controlar_entrada(
                 siguiente.set(EstadoJuego::Escena3d);
             }
         }
+        EstadoJuego::Plataformas => {
+            let estaba_pausada = pausa.activa;
+            if teclas.just_pressed(KeyCode::Escape)
+                || teclas.just_pressed(KeyCode::KeyP)
+                || mando_start
+            {
+                pausa.activa = !pausa.activa;
+            } else if estaba_pausada && teclas.just_pressed(KeyCode::KeyM) {
+                siguiente.set(EstadoJuego::Menu);
+            }
+        }
+        EstadoJuego::FinPlataformas => {
+            if teclas.just_pressed(KeyCode::KeyR)
+                || teclas.just_pressed(KeyCode::Enter)
+                || teclas.just_pressed(KeyCode::NumpadEnter)
+                || mando_confirmar
+            {
+                siguiente.set(EstadoJuego::Plataformas);
+            }
+        }
     }
 }
 /// Observador de los botones UI (widget `bevy::ui_widgets::Button`).
@@ -404,6 +487,18 @@ pub(crate) fn al_activar_boton(
         (EstadoJuego::Derrota3d, AccionBoton::VolverAlMenu) => {
             siguiente.set(EstadoJuego::Menu);
         }
+        (EstadoJuego::Plataformas, AccionBoton::Reanudar) if pausa.activa => {
+            pausa.activa = false;
+        }
+        (EstadoJuego::Plataformas, AccionBoton::VolverAlMenu) if pausa.activa => {
+            siguiente.set(EstadoJuego::Menu);
+        }
+        (EstadoJuego::FinPlataformas, AccionBoton::Reintentar) => {
+            siguiente.set(EstadoJuego::Plataformas);
+        }
+        (EstadoJuego::FinPlataformas, AccionBoton::VolverAlMenu) => {
+            siguiente.set(EstadoJuego::Menu);
+        }
         _ => {}
     }
 }
@@ -420,6 +515,8 @@ pub(crate) fn actualizar_pantallas(
                     | EstadoJuego::Escena3d
                     | EstadoJuego::Derrota
                     | EstadoJuego::Derrota3d
+                    | EstadoJuego::Plataformas
+                    | EstadoJuego::FinPlataformas
             ),
             Pantalla::Pista => matches!(
                 estado.get(),
@@ -427,14 +524,19 @@ pub(crate) fn actualizar_pantallas(
                     | EstadoJuego::Escena3d
                     | EstadoJuego::Derrota
                     | EstadoJuego::Derrota3d
+                    | EstadoJuego::Plataformas
             ),
             Pantalla::Menu => *estado.get() == EstadoJuego::Menu,
             Pantalla::Pausa => {
-                matches!(estado.get(), EstadoJuego::Jugando | EstadoJuego::Escena3d) && pausa.activa
+                matches!(
+                    estado.get(),
+                    EstadoJuego::Jugando | EstadoJuego::Escena3d | EstadoJuego::Plataformas
+                ) && pausa.activa
             }
             Pantalla::Derrota => {
                 matches!(estado.get(), EstadoJuego::Derrota | EstadoJuego::Derrota3d)
             }
+            Pantalla::FinPlataformas => *estado.get() == EstadoJuego::FinPlataformas,
         };
         let deseado = if mostrar {
             Display::Flex
@@ -446,6 +548,7 @@ pub(crate) fn actualizar_pantallas(
         }
     }
 }
+#[allow(clippy::too_many_arguments)]
 pub(crate) fn actualizar_textos(
     estado: Res<State<EstadoJuego>>,
     salud: Res<SaludJugador>,
@@ -453,16 +556,34 @@ pub(crate) fn actualizar_textos(
     puntaje: Res<Puntaje>,
     config: Res<ConfigJuego>,
     record: Res<Record>,
+    progreso: Res<ProgresoPlataformas>,
+    record_plataformas: Res<RecordPlataformas>,
     mut textos: Query<(&mut Text, &CampoTexto)>,
 ) {
+    let es_plataformas = matches!(
+        estado.get(),
+        EstadoJuego::Plataformas | EstadoJuego::FinPlataformas
+    );
+    let mejor = if record_plataformas.mejor_tiempo_ms() == 0 {
+        "--".to_string()
+    } else {
+        formatear_tiempo_ms(record_plataformas.mejor_tiempo_ms())
+    };
     for (mut texto, campo) in &mut textos {
         let nuevo = match campo {
+            CampoTexto::Vida if es_plataformas => {
+                format!("TIEMPO {}", formatear_tiempo(progreso.tiempo))
+            }
             CampoTexto::Vida => format!("VIDA {:03}/{:03}", salud.actual, salud.maxima),
+            CampoTexto::Oleada if es_plataformas => {
+                format!("MONEDAS {}/{}", progreso.monedas, progreso.total_monedas)
+            }
             CampoTexto::Oleada => format!(
                 "OLEADA {} | ENEMIGOS {}",
                 oleada.numero,
                 oleada.vivos + oleada.por_generar
             ),
+            CampoTexto::Puntos if es_plataformas => format!("MEJOR {mejor}"),
             CampoTexto::Puntos => format!("PUNTOS {:06}", puntaje.0),
             CampoTexto::RecordMenu => format!("RECORD: {}", record.maximo),
             CampoTexto::AvisoMenu => {
@@ -472,6 +593,9 @@ pub(crate) fn actualizar_textos(
                 }
                 if let Some(aviso) = &record.aviso {
                     avisos.push(aviso.clone());
+                }
+                if let Some(aviso) = record_plataformas.aviso() {
+                    avisos.push(aviso.to_string());
                 }
                 avisos.join("  |  ")
             }
@@ -488,10 +612,40 @@ pub(crate) fn actualizar_textos(
                     String::new()
                 }
             }
+            CampoTexto::Pausa if *estado.get() == EstadoJuego::Plataformas => format!(
+                "Tiempo {} | Monedas {}/{} | Mejor {}",
+                formatear_tiempo(progreso.tiempo),
+                progreso.monedas,
+                progreso.total_monedas,
+                mejor
+            ),
             CampoTexto::Pausa => format!(
                 "Oleada {} | Puntos {} | Record {}",
                 oleada.numero, puntaje.0, record.maximo
             ),
+            CampoTexto::Pista => {
+                if es_plataformas {
+                    PISTA_PLATAFORMAS.into()
+                } else {
+                    PISTA_ARENA.into()
+                }
+            }
+            CampoTexto::FinPlataformas => format!(
+                "Tiempo {} | Monedas {}/{} | Mejor {}",
+                formatear_tiempo(progreso.tiempo),
+                progreso.monedas,
+                progreso.total_monedas,
+                mejor
+            ),
+            CampoTexto::NuevoRecordPlataformas => {
+                if record_plataformas.nuevo_en_partida
+                    && *estado.get() == EstadoJuego::FinPlataformas
+                {
+                    "NUEVO RECORD".into()
+                } else {
+                    String::new()
+                }
+            }
         };
         if texto.0 != nuevo {
             texto.0 = nuevo;
@@ -537,6 +691,8 @@ pub(crate) fn mostrar_fps(
     oleada: Res<Oleada>,
     puntaje: Res<Puntaje>,
     record: Res<Record>,
+    progreso: Res<ProgresoPlataformas>,
+    record_plataformas: Res<RecordPlataformas>,
     particulas: Query<(), With<Particula>>,
     mut titulo_anterior: ResMut<UltimoTitulo>,
     mut ventana: Single<&mut Window>,
@@ -552,6 +708,9 @@ pub(crate) fn mostrar_fps(
             (EstadoJuego::Derrota3d, _) => "derrota3d",
             (EstadoJuego::Escena3d, true) => "pausa3d",
             (EstadoJuego::Escena3d, false) => "escena3d",
+            (EstadoJuego::Plataformas, true) => "pausa_plataformas",
+            (EstadoJuego::Plataformas, false) => "plataformas",
+            (EstadoJuego::FinPlataformas, _) => "fin_plataformas",
             (EstadoJuego::Jugando, true) => "pausa",
             (EstadoJuego::Jugando, false) => "jugando",
         };
@@ -572,27 +731,27 @@ pub(crate) fn mostrar_fps(
     // El título resume el estado (lo usa también la evidencia, sin OCR).
     let titulo = match (*estado.get(), pausa.activa) {
         (EstadoJuego::Menu, _) => format!(
-            "Arena Bevy · Tranche 6 · MENU · RECORD {} · {:.0} FPS",
+            "Arena Bevy · Tranche 8 · MENU · RECORD {} · {:.0} FPS",
             record.maximo, contador.ultimo
         ),
         (EstadoJuego::Jugando, true) => format!(
-            "Arena Bevy · Tranche 6 · PAUSA · O{} E{} · {:.0} FPS",
+            "Arena Bevy · Tranche 8 · PAUSA · O{} E{} · {:.0} FPS",
             oleada.numero, oleada.vivos, contador.ultimo
         ),
         (EstadoJuego::Jugando, false) => format!(
-            "Arena Bevy · Tranche 6 · O{} E{} · {:.0} FPS",
+            "Arena Bevy · Tranche 8 · O{} E{} · {:.0} FPS",
             oleada.numero, oleada.vivos, contador.ultimo
         ),
         (EstadoJuego::Escena3d, true) => format!(
-            "Arena Bevy · Tranche 6 · PAUSA 3D · O{} E{} · {:.0} FPS",
+            "Arena Bevy · Tranche 8 · PAUSA 3D · O{} E{} · {:.0} FPS",
             oleada.numero, oleada.vivos, contador.ultimo
         ),
         (EstadoJuego::Escena3d, false) => format!(
-            "Arena Bevy · Tranche 6 · 3D O{} E{} · {:.0} FPS",
+            "Arena Bevy · Tranche 8 · 3D O{} E{} · {:.0} FPS",
             oleada.numero, oleada.vivos, contador.ultimo
         ),
         (EstadoJuego::Derrota, _) => format!(
-            "Arena Bevy · Tranche 6 · DERROTA · {} pts · RECORD {}{}",
+            "Arena Bevy · Tranche 8 · DERROTA · {} pts · RECORD {}{}",
             puntaje.0,
             record.maximo,
             if record.nuevo_en_partida {
@@ -602,7 +761,7 @@ pub(crate) fn mostrar_fps(
             }
         ),
         (EstadoJuego::Derrota3d, _) => format!(
-            "Arena Bevy · Tranche 6 · DERROTA 3D · {} pts · RECORD {}{}",
+            "Arena Bevy · Tranche 8 · DERROTA 3D · {} pts · RECORD {}{}",
             puntaje.0,
             record.maximo,
             if record.nuevo_en_partida {
@@ -610,6 +769,21 @@ pub(crate) fn mostrar_fps(
             } else {
                 ""
             }
+        ),
+        (EstadoJuego::Plataformas, true) => format!(
+            "Arena Bevy · Tranche 8 · PAUSA PLATAFORMAS · {:.0} FPS",
+            contador.ultimo
+        ),
+        (EstadoJuego::Plataformas, false) => format!(
+            "Arena Bevy · Tranche 8 · PLATAFORMAS · {:.0} FPS",
+            contador.ultimo
+        ),
+        (EstadoJuego::FinPlataformas, _) => format!(
+            "Arena Bevy · Tranche 8 · NIVEL COMPLETADO · {} · {}/{} monedas · MEJOR {}",
+            formatear_tiempo(progreso.tiempo),
+            progreso.monedas,
+            progreso.total_monedas,
+            formatear_tiempo_ms(record_plataformas.mejor_tiempo_ms())
         ),
     };
     if titulo_anterior.0 != titulo {
