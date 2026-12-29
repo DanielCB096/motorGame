@@ -28,10 +28,12 @@ pub(crate) enum EstadoJuego {
     Derrota3d,
     Plataformas,
     FinPlataformas,
+    Plataformas3d,
+    FinPlataformas3d,
 }
 /// La pausa es un subestado de las partidas (`Jugando`, `Escena3d`,
-/// `Plataformas`): no dispara `OnEnter` y por tanto no reinicia la partida ni
-/// destruye las entidades.
+/// `Plataformas`, `Plataformas3d`): no dispara `OnEnter` y por tanto no reinicia
+/// la partida ni destruye las entidades.
 #[derive(Resource, Default)]
 pub(crate) struct Pausa {
     pub(crate) activa: bool,

@@ -1,0 +1,100 @@
+===== EJECUCION 1 =====
+
+2026-12-29T17:57:54.685514Z  INFO bevy_diagnostic::system_information_diagnostics_plugin::internal: SystemInfo { os: "Windows 11 Pro", kernel: "26300", cpu: "AMD Ryzen 7 5700X 8-Core Processor", core_count: "8", memory: "31.9 GiB" }
+2026-12-29T17:57:55.014996Z  INFO bevy_render::renderer: AdapterInfo { name: "NVIDIA GeForce RTX 4060", vendor: 4318, device: 10370, device_type: DiscreteGpu, device_pci_bus_id: "0000:0b:00.0", driver: "NVIDIA", driver_info: "610.88", backend: Vulkan, subgroup_min_size: 32, subgroup_max_size: 32, transient_saves_memory: Some(false), limit_bucket: None }
+2026-12-29T17:57:55.346157Z  INFO bevy_pbr::cluster: GPU clustering is supported on this device.
+2026-12-29T17:57:55.346326Z  INFO bevy_render::batching::gpu_preprocessing: GPU preprocessing is fully supported on this device.
+2026-12-29T17:57:55.349403Z  INFO bevy_winit::system: Creating new window Arena Bevy · Tranche 9 (83v0)
+2026-12-29T17:57:55.391065Z  INFO arena_bevy::audio: Audio: musica en bucle (volumen 0.18) y SFX de disparo e impacto preparados
+2026-12-29T17:57:55.391117Z  INFO arena_bevy::audio: Audio de plataformas: salto, moneda y meta preparados
+2026-12-29T17:57:55.391165Z  INFO arena_bevy::inicio: Configuracion cargada: C:\proyectos\proyectos\motorGame\assets\datos\partidas.toml | version 1 | 7 oleadas | oleada 1: 20 enemigos | max activos 240
+2026-12-29T17:57:55.391183Z  INFO arena_bevy::inicio: Sprites: jugador=sprites/jugador.png | enemigo=sprites/enemigo.png | proyectil=sprites/proyectil.png | particula=sprites/particula.png
+2026-12-29T17:57:55.391197Z  INFO arena_bevy::inicio: Arena Bevy · Tranche 9 · menu listo | record 0 | archivo C:\proyectos\proyectos\motorGame\evidencia\tranche9\arena\record_run1.json
+2026-12-29T17:57:56.762247Z  INFO arena_bevy::hud: FPS: 27.7 | estado=menu | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=0 | particulas=0
+2026-12-29T17:57:57.762719Z  INFO arena_bevy::hud: FPS: 60.0 | estado=menu | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=0 | particulas=0
+2026-12-29T17:57:57.778202Z  INFO arena_bevy::arena2d: Partida iniciada: oleada 1 con 20 enemigos
+2026-12-29T17:57:58.778195Z  INFO arena_bevy::hud: FPS: 60.1 | estado=jugando | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=0 | particulas=0
+2026-12-29T17:57:59.412700Z  INFO arena_bevy::arena2d: Oleada 1 desplegada: 20 enemigos en pantalla (activos: 20)
+2026-12-29T17:57:59.778412Z  INFO arena_bevy::hud: FPS: 60.0 | estado=jugando | oleada=1 | enemigos=20 | pico=20 | vida=100 | puntos=0 | record=0 | particulas=0
+2026-12-29T17:58:00.097354Z  INFO arena_bevy::record: Record guardado: 10 en C:\proyectos\proyectos\motorGame\evidencia\tranche9\arena\record_run1.json
+2026-12-29T17:58:00.779311Z  INFO arena_bevy::hud: FPS: 59.9 | estado=jugando | oleada=1 | enemigos=16 | pico=20 | vida=100 | puntos=40 | record=40 | particulas=14
+2026-12-29T17:58:01.780440Z  INFO arena_bevy::hud: FPS: 60.0 | estado=jugando | oleada=1 | enemigos=12 | pico=20 | vida=100 | puntos=80 | record=80 | particulas=14
+2026-12-29T17:58:02.501260Z  INFO arena_bevy::record: Record guardado: 100 en C:\proyectos\proyectos\motorGame\evidencia\tranche9\arena\record_run1.json
+2026-12-29T17:58:02.796613Z  INFO arena_bevy::hud: FPS: 60.0 | estado=jugando | oleada=1 | enemigos=9 | pico=20 | vida=100 | puntos=110 | record=110 | particulas=7
+2026-12-29T17:58:02.850879Z  INFO arena_bevy::record: Record guardado: 110 en C:\proyectos\proyectos\motorGame\evidencia\tranche9\arena\record_run1.json
+2026-12-29T17:58:03.797353Z  INFO arena_bevy::hud: FPS: 59.9 | estado=pausa | oleada=1 | enemigos=9 | pico=20 | vida=100 | puntos=110 | record=110 | particulas=0
+2026-12-29T17:58:04.813566Z  INFO arena_bevy::hud: FPS: 60.1 | estado=menu | oleada=1 | enemigos=9 | pico=20 | vida=100 | puntos=110 | record=110 | particulas=0
+2026-12-29T17:58:05.497337Z  INFO arena_bevy::arena3d: Arena 3D iniciada: oleada 1 con 20 enemigos
+2026-12-29T17:58:05.822245Z  INFO arena_bevy::hud: FPS: 59.6 | estado=escena3d | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=110 | particulas=0
+2026-12-29T17:58:06.834713Z  INFO arena_bevy::hud: FPS: 60.2 | estado=escena3d | oleada=1 | enemigos=5 | pico=5 | vida=100 | puntos=0 | record=110 | particulas=0
+2026-12-29T17:58:07.135778Z  INFO arena_bevy::arena3d: Oleada 1 desplegada: 20 enemigos en pantalla (activos: 20)
+2026-12-29T17:58:07.852858Z  INFO arena_bevy::hud: FPS: 60.0 | estado=escena3d | oleada=1 | enemigos=20 | pico=20 | vida=100 | puntos=0 | record=110 | particulas=0
+2026-12-29T17:58:08.856514Z  INFO arena_bevy::hud: FPS: 59.8 | estado=escena3d | oleada=1 | enemigos=20 | pico=20 | vida=100 | puntos=0 | record=110 | particulas=0
+2026-12-29T17:58:09.869291Z  INFO arena_bevy::hud: FPS: 60.2 | estado=escena3d | oleada=1 | enemigos=20 | pico=20 | vida=100 | puntos=0 | record=110 | particulas=0
+2026-12-29T17:58:10.718978Z  INFO arena_bevy::arena3d: Impacto 3D: vida 90/100
+2026-12-29T17:58:10.872445Z  INFO arena_bevy::hud: FPS: 59.8 | estado=escena3d | oleada=1 | enemigos=20 | pico=20 | vida=90 | puntos=0 | record=110 | particulas=0
+2026-12-29T17:58:11.574793Z  INFO arena_bevy::arena3d: Impacto 3D: vida 80/100
+2026-12-29T17:58:11.889725Z  INFO arena_bevy::hud: FPS: 60.1 | estado=escena3d | oleada=1 | enemigos=16 | pico=20 | vida=80 | puntos=40 | record=110 | particulas=28
+2026-12-29T17:58:12.893564Z  INFO arena_bevy::hud: FPS: 59.7 | estado=escena3d | oleada=1 | enemigos=8 | pico=20 | vida=80 | puntos=120 | record=120 | particulas=28
+2026-12-29T17:58:13.258308Z  INFO arena_bevy::record: Record guardado: 130 en C:\proyectos\proyectos\motorGame\evidencia\tranche9\arena\record_run1.json
+2026-12-29T17:58:13.689927Z  INFO arena_bevy::record: Record guardado: 150 en C:\proyectos\proyectos\motorGame\evidencia\tranche9\arena\record_run1.json
+2026-12-29T17:58:13.901733Z  INFO arena_bevy::hud: FPS: 60.5 | estado=escena3d | oleada=1 | enemigos=3 | pico=20 | vida=80 | puntos=170 | record=170 | particulas=14
+2026-12-29T17:58:14.389110Z  INFO arena_bevy::record: Record guardado: 180 en C:\proyectos\proyectos\motorGame\evidencia\tranche9\arena\record_run1.json
+2026-12-29T17:58:14.905178Z  INFO arena_bevy::hud: FPS: 59.8 | estado=escena3d | oleada=1 | enemigos=2 | pico=20 | vida=80 | puntos=180 | record=180 | particulas=0
+2026-12-29T17:58:15.917983Z  INFO arena_bevy::hud: FPS: 60.1 | estado=pausa3d | oleada=1 | enemigos=2 | pico=20 | vida=80 | puntos=180 | record=180 | particulas=0
+2026-12-29T17:58:16.919093Z  INFO arena_bevy::hud: FPS: 60.0 | estado=escena3d | oleada=1 | enemigos=2 | pico=20 | vida=80 | puntos=180 | record=180 | particulas=0
+2026-12-29T17:58:17.929684Z  INFO arena_bevy::hud: FPS: 60.3 | estado=menu | oleada=1 | enemigos=2 | pico=20 | vida=80 | puntos=180 | record=180 | particulas=0
+2026-12-29T17:58:18.580635Z  INFO arena_bevy::arena3d: Arena 3D iniciada: oleada 1 con 20 enemigos
+2026-12-29T17:58:18.935944Z  INFO arena_bevy::hud: FPS: 59.7 | estado=escena3d | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=180 | particulas=0
+2026-12-29T17:58:19.936231Z  INFO arena_bevy::hud: FPS: 60.0 | estado=escena3d | oleada=1 | enemigos=6 | pico=6 | vida=100 | puntos=0 | record=180 | particulas=0
+2026-12-29T17:58:20.267601Z  INFO bevy_window::system: No windows are open, exiting
+2026-12-29T17:58:20.267709Z  INFO bevy_winit::system: Closing window 83v0
+
+===== EJECUCION 2 =====
+
+2026-12-29T17:58:20.551181Z  INFO bevy_diagnostic::system_information_diagnostics_plugin::internal: SystemInfo { os: "Windows 11 Pro", kernel: "26300", cpu: "AMD Ryzen 7 5700X 8-Core Processor", core_count: "8", memory: "31.9 GiB" }
+2026-12-29T17:58:20.891646Z  INFO bevy_render::renderer: AdapterInfo { name: "NVIDIA GeForce RTX 4060", vendor: 4318, device: 10370, device_type: DiscreteGpu, device_pci_bus_id: "0000:0b:00.0", driver: "NVIDIA", driver_info: "610.88", backend: Vulkan, subgroup_min_size: 32, subgroup_max_size: 32, transient_saves_memory: Some(false), limit_bucket: None }
+2026-12-29T17:58:21.201198Z  INFO bevy_pbr::cluster: GPU clustering is supported on this device.
+2026-12-29T17:58:21.201381Z  INFO bevy_render::batching::gpu_preprocessing: GPU preprocessing is fully supported on this device.
+2026-12-29T17:58:21.205138Z  INFO bevy_winit::system: Creating new window Arena Bevy · Tranche 9 (83v0)
+2026-12-29T17:58:21.243396Z  INFO arena_bevy::audio: Audio: musica en bucle (volumen 0.18) y SFX de disparo e impacto preparados
+2026-12-29T17:58:21.243448Z  INFO arena_bevy::audio: Audio de plataformas: salto, moneda y meta preparados
+2026-12-29T17:58:21.243499Z  INFO arena_bevy::inicio: Configuracion cargada: C:\proyectos\proyectos\motorGame\evidencia\tranche6\config_3d_prueba.toml | version 1 | 3 oleadas | oleada 1: 8 enemigos | max activos 50
+2026-12-29T17:58:21.243519Z  INFO arena_bevy::inicio: Sprites: jugador=sprites/jugador.png | enemigo=sprites/enemigo.png | proyectil=sprites/proyectil.png | particula=sprites/particula.png
+2026-12-29T17:58:21.243534Z  INFO arena_bevy::inicio: Arena Bevy · Tranche 9 · menu listo | record 0 | archivo C:\proyectos\proyectos\motorGame\evidencia\tranche9\arena\record_run2.json
+2026-12-29T17:58:22.627281Z  INFO arena_bevy::hud: FPS: 28.5 | estado=menu | oleada=1 | enemigos=0 | pico=0 | vida=100 | puntos=0 | record=0 | particulas=0
+2026-12-29T17:58:22.678180Z  INFO arena_bevy::arena3d: Arena 3D iniciada: oleada 1 con 8 enemigos
+2026-12-29T17:58:23.584782Z  INFO arena_bevy::arena3d: Oleada 1 desplegada: 8 enemigos en pantalla (activos: 8)
+2026-12-29T17:58:23.633302Z  INFO arena_bevy::hud: FPS: 59.7 | estado=escena3d | oleada=1 | enemigos=8 | pico=8 | vida=100 | puntos=0 | record=0 | particulas=0
+2026-12-29T17:58:23.952818Z  INFO arena_bevy::record: Record guardado: 25 en C:\proyectos\proyectos\motorGame\evidencia\tranche9\arena\record_run2.json
+2026-12-29T17:58:24.302404Z  INFO arena_bevy::record: Record guardado: 50 en C:\proyectos\proyectos\motorGame\evidencia\tranche9\arena\record_run2.json
+2026-12-29T17:58:24.649379Z  INFO arena_bevy::hud: FPS: 60.0 | estado=escena3d | oleada=1 | enemigos=5 | pico=8 | vida=100 | puntos=75 | record=75 | particulas=7
+2026-12-29T17:58:24.703367Z  INFO arena_bevy::record: Record guardado: 75 en C:\proyectos\proyectos\motorGame\evidencia\tranche9\arena\record_run2.json
+2026-12-29T17:58:25.118825Z  INFO arena_bevy::record: Record guardado: 100 en C:\proyectos\proyectos\motorGame\evidencia\tranche9\arena\record_run2.json
+2026-12-29T17:58:25.553381Z  INFO arena_bevy::record: Record guardado: 125 en C:\proyectos\proyectos\motorGame\evidencia\tranche9\arena\record_run2.json
+2026-12-29T17:58:25.649472Z  INFO arena_bevy::hud: FPS: 60.0 | estado=escena3d | oleada=1 | enemigos=2 | pico=8 | vida=100 | puntos=150 | record=150 | particulas=14
+2026-12-29T17:58:25.920288Z  INFO arena_bevy::record: Record guardado: 150 en C:\proyectos\proyectos\motorGame\evidencia\tranche9\arena\record_run2.json
+2026-12-29T17:58:26.303250Z  INFO arena_bevy::record: Record guardado: 175 en C:\proyectos\proyectos\motorGame\evidencia\tranche9\arena\record_run2.json
+2026-12-29T17:58:26.416161Z  INFO arena_bevy::arena3d: Oleada 1 superada: +100 puntos (total 300)
+2026-12-29T17:58:26.416212Z  INFO arena_bevy::arena3d: Oleada 2: 12 enemigos
+2026-12-29T17:58:26.650137Z  INFO arena_bevy::hud: FPS: 60.0 | estado=escena3d | oleada=2 | enemigos=0 | pico=8 | vida=100 | puntos=300 | record=300 | particulas=7
+2026-12-29T17:58:26.704014Z  INFO arena_bevy::record: Record guardado: 300 en C:\proyectos\proyectos\motorGame\evidencia\tranche9\arena\record_run2.json
+2026-12-29T17:58:27.485268Z  INFO arena_bevy::arena3d: Oleada 2 desplegada: 12 enemigos en pantalla (activos: 12)
+2026-12-29T17:58:27.652804Z  INFO arena_bevy::hud: FPS: 59.9 | estado=escena3d | oleada=2 | enemigos=12 | pico=12 | vida=100 | puntos=300 | record=300 | particulas=0
+2026-12-29T17:58:28.653875Z  INFO arena_bevy::hud: FPS: 60.0 | estado=escena3d | oleada=2 | enemigos=12 | pico=12 | vida=100 | puntos=300 | record=300 | particulas=0
+2026-12-29T17:58:29.671037Z  INFO arena_bevy::hud: FPS: 60.0 | estado=escena3d | oleada=2 | enemigos=12 | pico=12 | vida=100 | puntos=300 | record=300 | particulas=0
+2026-12-29T17:58:29.868825Z  INFO arena_bevy::arena3d: Impacto 3D: vida 80/100
+2026-12-29T17:58:30.235863Z  INFO arena_bevy::arena3d: Impacto 3D: vida 60/100
+2026-12-29T17:58:30.601490Z  INFO arena_bevy::arena3d: Impacto 3D: vida 40/100
+2026-12-29T17:58:30.683642Z  INFO arena_bevy::hud: FPS: 60.2 | estado=escena3d | oleada=2 | enemigos=12 | pico=12 | vida=40 | puntos=300 | record=300 | particulas=0
+2026-12-29T17:58:30.968680Z  INFO arena_bevy::arena3d: Impacto 3D: vida 20/100
+2026-12-29T17:58:31.335747Z  INFO arena_bevy::arena3d: Impacto 3D: vida 0/100
+2026-12-29T17:58:31.335800Z  INFO arena_bevy::arena3d: Derrota 3D: oleada 2, puntaje 300, record 300
+2026-12-29T17:58:31.683870Z  INFO arena_bevy::hud: FPS: 60.0 | estado=derrota3d | oleada=2 | enemigos=12 | pico=12 | vida=0 | puntos=300 | record=300 | particulas=0
+2026-12-29T17:58:32.684401Z  INFO arena_bevy::hud: FPS: 60.0 | estado=derrota3d | oleada=2 | enemigos=12 | pico=12 | vida=0 | puntos=300 | record=300 | particulas=0
+2026-12-29T17:58:32.935308Z  INFO arena_bevy::arena3d: Arena 3D iniciada: oleada 1 con 8 enemigos
+2026-12-29T17:58:33.687337Z  INFO arena_bevy::hud: FPS: 59.8 | estado=escena3d | oleada=1 | enemigos=4 | pico=4 | vida=100 | puntos=0 | record=300 | particulas=0
+2026-12-29T17:58:33.835083Z  INFO arena_bevy::arena3d: Oleada 1 desplegada: 8 enemigos en pantalla (activos: 8)
+2026-12-29T17:58:34.696185Z  INFO arena_bevy::hud: FPS: 60.4 | estado=menu | oleada=1 | enemigos=8 | pico=8 | vida=100 | puntos=0 | record=300 | particulas=0
+2026-12-29T17:58:34.699455Z  INFO bevy_window::system: No windows are open, exiting
+2026-12-29T17:58:34.699523Z  INFO bevy_winit::system: Closing window 83v0

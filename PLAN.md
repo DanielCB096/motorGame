@@ -61,7 +61,19 @@ Decidido con Dani el 28 dic 2026: motor en **Rust con Bevy** (Blood queda solo c
 - **FPS VSync:** 2D y 3D 60,0 FPS de media en debug y release; plataformas **60,0** de media en debug (17 muestras) y release (18 muestras); pausa y fin ~60,0.
 - **Tamaño release:** **196.838.264 B (187,72 MiB)** frente a 196.533.120 B (187,43 MiB) de T7 → **+305.144 B (+0,16 %)**; ZIP 45,89 MiB (48.115.971 B), +89.955 B (+0,19 %). Wasm compila/empaqueta con 0 avisos; `.wasm` 122,06 MiB y sitio 122,27 MiB (+0,17 %). No se repitió la prueba de navegador Wasm.
 - **Fecha:** 29-dic-2026. Evidencia, capturas, GIF, logs, manifiestos y árbol en `evidencia/tranche8/`.
-- **Estado:** pendiente de visto bueno de Dani. **No se inicia el Tranche 9.**
+- **Estado:** aprobado por Dani; dio paso al Tranche 9.
+
+## Tranche 9 · Plataformas 3D, cámara fija inclinada — implementado y medido (29-dic-2026; evidencia en `evidencia/tranche9/RESULTADOS.md`)
+- **Juego nuevo en `src/plataformas3d.rs`** (492 líneas): nivel de una pantalla visible completa con cámara fija inclinada, 6 cajas a distintas alturas/profundidades, 5 monedas y meta visible. Se entra con `4`; `WASD`/flechas mueven en el plano XZ, `Espacio` salta y `Esc/P` pausa. Caer al foso reaparece en el inicio; el récord de mejor tiempo es propio y se guarda aparte.
+- **Extracción real a módulos compartidos, sin copiar-pegar:** `mundo3d.rs` (45 líneas) reúne cámara inclinada, luces/sombras, cubo y escala usados por arena 3D y plataformas 3D; `plataformas_comun.rs` (219 líneas) reúne cuerpo AABB 3D (x, y, z), gravedad, salto, aterrizaje, monedas, meta, tiempo y formato, usado por plataformas 2D y 3D. `arena3d.rs` y `plataformas.rs` se adaptan a esos módulos sin cambiar su comportamiento. **0 líneas extraídas a `comun.rs`** (solo +2 líneas por los estados).
+- **Reuso adicional:** `config.rs` añade la sección opcional `[plataformas_3d]` (+224 líneas) con `#[serde(default)]`; `hud.rs` (+79) añade estados/HUD/fin; `record.rs` (+86) separa `RecordPlataformas3d`; `audio.rs` y `arena2d.rs` **sin cambios** (los SFX de salto/moneda/meta se reutilizan tal cual). `Cargo.toml`/`Cargo.lock` intactos.
+- **Pruebas:** **30/30** en verde (25 previas + 4 de física 3D + 1 de récord 3D); `fmt --check` y `clippy --all-targets` limpios. 5.433 líneas / 190.865 bytes en 13 archivos (+1.035 líneas y +35.149 bytes sobre T8).
+- **E2E 3D:** debug 23,4 s y release 22,5 s, **0 ERROR / 0 WARN**, código 0; dos finalizaciones 5/5 por pasada, récord final 5.322 ms (debug) / 5.318 ms (release); pausa congelada (0,0 % en HUD), botones REANUDAR/VOLVER AL MENU, caída real con reaparición, `R`, `M` y botón VOLVER AL MENU del fin. Los récords centinela de arena (777) y plataformas 2D (4321) quedaron intactos.
+- **Regresiones:** arena debug 40,3 s y release 39,1 s; plataformas 2D debug 28,1 s y release 27,5 s; **0 ERROR / 0 WARN** y código 0. Los scripts T6/T8 solo cambiaron sus comprobaciones de versión para aceptar Tranche 9; ninguna aserción funcional se relajó.
+- **FPS VSync (los 4 modos):** 2D y 3D de arena ~60,0 de media; plataformas 2D ~60,0; plataformas 3D **59,9** de media en debug (13 muestras, mín. 59,6) y **60,0** en release (16 muestras, mín. 59,8); pausa y fin ~60,0. La arena 3D release principal dio 59,9 de media (13 muestras, mín. 59,1) y 60,0 en la segunda pasada. **No se optimizó nada a ciegas**: se reportan los números medidos.
+- **Tamaño release:** **197.226.135 B (188,09 MiB)** frente a 196.838.264 B (187,72 MiB) de T8 → **+387.871 B (+0,20 %)**; ZIP 45,96 MiB (48.193.198 B), +77.227 B (+0,16 %). Wasm compila/empaqueta con 0 avisos; `.wasm` 122,23 MiB y sitio 122,45 MiB. No se repitió la prueba de navegador Wasm.
+- **Fecha:** 29-dic-2026. Evidencia, capturas, GIF, logs, manifiestos, `arbol_src.txt` y `RESULTADOS.md` en `evidencia/tranche9/`.
+- **Estado:** pendiente de visto bueno de Dani. **No se inicia el Tranche 10.**
 
 ## Riesgos a vigilar
 - Tiempos de compilación de Bevy en la PC de Dani (medir en tranche 1).

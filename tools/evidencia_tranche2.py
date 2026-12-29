@@ -64,7 +64,7 @@ KEYS = {
     "W": (0x57, False), "A": (0x41, False), "S": (0x53, False), "D": (0x44, False),
     "Space": (0x20, False), "Enter": (0x0D, False), "Esc": (0x1B, False),
     "M": (0x4D, False), "P": (0x50, False), "R": (0x52, False),
-    "3": (0x33, False),
+    "3": (0x33, False), "4": (0x34, False),
     "Left": (0x25, True), "Up": (0x26, True), "Right": (0x27, True), "Down": (0x28, True),
 }
 TITULO_RE = re.compile(r"O(\d+) E(\d+).*?(\d+) FPS")

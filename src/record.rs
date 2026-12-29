@@ -4,6 +4,7 @@ use std::fs;
 #[cfg(not(target_arch = "wasm32"))]
 use std::io;
 use std::io::Write;
+use std::ops::{Deref, DerefMut};
 use std::path::{Path, PathBuf};
 
 use crate::comun::{EstadoJuego, Pausa};
@@ -258,38 +259,19 @@ pub(crate) fn guardar_record_si_toca(
     record.escribir_pendiente();
 }
 
-/// Récord del juego de plataformas: guarda el **mejor tiempo** (en milisegundos)
-/// en su propio archivo para no pisar el récord de la arena.
-#[derive(Resource)]
-pub(crate) struct RecordPlataformas {
+/// Récord de mejor tiempo compartido por las plataformas 2D y 3D. Cada modo
+/// tiene su propio recurso y archivo para no pisarse entre sí ni a la arena.
+pub(crate) struct MejorTiempo {
     base: Record,
     pub(crate) nuevo_en_partida: bool,
+    nombre: &'static str,
 }
-impl Default for RecordPlataformas {
-    fn default() -> Self {
-        Self::cargar(ruta_record_plataformas())
-    }
-}
-pub(crate) fn ruta_record_plataformas() -> PathBuf {
-    if let Some(ruta) = std::env::var_os("ARENA_BEVY_RECORD_PLATAFORMAS_FILE")
-        && !ruta.is_empty()
-    {
-        return PathBuf::from(ruta);
-    }
-    if let Some(base) = std::env::var_os("LOCALAPPDATA").or_else(|| std::env::var_os("APPDATA"))
-        && !base.is_empty()
-    {
-        return PathBuf::from(base)
-            .join("ArenaBevy")
-            .join("record_plataformas.json");
-    }
-    PathBuf::from("arena_bevy_record_plataformas.json")
-}
-impl RecordPlataformas {
-    pub(crate) fn cargar(ruta: PathBuf) -> Self {
+impl MejorTiempo {
+    fn cargar(ruta: PathBuf, nombre: &'static str) -> Self {
         Self {
             base: Record::cargar(ruta),
             nuevo_en_partida: false,
+            nombre,
         }
     }
     pub(crate) fn mejor_tiempo_ms(&self) -> u64 {
@@ -310,17 +292,102 @@ impl RecordPlataformas {
             Ok(()) => {
                 self.base.aviso = None;
                 info!(
-                    "Record de plataformas guardado: {} ms en {}",
+                    "Record de {} guardado: {} ms en {}",
+                    self.nombre,
                     tiempo_ms,
                     self.base.ruta.display()
                 );
             }
             Err(e) => {
-                self.base.aviso = Some("No se pudo guardar el record de plataformas.".into());
-                error!("No se pudo guardar el record de plataformas: {e}");
+                self.base.aviso = Some(format!("No se pudo guardar el record de {}.", self.nombre));
+                error!("No se pudo guardar el record de {}: {e}", self.nombre);
             }
         }
         true
+    }
+}
+#[derive(Resource)]
+pub(crate) struct RecordPlataformas {
+    base: MejorTiempo,
+}
+impl Default for RecordPlataformas {
+    fn default() -> Self {
+        Self::cargar(ruta_record_plataformas())
+    }
+}
+impl Deref for RecordPlataformas {
+    type Target = MejorTiempo;
+    fn deref(&self) -> &Self::Target {
+        &self.base
+    }
+}
+impl DerefMut for RecordPlataformas {
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut self.base
+    }
+}
+pub(crate) fn ruta_record_plataformas() -> PathBuf {
+    if let Some(ruta) = std::env::var_os("ARENA_BEVY_RECORD_PLATAFORMAS_FILE")
+        && !ruta.is_empty()
+    {
+        return PathBuf::from(ruta);
+    }
+    if let Some(base) = std::env::var_os("LOCALAPPDATA").or_else(|| std::env::var_os("APPDATA"))
+        && !base.is_empty()
+    {
+        return PathBuf::from(base)
+            .join("ArenaBevy")
+            .join("record_plataformas.json");
+    }
+    PathBuf::from("arena_bevy_record_plataformas.json")
+}
+impl RecordPlataformas {
+    pub(crate) fn cargar(ruta: PathBuf) -> Self {
+        Self {
+            base: MejorTiempo::cargar(ruta, "plataformas"),
+        }
+    }
+}
+#[derive(Resource)]
+pub(crate) struct RecordPlataformas3d {
+    base: MejorTiempo,
+}
+impl Default for RecordPlataformas3d {
+    fn default() -> Self {
+        Self::cargar(ruta_record_plataformas_3d())
+    }
+}
+impl Deref for RecordPlataformas3d {
+    type Target = MejorTiempo;
+    fn deref(&self) -> &Self::Target {
+        &self.base
+    }
+}
+impl DerefMut for RecordPlataformas3d {
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut self.base
+    }
+}
+pub(crate) fn ruta_record_plataformas_3d() -> PathBuf {
+    if let Some(ruta) = std::env::var_os("ARENA_BEVY_RECORD_PLATAFORMAS_3D_FILE")
+        && !ruta.is_empty()
+    {
+        return PathBuf::from(ruta);
+    }
+    if let Some(base) = std::env::var_os("LOCALAPPDATA").or_else(|| std::env::var_os("APPDATA"))
+        && !base.is_empty()
+    {
+        return PathBuf::from(base)
+            .join("ArenaBevy")
+            .join("record_plataformas_3d.json");
+    }
+    PathBuf::from("arena_bevy_record_plataformas_3d.json")
+}
+impl RecordPlataformas3d {
+    pub(crate) fn cargar(ruta: PathBuf) -> Self {
+        Self {
+            base: MejorTiempo::cargar(ruta, "plataformas 3D"),
+        }
     }
 }
 
@@ -427,6 +494,25 @@ mod pruebas {
         let recargado = RecordPlataformas::cargar(ruta.clone());
         assert_eq!(recargado.mejor_tiempo_ms(), 2000);
         assert!(!recargado.nuevo_en_partida);
+        limpiar_guardado(&ruta);
+    }
+
+    #[test]
+    fn record_plataformas_3d_guarda_el_menor_tiempo() {
+        let ruta = ruta_prueba("plataformas_3d");
+        limpiar_guardado(&ruta);
+        let mut record = RecordPlataformas3d::cargar(ruta.clone());
+        assert_eq!(record.mejor_tiempo_ms(), 0);
+        assert!(record.registrar_tiempo(4000));
+        assert_eq!(record.mejor_tiempo_ms(), 4000);
+        assert!(record.nuevo_en_partida);
+        record.nuevo_en_partida = false;
+        assert!(!record.registrar_tiempo(4500));
+        assert!(!record.nuevo_en_partida);
+        assert!(record.registrar_tiempo(3500));
+        assert_eq!(record.mejor_tiempo_ms(), 3500);
+        let recargado = RecordPlataformas3d::cargar(ruta.clone());
+        assert_eq!(recargado.mejor_tiempo_ms(), 3500);
         limpiar_guardado(&ruta);
     }
 }

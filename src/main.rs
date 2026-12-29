@@ -1,8 +1,9 @@
-//! Arena Bevy — Tranche 8 · arena 2D/3D y mini juego de plataformas.
+//! Arena Bevy — Tranche 9 · arena 2D/3D y plataformas 2D/3D.
 //!
 //! Este archivo solo declara los módulos y registra plugins, recursos, estados y
 //! sistemas. La lógica de juego vive en `config`, `comun`, `arena2d`, `arena3d`,
-//! `hud`, `audio`, `record`, `inicio` y `plataformas`.
+//! `hud`, `audio`, `record`, `inicio`, `mundo3d`, `plataformas_comun`,
+//! `plataformas` y `plataformas3d`.
 
 mod arena2d;
 mod arena3d;
@@ -11,7 +12,10 @@ mod comun;
 mod config;
 mod hud;
 mod inicio;
+mod mundo3d;
 mod plataformas;
+mod plataformas3d;
+mod plataformas_comun;
 mod record;
 
 use bevy::prelude::*;
@@ -37,10 +41,15 @@ use crate::hud::{
 };
 use crate::inicio::{iniciar, limpiar_partida, plugin_assets};
 use crate::plataformas::{
-    ProgresoPlataformas, actualizar_tiempo_plataformas, comprobar_meta_plataformas,
-    iniciar_plataformas, mover_jugador_plataformas, recoger_monedas_plataformas,
+    comprobar_meta_plataformas, iniciar_plataformas, mover_jugador_plataformas,
+    recoger_monedas_plataformas,
 };
-use crate::record::{Record, RecordPlataformas, guardar_record_si_toca};
+use crate::plataformas_comun::{ProgresoPlataformas, actualizar_tiempo_plataformas};
+use crate::plataformas3d::{
+    comprobar_meta_plataformas3d, iniciar_plataformas3d, mover_jugador_plataformas3d,
+    recoger_monedas_plataformas3d,
+};
+use crate::record::{Record, RecordPlataformas, RecordPlataformas3d, guardar_record_si_toca};
 
 fn main() {
     App::new()
@@ -52,6 +61,7 @@ fn main() {
         .init_resource::<ConfigJuego>()
         .init_resource::<Record>()
         .init_resource::<RecordPlataformas>()
+        .init_resource::<RecordPlataformas3d>()
         .init_resource::<ProgresoPlataformas>()
         .init_resource::<SaludJugador>()
         .init_resource::<Puntaje>()
@@ -63,7 +73,7 @@ fn main() {
             DefaultPlugins
                 .set(WindowPlugin {
                     primary_window: Some(Window {
-                        title: "Arena Bevy · Tranche 8".into(),
+                        title: "Arena Bevy · Tranche 9".into(),
                         resolution: (ANCHO_VENTANA, ALTO_VENTANA).into(),
                         ..default()
                     }),
@@ -94,6 +104,10 @@ fn main() {
         .add_systems(
             OnEnter(EstadoJuego::Plataformas),
             (iniciar_plataformas, activar_camara_2d).chain(),
+        )
+        .add_systems(
+            OnEnter(EstadoJuego::Plataformas3d),
+            (iniciar_plataformas3d, activar_camara_3d).chain(),
         )
         .add_systems(Update, controlar_entrada.in_set(FaseUpdate::Entrada))
         .add_systems(
@@ -140,6 +154,19 @@ fn main() {
             )
                 .chain()
                 .run_if(in_state(EstadoJuego::Plataformas))
+                .run_if(partida_sin_pausa)
+                .in_set(FaseUpdate::Simulacion),
+        )
+        .add_systems(
+            Update,
+            (
+                actualizar_tiempo_plataformas,
+                mover_jugador_plataformas3d,
+                recoger_monedas_plataformas3d,
+                comprobar_meta_plataformas3d,
+            )
+                .chain()
+                .run_if(in_state(EstadoJuego::Plataformas3d))
                 .run_if(partida_sin_pausa)
                 .in_set(FaseUpdate::Simulacion),
         )

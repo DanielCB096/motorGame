@@ -1,0 +1,6 @@
+Comando: cargo build --offline
+Salida estandar/error:
+Compiling arena-bevy v0.1.0 (C:\proyectos\proyectos\motorGame)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 13.82s
+
+Codigo de salida: 0

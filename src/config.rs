@@ -46,6 +46,9 @@ pub(crate) struct ConfigPartida {
     // Opcional para no invalidar los TOML de los tranches 4 y 6 que no lo traen.
     #[serde(default)]
     pub(crate) plataformas: ConfigPlataformas,
+    // Opcional para no invalidar los TOML de los tranches anteriores al 9.
+    #[serde(default)]
+    pub(crate) plataformas_3d: ConfigPlataformas3d,
 }
 #[derive(Debug, Clone, PartialEq, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -120,6 +123,41 @@ pub(crate) struct ConfigRect {
 pub(crate) struct ConfigPunto {
     pub(crate) x: f32,
     pub(crate) y: f32,
+}
+#[derive(Debug, Clone, PartialEq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(crate) struct ConfigPlataformas3d {
+    pub(crate) gravedad: f32,
+    pub(crate) velocidad: f32,
+    pub(crate) velocidad_salto: f32,
+    pub(crate) ancho_jugador: f32,
+    pub(crate) alto_jugador: f32,
+    pub(crate) fondo_jugador: f32,
+    pub(crate) ancho_nivel: f32,
+    pub(crate) fondo_nivel: f32,
+    pub(crate) alto_nivel: f32,
+    pub(crate) suelo: ConfigCaja3d,
+    pub(crate) bloques: Vec<ConfigCaja3d>,
+    pub(crate) monedas: Vec<ConfigPunto3d>,
+    pub(crate) meta: ConfigCaja3d,
+    pub(crate) inicio: ConfigPunto3d,
+}
+#[derive(Debug, Clone, Copy, PartialEq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(crate) struct ConfigCaja3d {
+    pub(crate) x: f32,
+    pub(crate) y: f32,
+    pub(crate) z: f32,
+    pub(crate) ancho: f32,
+    pub(crate) alto: f32,
+    pub(crate) fondo: f32,
+}
+#[derive(Debug, Clone, Copy, PartialEq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(crate) struct ConfigPunto3d {
+    pub(crate) x: f32,
+    pub(crate) y: f32,
+    pub(crate) z: f32,
 }
 impl Default for ConfigPlataformas {
     fn default() -> Self {
@@ -209,6 +247,124 @@ impl Default for ConfigPlataformas {
         }
     }
 }
+impl Default for ConfigPlataformas3d {
+    fn default() -> Self {
+        Self {
+            gravedad: 1800.0,
+            velocidad: 320.0,
+            velocidad_salto: 620.0,
+            ancho_jugador: 34.0,
+            alto_jugador: 44.0,
+            fondo_jugador: 60.0,
+            ancho_nivel: 1280.0,
+            fondo_nivel: 720.0,
+            alto_nivel: 720.0,
+            // El foso queda a la izquierda, igual que en el nivel 2D.
+            suelo: ConfigCaja3d {
+                x: 70.0,
+                y: -340.0,
+                z: 0.0,
+                ancho: 1140.0,
+                alto: 40.0,
+                fondo: 720.0,
+            },
+            // Seis cajas a distintas alturas y profundidades. La ruta principal
+            // pasa por z=0 y todas las cajas son lo bastante anchas en Z para
+            // que esa ruta siga siendo válida.
+            bloques: vec![
+                ConfigCaja3d {
+                    x: 545.0,
+                    y: -260.0,
+                    z: -20.0,
+                    ancho: 170.0,
+                    alto: 24.0,
+                    fondo: 240.0,
+                },
+                ConfigCaja3d {
+                    x: -360.0,
+                    y: -245.0,
+                    z: -100.0,
+                    ancho: 150.0,
+                    alto: 22.0,
+                    fondo: 240.0,
+                },
+                ConfigCaja3d {
+                    x: -150.0,
+                    y: -170.0,
+                    z: -40.0,
+                    ancho: 150.0,
+                    alto: 22.0,
+                    fondo: 240.0,
+                },
+                ConfigCaja3d {
+                    x: 60.0,
+                    y: -105.0,
+                    z: 25.0,
+                    ancho: 150.0,
+                    alto: 22.0,
+                    fondo: 240.0,
+                },
+                ConfigCaja3d {
+                    x: 250.0,
+                    y: -170.0,
+                    z: -35.0,
+                    ancho: 150.0,
+                    alto: 22.0,
+                    fondo: 240.0,
+                },
+                ConfigCaja3d {
+                    x: 330.0,
+                    y: -100.0,
+                    z: 45.0,
+                    ancho: 130.0,
+                    alto: 22.0,
+                    fondo: 240.0,
+                },
+            ],
+            monedas: vec![
+                ConfigPunto3d {
+                    x: -430.0,
+                    y: -262.0,
+                    z: 0.0,
+                },
+                ConfigPunto3d {
+                    x: -360.0,
+                    y: -205.0,
+                    z: 20.0,
+                },
+                ConfigPunto3d {
+                    x: -150.0,
+                    y: -130.0,
+                    z: -20.0,
+                },
+                ConfigPunto3d {
+                    x: 60.0,
+                    y: -65.0,
+                    z: 15.0,
+                },
+                ConfigPunto3d {
+                    x: 330.0,
+                    y: -55.0,
+                    z: -15.0,
+                },
+            ],
+            meta: ConfigCaja3d {
+                x: 590.0,
+                y: -208.0,
+                z: -20.0,
+                ancho: 40.0,
+                alto: 80.0,
+                fondo: 120.0,
+            },
+            inicio: ConfigPunto3d {
+                // Fuera de la silueta del primer bloque: el jugador se ve al entrar.
+                x: -475.0,
+                y: -297.0,
+                z: 0.0,
+            },
+        }
+    }
+}
 impl Default for ConfigPartida {
     fn default() -> Self {
         Self {
@@ -252,6 +408,7 @@ impl Default for ConfigPartida {
                 particula: "sprites/particula.png".into(),
             },
             plataformas: ConfigPlataformas::default(),
+            plataformas_3d: ConfigPlataformas3d::default(),
         }
     }
 }
@@ -465,6 +622,73 @@ impl ConfigPartida {
         }
         if !p.inicio.x.is_finite() || !p.inicio.y.is_finite() {
             errores.push("plataformas.inicio debe tener una posicion finita".into());
+        }
+        let p3 = &self.plataformas_3d;
+        if !(100.0..=20_000.0).contains(&p3.gravedad) {
+            errores.push("plataformas_3d.gravedad debe estar entre 100 y 20000".into());
+        }
+        if !(10.0..=5000.0).contains(&p3.velocidad) {
+            errores.push("plataformas_3d.velocidad debe estar entre 10 y 5000".into());
+        }
+        if !(10.0..=5000.0).contains(&p3.velocidad_salto) {
+            errores.push("plataformas_3d.velocidad_salto debe estar entre 10 y 5000".into());
+        }
+        if !(1.0..=500.0).contains(&p3.ancho_jugador) {
+            errores.push("plataformas_3d.ancho_jugador debe estar entre 1 y 500".into());
+        }
+        if !(1.0..=500.0).contains(&p3.alto_jugador) {
+            errores.push("plataformas_3d.alto_jugador debe estar entre 1 y 500".into());
+        }
+        if !(1.0..=500.0).contains(&p3.fondo_jugador) {
+            errores.push("plataformas_3d.fondo_jugador debe estar entre 1 y 500".into());
+        }
+        if !(320.0..=10_000.0).contains(&p3.ancho_nivel) {
+            errores.push("plataformas_3d.ancho_nivel debe estar entre 320 y 10000".into());
+        }
+        if !(320.0..=10_000.0).contains(&p3.fondo_nivel) {
+            errores.push("plataformas_3d.fondo_nivel debe estar entre 320 y 10000".into());
+        }
+        if !(240.0..=10_000.0).contains(&p3.alto_nivel) {
+            errores.push("plataformas_3d.alto_nivel debe estar entre 240 y 10000".into());
+        }
+        let caja_valida = |c: &ConfigCaja3d| {
+            c.x.is_finite()
+                && c.y.is_finite()
+                && c.z.is_finite()
+                && c.ancho.is_finite()
+                && c.alto.is_finite()
+                && c.fondo.is_finite()
+                && c.ancho > 0.0
+                && c.alto > 0.0
+                && c.fondo > 0.0
+        };
+        if !caja_valida(&p3.suelo) {
+            errores
+                .push("plataformas_3d.suelo debe tener posicion finita y tamano positivo".into());
+        }
+        if !caja_valida(&p3.meta) {
+            errores.push("plataformas_3d.meta debe tener posicion finita y tamano positivo".into());
+        }
+        if p3.bloques.len() > 64 {
+            errores.push("plataformas_3d.bloques no puede tener mas de 64 entradas".into());
+        }
+        if p3.bloques.iter().any(|c| !caja_valida(c)) {
+            errores.push(
+                "cada bloque de plataformas_3d debe tener posicion finita y tamano positivo".into(),
+            );
+        }
+        if p3.monedas.len() > 64 {
+            errores.push("plataformas_3d.monedas no puede tener mas de 64 entradas".into());
+        }
+        if p3
+            .monedas
+            .iter()
+            .any(|m| !m.x.is_finite() || !m.y.is_finite() || !m.z.is_finite())
+        {
+            errores.push("cada moneda de plataformas_3d debe tener una posicion finita".into());
+        }
+        if !p3.inicio.x.is_finite() || !p3.inicio.y.is_finite() || !p3.inicio.z.is_finite() {
+            errores.push("plataformas_3d.inicio debe tener una posicion finita".into());
         }
         for (nombre, ruta) in [
             ("jugador", &self.sprites.jugador),

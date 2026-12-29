@@ -1,0 +1,7 @@
+﻿Comando: cargo build --release --target wasm32-unknown-unknown --offline
+Salida estandar/error:
+   Compiling arena-bevy v0.1.0 (C:\proyectos\proyectos\motorGame)
+    Finished `release` profile [optimized] target(s) in 10.48s
+
+Codigo de salida: 0
+

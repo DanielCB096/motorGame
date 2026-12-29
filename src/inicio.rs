@@ -4,7 +4,7 @@
 use bevy::prelude::*;
 
 use crate::arena2d::{EntidadJuego, SpritesJuego};
-use crate::arena3d::{CAMARA_3D_OBJETIVO, CAMARA_3D_POSICION, EntidadEscena3d};
+use crate::arena3d::EntidadEscena3d;
 use crate::audio::cargar_audio;
 use crate::comun::{
     ALTO_ARENA, ANCHO_ARENA, Azar, Camara2dJuego, Camara3dJuego, GROSOR_BORDE, MITAD_ALTO_ARENA,
@@ -12,7 +12,9 @@ use crate::comun::{
 };
 use crate::config::ConfigJuego;
 use crate::hud::crear_interfaz;
+use crate::mundo3d::transform_camara_3d;
 use crate::plataformas::EntidadPlataformas;
+use crate::plataformas3d::EntidadPlataformas3d;
 use crate::record::Record;
 
 #[cfg(target_arch = "wasm32")]
@@ -49,7 +51,7 @@ pub(crate) fn iniciar(
         },
         // Cámara cenital inclinada fija: muestra toda la arena 3D y conserva
         // la correspondencia entre pantalla, ratón y plano de juego.
-        Transform::from_translation(CAMARA_3D_POSICION).looking_at(CAMARA_3D_OBJETIVO, Vec3::Y),
+        transform_camara_3d(),
     ));
 
     // Suelo y bordes de la arena (cámara cenital fija, 1 unidad = 1 píxel lógico).
@@ -109,7 +111,7 @@ pub(crate) fn iniciar(
         config.datos.sprites.particula
     );
     info!(
-        "Arena Bevy · Tranche 8 · menu listo | record {} | archivo {}",
+        "Arena Bevy · Tranche 9 · menu listo | record {} | archivo {}",
         record.maximo,
         record.ruta.display()
     );
@@ -129,6 +131,7 @@ pub(crate) fn limpiar_partida(
             With<EntidadJuego>,
             With<EntidadEscena3d>,
             With<EntidadPlataformas>,
+            With<EntidadPlataformas3d>,
         )>,
     >,
 ) {

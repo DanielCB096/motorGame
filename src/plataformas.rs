@@ -1,7 +1,5 @@
-//! Mini juego de plataformas de un nivel: física AABB propia, monedas, meta,
-//! tiempo y récord de mejor tiempo. No reutiliza código de `arena2d`/`arena3d`;
-//! comparte con la arena los módulos de configuración, audio, HUD, récord,
-//! estados y utilidades comunes.
+//! Mini juego de plataformas 2D de un nivel. La física y la lógica de
+//! plataformas viven en `plataformas_comun` y se comparten con el nivel 3D.
 
 use std::f32::consts::FRAC_PI_4;
 
@@ -9,7 +7,12 @@ use bevy::prelude::*;
 
 use crate::audio::{RecursosAudio, reproducir_meta, reproducir_moneda, reproducir_salto};
 use crate::comun::{EstadoJuego, Pausa, ZONA_MUERTA_MANDO};
-use crate::config::{ConfigJuego, ConfigPlataformas, ConfigRect};
+use crate::config::{ConfigJuego, ConfigRect};
+use crate::plataformas_comun::{
+    CajaFisica, CuerpoFisico, ProgresoPlataformas, RADIO_MONEDA, aplicar_salto, debe_reaparecer,
+    en_meta, fijar_velocidad_horizontal, integrar_cuerpo, limitar_x, monedas_tocadas, reaparecer,
+    solidos_2d,
+};
 use crate::record::RecordPlataformas;
 
 const Z_FONDO: f32 = -8.0;
@@ -17,9 +20,6 @@ const Z_PLATAFORMA: f32 = 0.0;
 const Z_META: f32 = 1.0;
 const Z_MONEDA: f32 = 2.0;
 const Z_JUGADOR: f32 = 3.0;
-const RADIO_MONEDA: f32 = 10.0;
-const MARGEN_CAIDA: f32 = 80.0;
-
 const COLOR_FONDO: Color = Color::srgb(0.035, 0.050, 0.085);
 const COLOR_SUELO: Color = Color::srgb(0.15, 0.22, 0.34);
 const COLOR_BLOQUE: Color = Color::srgb(0.20, 0.33, 0.48);
@@ -35,140 +35,9 @@ pub(crate) struct EntidadPlataformas;
 #[derive(Component)]
 pub(crate) struct MonedaPlataforma;
 
-#[derive(Resource, Default)]
-pub(crate) struct ProgresoPlataformas {
-    pub(crate) tiempo: f32,
-    pub(crate) monedas: u32,
-    pub(crate) total_monedas: u32,
-}
-
 #[derive(Component)]
 pub(crate) struct CuerpoJugador {
-    cuerpo: CuerpoFisico,
-}
-
-#[derive(Clone, Debug, PartialEq)]
-struct CuerpoFisico {
-    posicion: Vec2,
-    velocidad: Vec2,
-    ancho: f32,
-    alto: f32,
-    en_suelo: bool,
-}
-
-#[derive(Clone, Copy, Debug, PartialEq)]
-struct Aabb {
-    min: Vec2,
-    max: Vec2,
-}
-
-impl Aabb {
-    fn desde_centro(centro: Vec2, ancho: f32, alto: f32) -> Self {
-        let mitad = Vec2::new(ancho * 0.5, alto * 0.5);
-        Self {
-            min: centro - mitad,
-            max: centro + mitad,
-        }
-    }
-
-    fn desde_rect(rect: &ConfigRect) -> Self {
-        Self::desde_centro(Vec2::new(rect.x, rect.y), rect.ancho, rect.alto)
-    }
-
-    fn intersecta(&self, otra: &Aabb) -> bool {
-        self.min.x < otra.max.x
-            && self.max.x > otra.min.x
-            && self.min.y < otra.max.y
-            && self.max.y > otra.min.y
-    }
-}
-
-fn aabb_cuerpo(cuerpo: &CuerpoFisico) -> Aabb {
-    Aabb::desde_centro(cuerpo.posicion, cuerpo.ancho, cuerpo.alto)
-}
-
-fn solidos_de(config: &ConfigPlataformas) -> Vec<Aabb> {
-    let mut solidos = Vec::with_capacity(config.bloques.len() + 1);
-    solidos.push(Aabb::desde_rect(&config.suelo));
-    solidos.extend(config.bloques.iter().map(Aabb::desde_rect));
-    solidos
-}
-
-/// Integra un paso de física en el plano XZ de pantalla (X horizontal, Y hacia
-/// arriba). Los bloques son plataformas de un solo sentido: solo se aterriza
-/// sobre su cara superior al caer; desde abajo se atraviesan.
-fn integrar_cuerpo(cuerpo: &mut CuerpoFisico, dt: f32, gravedad: f32, solidos: &[Aabb]) {
-    cuerpo.posicion.x += cuerpo.velocidad.x * dt;
-
-    let y_anterior = cuerpo.posicion.y;
-    cuerpo.velocidad.y -= gravedad * dt;
-    cuerpo.posicion.y += cuerpo.velocidad.y * dt;
-    cuerpo.en_suelo = false;
-
-    if cuerpo.velocidad.y <= 0.0 {
-        let pie_anterior = y_anterior - cuerpo.alto * 0.5;
-        let pie_nuevo = cuerpo.posicion.y - cuerpo.alto * 0.5;
-        let aabb = aabb_cuerpo(cuerpo);
-        let mut aterrizaje = f32::NEG_INFINITY;
-        for solido in solidos {
-            let solapa_x = aabb.max.x > solido.min.x && aabb.min.x < solido.max.x;
-            let techo = solido.max.y;
-            let cruza_techo = pie_anterior >= techo - 0.001 && pie_nuevo <= techo + 0.001;
-            if solapa_x && cruza_techo && techo > aterrizaje {
-                aterrizaje = techo;
-            }
-        }
-        if aterrizaje.is_finite() {
-            cuerpo.posicion.y = aterrizaje + cuerpo.alto * 0.5;
-            cuerpo.velocidad.y = 0.0;
-            cuerpo.en_suelo = true;
-        }
-    }
-}
-
-fn limitar_x(cuerpo: &mut CuerpoFisico, ancho_nivel: f32) {
-    let limite = (ancho_nivel * 0.5 - cuerpo.ancho * 0.5).max(0.0);
-    cuerpo.posicion.x = cuerpo.posicion.x.clamp(-limite, limite);
-}
-
-fn debe_reaparecer(cuerpo: &CuerpoFisico, alto_nivel: f32) -> bool {
-    cuerpo.posicion.y < -(alto_nivel * 0.5 + MARGEN_CAIDA)
-}
-
-fn reaparecer(cuerpo: &mut CuerpoFisico, inicio: Vec2) {
-    cuerpo.posicion = inicio;
-    cuerpo.velocidad = Vec2::ZERO;
-    cuerpo.en_suelo = false;
-}
-
-fn monedas_tocadas(cuerpo: &CuerpoFisico, monedas: &[Vec2]) -> Vec<usize> {
-    let cuerpo_aabb = aabb_cuerpo(cuerpo);
-    monedas
-        .iter()
-        .enumerate()
-        .filter_map(|(indice, centro)| {
-            let moneda = Aabb::desde_centro(*centro, RADIO_MONEDA * 2.0, RADIO_MONEDA * 2.0);
-            cuerpo_aabb.intersecta(&moneda).then_some(indice)
-        })
-        .collect()
-}
-
-fn en_meta(cuerpo: &CuerpoFisico, meta: &ConfigRect) -> bool {
-    aabb_cuerpo(cuerpo).intersecta(&Aabb::desde_rect(meta))
-}
-
-pub(crate) fn formatear_tiempo_ms(ms: u64) -> String {
-    let decimas = ms / 100;
-    format!(
-        "{:02}:{:02}.{}",
-        decimas / 600,
-        (decimas / 10) % 60,
-        decimas % 10
-    )
-}
-
-pub(crate) fn formatear_tiempo(segundos: f32) -> String {
-    formatear_tiempo_ms((segundos.max(0.0) * 1000.0).round() as u64)
+    pub(crate) cuerpo: CuerpoFisico,
 }
 
 fn crear_rectangulo_visual(
@@ -257,10 +126,11 @@ pub(crate) fn iniciar_plataformas(
         EntidadPlataformas,
         CuerpoJugador {
             cuerpo: CuerpoFisico {
-                posicion: Vec2::new(cfg.inicio.x, cfg.inicio.y),
-                velocidad: Vec2::ZERO,
+                posicion: Vec3::new(cfg.inicio.x, cfg.inicio.y, 0.0),
+                velocidad: Vec3::ZERO,
                 ancho: cfg.ancho_jugador,
                 alto: cfg.alto_jugador,
+                fondo: 1.0,
                 en_suelo: false,
             },
         },
@@ -277,13 +147,6 @@ pub(crate) fn iniciar_plataformas(
         cfg.meta.x,
         cfg.meta.y
     );
-}
-
-pub(crate) fn actualizar_tiempo_plataformas(
-    tiempo: Res<Time>,
-    mut progreso: ResMut<ProgresoPlataformas>,
-) {
-    progreso.tiempo += tiempo.delta_secs();
 }
 
 pub(crate) fn mover_jugador_plataformas(
@@ -318,18 +181,20 @@ pub(crate) fn mover_jugador_plataformas(
     }
 
     let cuerpo = &mut jugador.1.cuerpo;
-    cuerpo.velocidad.x = direccion.clamp(-1.0, 1.0) * cfg.velocidad;
-    if saltar && cuerpo.en_suelo {
-        cuerpo.velocidad.y = cfg.velocidad_salto;
-        cuerpo.en_suelo = false;
+    fijar_velocidad_horizontal(
+        cuerpo,
+        Vec2::new(direccion.clamp(-1.0, 1.0), 0.0),
+        cfg.velocidad,
+    );
+    if aplicar_salto(cuerpo, saltar, cfg.velocidad_salto) {
         reproducir_salto(&mut commands, &audio);
     }
 
-    let solidos = solidos_de(cfg);
+    let solidos = solidos_2d(cfg);
     integrar_cuerpo(cuerpo, dt, cfg.gravedad, &solidos);
     limitar_x(cuerpo, cfg.ancho_nivel);
     if debe_reaparecer(cuerpo, cfg.alto_nivel) {
-        reaparecer(cuerpo, Vec2::new(cfg.inicio.x, cfg.inicio.y));
+        reaparecer(cuerpo, Vec3::new(cfg.inicio.x, cfg.inicio.y, 0.0));
         info!("Plataformas: caida; reaparicion en el inicio");
     }
     let posicion = cuerpo.posicion;
@@ -345,11 +210,11 @@ pub(crate) fn recoger_monedas_plataformas(
     monedas: Query<(Entity, &Transform), With<MonedaPlataforma>>,
     audio: Res<RecursosAudio>,
 ) {
-    let lista: Vec<(Entity, Vec2)> = monedas
+    let lista: Vec<(Entity, Vec3)> = monedas
         .iter()
-        .map(|(entidad, tf)| (entidad, tf.translation.truncate()))
+        .map(|(entidad, tf)| (entidad, Vec3::new(tf.translation.x, tf.translation.y, 0.0)))
         .collect();
-    let posiciones: Vec<Vec2> = lista.iter().map(|(_, pos)| *pos).collect();
+    let posiciones: Vec<Vec3> = lista.iter().map(|(_, pos)| *pos).collect();
     let tocadas = monedas_tocadas(&jugador.cuerpo, &posiciones);
     for indice in &tocadas {
         let Some((entidad, _)) = lista.get(*indice) else {
@@ -376,7 +241,8 @@ pub(crate) fn comprobar_meta_plataformas(
     mut siguiente: ResMut<NextState<EstadoJuego>>,
     audio: Res<RecursosAudio>,
 ) {
-    if !en_meta(&jugador.cuerpo, &config.datos.plataformas.meta) {
+    let meta = CajaFisica::desde_rect_2d(&config.datos.plataformas.meta);
+    if !en_meta(&jugador.cuerpo, &meta) {
         return;
     }
     let tiempo_ms = ((progreso.tiempo * 1000.0).round() as u64).max(1);
@@ -392,20 +258,22 @@ pub(crate) fn comprobar_meta_plataformas(
 #[cfg(test)]
 mod pruebas {
     use super::*;
-    use crate::config::ConfigPartida;
+    use crate::config::{ConfigPartida, ConfigPlataformas};
+    use crate::plataformas_comun::{formatear_tiempo, formatear_tiempo_ms};
 
-    fn cuerpo(ancho: f32, alto: f32, posicion: Vec2) -> CuerpoFisico {
+    fn cuerpo(ancho: f32, alto: f32, posicion: Vec3) -> CuerpoFisico {
         CuerpoFisico {
             posicion,
-            velocidad: Vec2::ZERO,
+            velocidad: Vec3::ZERO,
             ancho,
             alto,
+            fondo: 1.0,
             en_suelo: false,
         }
     }
 
     fn simular(cuerpo: &mut CuerpoFisico, cfg: &ConfigPlataformas, segundos: f32, dt: f32) -> f32 {
-        let solidos = solidos_de(cfg);
+        let solidos = solidos_2d(cfg);
         let pasos = (segundos / dt).round() as usize;
         let mut pico = cuerpo.posicion.y;
         for _ in 0..pasos {
@@ -421,7 +289,7 @@ mod pruebas {
         let mut c = cuerpo(
             cfg.ancho_jugador,
             cfg.alto_jugador,
-            Vec2::new(-430.0, -250.0),
+            Vec3::new(-430.0, -250.0, 0.0),
         );
         simular(&mut c, &cfg, 2.0, 1.0 / 120.0);
         let reposo = cfg.suelo.y + cfg.suelo.alto * 0.5 + cfg.alto_jugador * 0.5;
@@ -438,7 +306,7 @@ mod pruebas {
             cfg.ancho_jugador,
             cfg.alto_jugador,
             // Fuera del ancho del primer bloque, para volver al suelo.
-            Vec2::new(-470.0, reposo),
+            Vec3::new(-470.0, reposo, 0.0),
         );
         c.en_suelo = true;
         c.velocidad.y = cfg.velocidad_salto;
@@ -455,7 +323,7 @@ mod pruebas {
         let mut c = cuerpo(
             cfg.ancho_jugador,
             cfg.alto_jugador,
-            Vec2::new(bloque.x, bloque.y + 180.0),
+            Vec3::new(bloque.x, bloque.y + 180.0, 0.0),
         );
         simular(&mut c, &cfg, 2.0, 1.0 / 120.0);
         let reposo = bloque.y + bloque.alto * 0.5 + cfg.alto_jugador * 0.5;
@@ -467,19 +335,23 @@ mod pruebas {
     #[test]
     fn monedas_tocadas_detecta_el_solapamiento() {
         let cfg = ConfigPartida::default().plataformas;
-        let monedas: Vec<Vec2> = cfg.monedas.iter().map(|m| Vec2::new(m.x, m.y)).collect();
+        let monedas: Vec<Vec3> = cfg
+            .monedas
+            .iter()
+            .map(|m| Vec3::new(m.x, m.y, 0.0))
+            .collect();
         let bloque = cfg.bloques[1];
         let reposo = bloque.y + bloque.alto * 0.5 + cfg.alto_jugador * 0.5;
         let sobre_bloque = cuerpo(
             cfg.ancho_jugador,
             cfg.alto_jugador,
-            Vec2::new(bloque.x, reposo),
+            Vec3::new(bloque.x, reposo, 0.0),
         );
         assert!(monedas_tocadas(&sobre_bloque, &monedas).contains(&1));
         let inicio = cuerpo(
             cfg.ancho_jugador,
             cfg.alto_jugador,
-            Vec2::new(cfg.inicio.x, cfg.inicio.y),
+            Vec3::new(cfg.inicio.x, cfg.inicio.y, 0.0),
         );
         assert!(monedas_tocadas(&inicio, &monedas).is_empty());
     }
@@ -490,15 +362,16 @@ mod pruebas {
         let en_objetivo = cuerpo(
             cfg.ancho_jugador,
             cfg.alto_jugador,
-            Vec2::new(cfg.meta.x, cfg.meta.y),
+            Vec3::new(cfg.meta.x, cfg.meta.y, 0.0),
         );
-        assert!(en_meta(&en_objetivo, &cfg.meta));
+        let meta = CajaFisica::desde_rect_2d(&cfg.meta);
+        assert!(en_meta(&en_objetivo, &meta));
         let inicio = cuerpo(
             cfg.ancho_jugador,
             cfg.alto_jugador,
-            Vec2::new(cfg.inicio.x, cfg.inicio.y),
+            Vec3::new(cfg.inicio.x, cfg.inicio.y, 0.0),
         );
-        assert!(!en_meta(&inicio, &cfg.meta));
+        assert!(!en_meta(&inicio, &meta));
     }
 
     #[test]
@@ -507,14 +380,22 @@ mod pruebas {
         let mut c = cuerpo(
             cfg.ancho_jugador,
             cfg.alto_jugador,
-            Vec2::new(0.0, -(cfg.alto_nivel * 0.5 + MARGEN_CAIDA + 1.0)),
+            Vec3::new(
+                0.0,
+                -(cfg.alto_nivel * 0.5 + crate::plataformas_comun::MARGEN_CAIDA + 1.0),
+                0.0,
+            ),
         );
         assert!(debe_reaparecer(&c, cfg.alto_nivel));
-        reaparecer(&mut c, Vec2::new(cfg.inicio.x, cfg.inicio.y));
-        assert_eq!(c.posicion, Vec2::new(cfg.inicio.x, cfg.inicio.y));
-        assert_eq!(c.velocidad, Vec2::ZERO);
+        reaparecer(&mut c, Vec3::new(cfg.inicio.x, cfg.inicio.y, 0.0));
+        assert_eq!(c.posicion, Vec3::new(cfg.inicio.x, cfg.inicio.y, 0.0));
+        assert_eq!(c.velocidad, Vec3::ZERO);
         assert!(!c.en_suelo);
-        let encima = cuerpo(cfg.ancho_jugador, cfg.alto_jugador, Vec2::new(0.0, 0.0));
+        let encima = cuerpo(
+            cfg.ancho_jugador,
+            cfg.alto_jugador,
+            Vec3::new(0.0, 0.0, 0.0),
+        );
         assert!(!debe_reaparecer(&encima, cfg.alto_nivel));
     }
 

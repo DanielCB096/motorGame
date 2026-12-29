@@ -1,0 +1,535 @@
+{
+  "exe": "C:\\proyectos\\proyectos\\motorGame\\target\\debug\\arena-bevy.exe",
+  "exe_sha256": "85c030c8fb3a2ed0e17d603f67ea77e9ce44ba9f3d2506fa96d3a449bf9f4a68",
+  "usa_cargo_manifest_dir": true,
+  "cwd": "C:\\proyectos\\proyectos\\motorGame",
+  "entrada": "mensajes Win32 dirigidos a la ventana; teclado, ratón y botones UI",
+  "captura": "PrintWindow (PW_RENDERFULLCONTENT) sobre el área cliente",
+  "config_3d_prueba": "C:\\proyectos\\proyectos\\motorGame\\evidencia\\tranche6\\config_3d_prueba.toml",
+  "run1_default": {
+    "menu_inicial": {
+      "record_en_titulo": 0,
+      "titulo": "Arena Bevy · Tranche 9 · MENU · RECORD 0 · 28 FPS"
+    },
+    "titulo_2d_combate": "Arena Bevy · Tranche 9 · O1 E9 · 60 FPS",
+    "pausa_2d_congela": true,
+    "menu_tras_2d": "Arena Bevy · Tranche 9 · MENU · RECORD 110 · 60 FPS",
+    "record_tras_2d": {
+      "version": 1,
+      "record": 110
+    },
+    "titulo_3d_inicio": "Arena Bevy · Tranche 9 · 3D O1 E0 · 60 FPS",
+    "titulo_3d_raton": "Arena Bevy · Tranche 9 · 3D O1 E20 · 60 FPS",
+    "titulo_3d_combate": "Arena Bevy · Tranche 9 · 3D O1 E2 · 60 FPS",
+    "diferencia_pixeles_3d_pct": 1.09,
+    "gif_arena3d": true,
+    "gif_fotogramas": 8,
+    "pausa_3d_congela": true,
+    "reanudar_3d_con_p": true,
+    "menu_tras_3d": "Arena Bevy · Tranche 9 · MENU · RECORD 180 · 60 FPS",
+    "boton_pausa_3d_ok": true,
+    "record_tras_3d": {
+      "version": 1,
+      "record": 180
+    },
+    "clic_boton_arena3d": {
+      "x": 640,
+      "y": 430,
+      "cliente": [
+        1280,
+        720
+      ]
+    },
+    "titulo_3d_por_boton": "Arena Bevy · Tranche 9 · 3D O1 E0 · 60 FPS",
+    "boton_arena3d_ok": true,
+    "menu_final": "Arena Bevy · Tranche 9 · MENU · RECORD 180 · 60 FPS",
+    "cierre_forzado": false,
+    "codigo_salida": 0
+  },
+  "run2_config3d": {
+    "titulo_3d_inicio": "Arena Bevy · Tranche 9 · 3D O1 E0 · 29 FPS",
+    "titulo_oleada2": "Arena Bevy · Tranche 9 · 3D O2 E0 · 60 FPS",
+    "titulo_derrota_3d": "Arena Bevy · Tranche 9 · DERROTA 3D · 300 pts · RECORD 300 · NUEVO RECORD",
+    "nuevo_record_3d": true,
+    "record_tras_derrota": {
+      "version": 1,
+      "record": 300
+    },
+    "titulo_reintento_3d": "Arena Bevy · Tranche 9 · 3D O1 E0 · 60 FPS",
+    "menu_final": "Arena Bevy · Tranche 9 · MENU · RECORD 300 · 60 FPS",
+    "cierre_forzado": false,
+    "codigo_salida": 0
+  },
+  "registros_run1": [
+    {
+      "fps": 27.7,
+      "estado": "menu",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "menu",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 60.1,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 20,
+      "pico": 20,
+      "vida": 100,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 59.9,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 16,
+      "pico": 20,
+      "vida": 100,
+      "puntos": 40,
+      "record": 40,
+      "particulas": 14
+    },
+    {
+      "fps": 60.0,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 12,
+      "pico": 20,
+      "vida": 100,
+      "puntos": 80,
+      "record": 80,
+      "particulas": 14
+    },
+    {
+      "fps": 60.0,
+      "estado": "jugando",
+      "oleada": 1,
+      "enemigos": 9,
+      "pico": 20,
+      "vida": 100,
+      "puntos": 110,
+      "record": 110,
+      "particulas": 7
+    },
+    {
+      "fps": 59.9,
+      "estado": "pausa",
+      "oleada": 1,
+      "enemigos": 9,
+      "pico": 20,
+      "vida": 100,
+      "puntos": 110,
+      "record": 110,
+      "particulas": 0
+    },
+    {
+      "fps": 60.1,
+      "estado": "menu",
+      "oleada": 1,
+      "enemigos": 9,
+      "pico": 20,
+      "vida": 100,
+      "puntos": 110,
+      "record": 110,
+      "particulas": 0
+    },
+    {
+      "fps": 59.6,
+      "estado": "escena3d",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 110,
+      "particulas": 0
+    },
+    {
+      "fps": 60.2,
+      "estado": "escena3d",
+      "oleada": 1,
+      "enemigos": 5,
+      "pico": 5,
+      "vida": 100,
+      "puntos": 0,
+      "record": 110,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "escena3d",
+      "oleada": 1,
+      "enemigos": 20,
+      "pico": 20,
+      "vida": 100,
+      "puntos": 0,
+      "record": 110,
+      "particulas": 0
+    },
+    {
+      "fps": 59.8,
+      "estado": "escena3d",
+      "oleada": 1,
+      "enemigos": 20,
+      "pico": 20,
+      "vida": 100,
+      "puntos": 0,
+      "record": 110,
+      "particulas": 0
+    },
+    {
+      "fps": 60.2,
+      "estado": "escena3d",
+      "oleada": 1,
+      "enemigos": 20,
+      "pico": 20,
+      "vida": 100,
+      "puntos": 0,
+      "record": 110,
+      "particulas": 0
+    },
+    {
+      "fps": 59.8,
+      "estado": "escena3d",
+      "oleada": 1,
+      "enemigos": 20,
+      "pico": 20,
+      "vida": 90,
+      "puntos": 0,
+      "record": 110,
+      "particulas": 0
+    },
+    {
+      "fps": 60.1,
+      "estado": "escena3d",
+      "oleada": 1,
+      "enemigos": 16,
+      "pico": 20,
+      "vida": 80,
+      "puntos": 40,
+      "record": 110,
+      "particulas": 28
+    },
+    {
+      "fps": 59.7,
+      "estado": "escena3d",
+      "oleada": 1,
+      "enemigos": 8,
+      "pico": 20,
+      "vida": 80,
+      "puntos": 120,
+      "record": 120,
+      "particulas": 28
+    },
+    {
+      "fps": 60.5,
+      "estado": "escena3d",
+      "oleada": 1,
+      "enemigos": 3,
+      "pico": 20,
+      "vida": 80,
+      "puntos": 170,
+      "record": 170,
+      "particulas": 14
+    },
+    {
+      "fps": 59.8,
+      "estado": "escena3d",
+      "oleada": 1,
+      "enemigos": 2,
+      "pico": 20,
+      "vida": 80,
+      "puntos": 180,
+      "record": 180,
+      "particulas": 0
+    },
+    {
+      "fps": 60.1,
+      "estado": "pausa3d",
+      "oleada": 1,
+      "enemigos": 2,
+      "pico": 20,
+      "vida": 80,
+      "puntos": 180,
+      "record": 180,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "escena3d",
+      "oleada": 1,
+      "enemigos": 2,
+      "pico": 20,
+      "vida": 80,
+      "puntos": 180,
+      "record": 180,
+      "particulas": 0
+    },
+    {
+      "fps": 60.3,
+      "estado": "menu",
+      "oleada": 1,
+      "enemigos": 2,
+      "pico": 20,
+      "vida": 80,
+      "puntos": 180,
+      "record": 180,
+      "particulas": 0
+    },
+    {
+      "fps": 59.7,
+      "estado": "escena3d",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 180,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "escena3d",
+      "oleada": 1,
+      "enemigos": 6,
+      "pico": 6,
+      "vida": 100,
+      "puntos": 0,
+      "record": 180,
+      "particulas": 0
+    }
+  ],
+  "registros_run2": [
+    {
+      "fps": 28.5,
+      "estado": "menu",
+      "oleada": 1,
+      "enemigos": 0,
+      "pico": 0,
+      "vida": 100,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 59.7,
+      "estado": "escena3d",
+      "oleada": 1,
+      "enemigos": 8,
+      "pico": 8,
+      "vida": 100,
+      "puntos": 0,
+      "record": 0,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "escena3d",
+      "oleada": 1,
+      "enemigos": 5,
+      "pico": 8,
+      "vida": 100,
+      "puntos": 75,
+      "record": 75,
+      "particulas": 7
+    },
+    {
+      "fps": 60.0,
+      "estado": "escena3d",
+      "oleada": 1,
+      "enemigos": 2,
+      "pico": 8,
+      "vida": 100,
+      "puntos": 150,
+      "record": 150,
+      "particulas": 14
+    },
+    {
+      "fps": 60.0,
+      "estado": "escena3d",
+      "oleada": 2,
+      "enemigos": 0,
+      "pico": 8,
+      "vida": 100,
+      "puntos": 300,
+      "record": 300,
+      "particulas": 7
+    },
+    {
+      "fps": 59.9,
+      "estado": "escena3d",
+      "oleada": 2,
+      "enemigos": 12,
+      "pico": 12,
+      "vida": 100,
+      "puntos": 300,
+      "record": 300,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "escena3d",
+      "oleada": 2,
+      "enemigos": 12,
+      "pico": 12,
+      "vida": 100,
+      "puntos": 300,
+      "record": 300,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "escena3d",
+      "oleada": 2,
+      "enemigos": 12,
+      "pico": 12,
+      "vida": 100,
+      "puntos": 300,
+      "record": 300,
+      "particulas": 0
+    },
+    {
+      "fps": 60.2,
+      "estado": "escena3d",
+      "oleada": 2,
+      "enemigos": 12,
+      "pico": 12,
+      "vida": 40,
+      "puntos": 300,
+      "record": 300,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "derrota3d",
+      "oleada": 2,
+      "enemigos": 12,
+      "pico": 12,
+      "vida": 0,
+      "puntos": 300,
+      "record": 300,
+      "particulas": 0
+    },
+    {
+      "fps": 60.0,
+      "estado": "derrota3d",
+      "oleada": 2,
+      "enemigos": 12,
+      "pico": 12,
+      "vida": 0,
+      "puntos": 300,
+      "record": 300,
+      "particulas": 0
+    },
+    {
+      "fps": 59.8,
+      "estado": "escena3d",
+      "oleada": 1,
+      "enemigos": 4,
+      "pico": 4,
+      "vida": 100,
+      "puntos": 0,
+      "record": 300,
+      "particulas": 0
+    },
+    {
+      "fps": 60.4,
+      "estado": "menu",
+      "oleada": 1,
+      "enemigos": 8,
+      "pico": 8,
+      "vida": 100,
+      "puntos": 0,
+      "record": 300,
+      "particulas": 0
+    }
+  ],
+  "fps_run1": {
+    "menu": {
+      "muestras": 4,
+      "min": 27.7,
+      "max": 60.3,
+      "media": 52.0
+    },
+    "jugando": {
+      "muestras": 5,
+      "min": 59.9,
+      "max": 60.1,
+      "media": 60.0
+    },
+    "pausa": {
+      "muestras": 1,
+      "min": 59.9,
+      "max": 59.9,
+      "media": 59.9
+    },
+    "escena3d": {
+      "muestras": 13,
+      "min": 59.6,
+      "max": 60.5,
+      "media": 60.0
+    },
+    "pausa3d": {
+      "muestras": 1,
+      "min": 60.1,
+      "max": 60.1,
+      "media": 60.1
+    }
+  },
+  "fps_run2": {
+    "escena3d": {
+      "muestras": 9,
+      "min": 59.7,
+      "max": 60.2,
+      "media": 60.0
+    },
+    "pausa3d": null,
+    "menu": {
+      "muestras": 2,
+      "min": 28.5,
+      "max": 60.4,
+      "media": 44.5
+    }
+  },
+  "maximos_run1": {
+    "puntos_jugando": 110,
+    "particulas_jugando": 14,
+    "puntos_escena3d": 180,
+    "particulas_escena3d": 28,
+    "vida_min_escena3d": 80
+  },
+  "maximos_run2": {
+    "puntos_escena3d": 300,
+    "vida_min_escena3d": 40
+  },
+  "errores_log": [],
+  "avisos_log": [],
+  "duracion_total_s": 40.3
+}

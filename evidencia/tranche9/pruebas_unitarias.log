@@ -1,0 +1,43 @@
+﻿Comando: cargo test --offline
+Salida estandar/error:
+   Compiling arena-bevy v0.1.0 (C:\proyectos\proyectos\motorGame)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 12.50s
+     Running unittests src\main.rs (target\debug\build\arena-bevy/b1356f571148017c\out\arena_bevy-b1356f571148017c.exe)
+
+running 30 tests
+test arena2d::pruebas::perimetro_queda_dentro_de_la_arena ... ok
+test arena2d::pruebas::segmento_detecta_impacto_en_el_recorrido ... ok
+test arena3d::pruebas::arena_3d_conserva_la_escala_y_los_limites_de_la_arena_2d ... ok
+test comun::pruebas::azar_es_determinista_y_queda_en_rango ... ok
+test config::pruebas::config_extrapola_oleadas_mas_alla_de_la_lista ... ok
+test plataformas3d::pruebas::meta_3d_se_detecta_solo_al_llegar ... ok
+test config::pruebas::oleada_7_tiene_al_menos_100_enemigos ... ok
+test plataformas3d::pruebas::caida_fuera_del_nivel_3d_reaparece_en_el_inicio ... ok
+test arena3d::pruebas::rotacion_nave_3d_apunta_en_la_direccion_de_movimiento ... ok
+test plataformas3d::pruebas::aterriza_sobre_una_caja_3d_y_no_en_el_suelo ... ok
+test plataformas3d::pruebas::moneda_3d_se_detecta_con_solapamiento ... ok
+test plataformas::pruebas::aterriza_sobre_un_bloque_y_no_en_el_suelo ... ok
+test plataformas::pruebas::formato_de_tiempo ... ok
+test plataformas::pruebas::gravedad_y_aterrizaje_en_el_suelo ... ok
+test plataformas::pruebas::meta_se_detecta_solo_al_llegar ... ok
+test plataformas::pruebas::caida_fuera_del_nivel_reaparece_en_el_inicio ... ok
+test audio::pruebas::recursos_de_audio_existen ... ok
+test config::pruebas::config_inexistente_usa_defaults_con_aviso ... ok
+test config::pruebas::sprites_por_defecto_existen ... ok
+test plataformas::pruebas::monedas_tocadas_detecta_el_solapamiento ... ok
+test plataformas::pruebas::salto_sube_y_vuelve_a_aterrizar ... ok
+test record::pruebas::record_empieza_en_cero_si_no_hay_archivo ... ok
+test config::pruebas::config_rechaza_valores_invalidos ... ok
+test config::pruebas::config_archivo_real_coincide_con_los_valores_por_defecto ... ok
+test config::pruebas::config_invalida_cae_a_defaults_con_aviso ... ok
+test record::pruebas::record_rechaza_version_mas_nueva_sin_sobrescribir ... ok
+test record::pruebas::record_plataformas_guarda_el_menor_tiempo ... ok
+test record::pruebas::record_plataformas_3d_guarda_el_menor_tiempo ... ok
+test record::pruebas::record_roundtrip_y_respaldo_del_anterior ... ok
+test record::pruebas::record_recupera_respaldo_si_el_principal_esta_corrupto ... ok
+
+test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+Codigo de salida: 0
+

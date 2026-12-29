@@ -1,0 +1,48 @@
+ANTES (commit e924bd5, Tranche 8):
+  src/arena2d.rs               567 lineas    20153 bytes
+  src/arena3d.rs               747 lineas    26666 bytes
+  src/audio.rs                  85 lineas     2791 bytes
+  src/comun.rs                 252 lineas     7436 bytes
+  src/config.rs                697 lineas    26733 bytes
+  src/hud.rs                   793 lineas    28898 bytes
+  src/inicio.rs                138 lineas     4520 bytes
+  src/main.rs                  160 lineas     5525 bytes
+  src/plataformas.rs           527 lineas    17580 bytes
+  src/record.rs                432 lineas    15414 bytes
+  TOTAL 4398 lineas, 155716 bytes en 10 archivos
+
+DESPUES (Tranche 9):
+  src/arena2d.rs               567 lineas    20153 bytes
+  src/arena3d.rs               724 lineas    25881 bytes
+  src/audio.rs                  85 lineas     2791 bytes
+  src/comun.rs                 254 lineas     7494 bytes
+  src/config.rs                921 lineas    34632 bytes
+  src/hud.rs                   872 lineas    32279 bytes
+  src/inicio.rs                141 lineas     4541 bytes
+  src/main.rs                  187 lineas     6467 bytes
+  src/mundo3d.rs                45 lineas     1630 bytes
+  src/plataformas.rs           408 lineas    13977 bytes
+  src/plataformas3d.rs         492 lineas    16288 bytes
+  src/plataformas_comun.rs     219 lineas     6741 bytes
+  src/record.rs                518 lineas    17991 bytes
+  TOTAL 5433 lineas, 190865 bytes en 13 archivos
+
+DELTA (T9 - T8):
+  src/arena2d.rs                +0 lineas       +0 bytes
+  src/arena3d.rs               -23 lineas     -785 bytes
+  src/audio.rs                  +0 lineas       +0 bytes
+  src/comun.rs                  +2 lineas      +58 bytes
+  src/config.rs               +224 lineas    +7899 bytes
+  src/hud.rs                   +79 lineas    +3381 bytes
+  src/inicio.rs                 +3 lineas      +21 bytes
+  src/main.rs                  +27 lineas     +942 bytes
+  src/mundo3d.rs               +45 lineas    +1630 bytes
+  src/plataformas.rs          -119 lineas    -3603 bytes
+  src/plataformas3d.rs        +492 lineas   +16288 bytes
+  src/plataformas_comun.rs    +219 lineas    +6741 bytes
+  src/record.rs                +86 lineas    +2577 bytes
+  TOTAL +1035 lineas, +35149 bytes
+
+COMPARTIDO NUEVO: mundo3d.rs = 45 lineas / 1630 bytes; plataformas_comun.rs = 219 lineas / 6741 bytes.
+Extraidas a src/comun.rs: 0. comun.rs solo suma los estados Plataformas3d y FinPlataformas3d (+2 lineas) y actualiza un comentario.
+No se anadio audio.rs; arena2d.rs y audio.rs conservan sus lineas de T8.

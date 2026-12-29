@@ -77,3 +77,41 @@ monedas = [
 
 meta = { x = 590.0, y = -208.0, ancho = 40.0, alto = 80.0 }
 inicio = { x = -430.0, y = -297.0 }
+
+# Plataformas 3D (Tranche 9). Coordenadas lógicas: x horizontal, y altura,
+# z profundidad. La cámara fija inclinada de la arena 3D enfoca todo el nivel.
+# La sección es opcional: si un TOML antiguo no la trae, se usan estos valores.
+[plataformas_3d]
+gravedad = 1800.0
+velocidad = 320.0
+velocidad_salto = 620.0
+ancho_jugador = 34.0
+alto_jugador = 44.0
+fondo_jugador = 60.0
+ancho_nivel = 1280.0
+fondo_nivel = 720.0
+alto_nivel = 720.0
+
+# Cajas: centro x/y/z y tamaño (ancho en X, alto en Y, fondo en Z).
+suelo = { x = 70.0, y = -340.0, z = 0.0, ancho = 1140.0, alto = 40.0, fondo = 720.0 }
+
+# Seis plataformas-caja: meta a la derecha y cinco islas con monedas.
+bloques = [
+    { x = 545.0, y = -260.0, z = -20.0, ancho = 170.0, alto = 24.0, fondo = 240.0 },
+    { x = -360.0, y = -245.0, z = -100.0, ancho = 150.0, alto = 22.0, fondo = 240.0 },
+    { x = -150.0, y = -170.0, z = -40.0, ancho = 150.0, alto = 22.0, fondo = 240.0 },
+    { x = 60.0, y = -105.0, z = 25.0, ancho = 150.0, alto = 22.0, fondo = 240.0 },
+    { x = 250.0, y = -170.0, z = -35.0, ancho = 150.0, alto = 22.0, fondo = 240.0 },
+    { x = 330.0, y = -100.0, z = 45.0, ancho = 130.0, alto = 22.0, fondo = 240.0 },
+]
+
+monedas = [
+    { x = -430.0, y = -262.0, z = 0.0 },
+    { x = -360.0, y = -205.0, z = 20.0 },
+    { x = -150.0, y = -130.0, z = -20.0 },
+    { x = 60.0, y = -65.0, z = 15.0 },
+    { x = 330.0, y = -55.0, z = -15.0 },
+]
+
+meta = { x = 590.0, y = -208.0, z = -20.0, ancho = 40.0, alto = 80.0, fondo = 120.0 }
+inicio = { x = -475.0, y = -297.0, z = 0.0 }

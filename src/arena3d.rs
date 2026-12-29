@@ -9,22 +9,18 @@ use crate::arena2d::{distancia_segmento_a_punto, posicion_en_perimetro};
 use crate::audio::{RecursosAudio, VOLUMEN_DISPARO, VOLUMEN_IMPACTO};
 use crate::comun::{
     Aparicion, Azar, CadenciaDisparo, Camara3dJuego, DISTANCIA_APARICION_MINIMA, Enemigo,
-    EstadoJuego, Jugador, MITAD_ALTO_ARENA, MITAD_ANCHO_ARENA, Oleada, Particula, Pausa, Proyectil,
-    Puntaje, Puntero, SaludJugador, ZONA_MUERTA_MANDO,
+    EstadoJuego, Jugador, Oleada, Particula, Pausa, Proyectil, Puntaje, Puntero, SaludJugador,
+    ZONA_MUERTA_MANDO,
 };
 use crate::config::ConfigJuego;
+use crate::mundo3d::{ESCALA_3D, MITAD_ALTO_3D, MITAD_ANCHO_3D, agregar_iluminacion, crear_cubo};
 use crate::record::Record;
 
-pub(crate) const ESCALA_3D: f32 = 1.0 / 30.0;
-pub(crate) const MITAD_ANCHO_3D: f32 = MITAD_ANCHO_ARENA * ESCALA_3D;
-pub(crate) const MITAD_ALTO_3D: f32 = MITAD_ALTO_ARENA * ESCALA_3D;
 pub(crate) const ALTURA_NAVE_3D: f32 = 0.35;
 pub(crate) const ALTURA_ENEMIGO_3D: f32 = 0.42;
 pub(crate) const ALTURA_PROYECTIL_3D: f32 = 0.62;
 pub(crate) const ALTURA_PARTICULA_3D: f32 = 0.5;
-pub(crate) const CAMARA_3D_POSICION: Vec3 = Vec3::new(0.0, 30.0, 28.0);
-pub(crate) const CAMARA_3D_OBJETIVO: Vec3 = Vec3::new(0.0, 0.0, -0.4);
-#[derive(Component)]
+#[derive(Component, Clone, Copy)]
 pub(crate) struct EntidadEscena3d;
 #[derive(Component)]
 pub(crate) struct Nave3D;
@@ -66,7 +62,7 @@ pub(crate) fn iniciar_arena_3d(
     pausa.activa = false;
     record.nuevo_en_partida = false;
 
-    let cubo = meshes.add(Cuboid::new(1.0, 1.0, 1.0));
+    let cubo = crear_cubo(&mut meshes);
     let esfera_proyectil = meshes.add(Sphere::new(0.17));
     let esfera_particula = meshes.add(Sphere::new(0.085));
     let oro = materiales.add(StandardMaterial {
@@ -225,26 +221,7 @@ pub(crate) fn iniciar_arena_3d(
             Transform::from_xyz(x, 0.9, z).with_scale(Vec3::new(0.34, 1.8, 0.34)),
         ));
     }
-    commands.spawn((
-        EntidadEscena3d,
-        DirectionalLight {
-            illuminance: 12_000.0,
-            shadow_maps_enabled: true,
-            ..default()
-        },
-        Transform::from_xyz(6.0, 18.0, 8.0).looking_at(Vec3::ZERO, Vec3::Y),
-    ));
-    commands.spawn((
-        EntidadEscena3d,
-        PointLight {
-            color: Color::srgb(0.35, 0.72, 1.0),
-            intensity: 1_800_000.0,
-            range: 40.0,
-            shadow_maps_enabled: false,
-            ..default()
-        },
-        Transform::from_xyz(-8.0, 7.0, -8.0),
-    ));
+    agregar_iluminacion(&mut commands, EntidadEscena3d);
     info!(
         "Arena 3D iniciada: oleada {} con {} enemigos",
         oleada.numero, oleada.total

@@ -1,7 +1,7 @@
 # Continuar el proyecto en otro equipo (Windows)
 
 Guía paso a paso para ponerse a trabajar en `motorGame` desde otro PC con Windows.
-Estado actual: **tranches 1, 2, 3, 4, 5, 6, 7 y 8 terminados y medidos**. El tranche 8 añadió el mini juego de plataformas reutilizando los módulos, sin cambiar el comportamiento de la arena; está pendiente del visto bueno de Dani y no hay tranche 9 definido.
+Estado actual: **tranches 1, 2, 3, 4, 5, 6, 7, 8 y 9 terminados y medidos**. El tranche 9 añadió las plataformas 3D reutilizando la física compartida y el esquema visual de la arena 3D; está pendiente del visto bueno de Dani y no hay tranche 10 definido.
 
 Repositorio: <https://github.com/DanielCB096/motorGame>
 
@@ -11,7 +11,7 @@ Repositorio: <https://github.com/DanielCB096/motorGame>
 - Git
 - **Rust ≥ 1.97.1** (probado con **1.101.0**; Bevy 0.20.1 pide MSRV 1.97.1)
 - **Visual Studio Build Tools** con la carga de trabajo **«Desarrollo para escritorio con C++»** (MSVC + Windows SDK). En la PC de referencia: VS Build Tools 2026 (MSVC 14.51) y Windows SDK 10.0.26100.0.
-- Varios GB de disco libre (el `target/` con Bevy ocupa bastante; el ejecutable debug GNU del T7 pesó ~1,97 GiB y el release T8 187,72 MiB)
+- Varios GB de disco libre (el `target/` con Bevy ocupa bastante; el ejecutable debug GNU del T7 pesó ~1,97 GiB y el release T9 188,09 MiB)
 - Python 3 + Pillow para reproducir la evidencia E2E de escritorio
 - Para la **prueba Wasm** (opcional): target `wasm32-unknown-unknown`, CLI `wasm-bindgen` **0.2.131** y Python `websockets`; para el build release no se necesita nada extra
 
@@ -98,7 +98,7 @@ cargo run
 ```
 
 - La **primera vez** descarga ~576 crates (~80 s de `cargo fetch`) y compila Bevy en frío: **10 min 35 s** medidos en la PC de referencia (i5-13420H, 8 GB RAM, Intel UHD, 12 hilos).
-- Después, un cambio pequeño en `src/main.rs` tardó **2 min 15 s** en la PC de Dani (casi todo es el enlazado de MSVC del binario debug). En el PC de evidencia (Ryzen 7 5700X, Rust GNU) los builds incrementales del T8 fueron debug **19,6 s** (primer build tras los cambios), release **18,2 s** y Wasm **9,4 s** (en T7: debug 14,1 s, release 15,3 s, Wasm 8,9 s; en T6: debug 13,8 s, release 16,7 s, Wasm 9,4 s); en frío, los builds de referencia del T5 fueron release **5 min 56 s** y Wasm **4 min 41 s**. Son máquinas y toolchains distintos, no comparar 1:1.
+- Después, un cambio pequeño en `src/main.rs` tardó **2 min 15 s** en la PC de Dani (casi todo es el enlazado de MSVC del binario debug). En el PC de evidencia (Ryzen 7 5700X, Rust GNU) los builds incrementales del T9 fueron debug **13,8 s**, release **16,9 s** y Wasm **10,5 s** (en T8: debug 19,6 s, release 18,2 s, Wasm 9,4 s; en T7: debug 14,1 s, release 15,3 s, Wasm 8,9 s; en T6: debug 13,8 s, release 16,7 s, Wasm 9,4 s); en frío, los builds de referencia del T5 fueron release **5 min 56 s** y Wasm **4 min 41 s**. Son máquinas y toolchains distintos, no comparar 1:1.
 - Si la compilación se queda sin memoria con 8 GB de RAM, limita los trabajos paralelos y reintenta:
   ```powershell
   $env:CARGO_BUILD_JOBS = "6"
@@ -121,18 +121,20 @@ cargo run
 Para solo compilar en debug: `cargo build` → `target\debug\arena-bevy.exe`.
 Para el release: `cargo build --release` → `target\release\arena-bevy.exe` y luego `python tools\empaquetar_windows.py`.
 
-## 4. Comprobar que todo va bien (reproducir la evidencia del tranche 8 y la regresión de arena)
+## 4. Comprobar que todo va bien (reproducir el tranche 9 y las regresiones)
 
 ```powershell
 python -m pip install pillow numpy   # solo la primera vez (E2E y recorrido adaptativo)
 cargo build
-cargo test                           # 25 pruebas unitarias
-$env:ARENA_BEVY_EVIDENCIA_SALIDA = (Join-Path (Get-Location).Path 'evidencia\tranche8\arena')
+cargo test                           # 30 pruebas unitarias
+$env:ARENA_BEVY_EVIDENCIA_SALIDA = (Join-Path (Get-Location).Path 'evidencia\tranche9\arena')
 Remove-Item Env:ARENA_BEVY_EVIDENCIA_EXE -ErrorAction SilentlyContinue
 Remove-Item Env:ARENA_BEVY_EVIDENCIA_SIN_MANIFEST -ErrorAction SilentlyContinue
-python tools\evidencia_tranche6.py   # regresión arena T6/T7/T8 (~40 s, 0 ERROR/0 WARN)
+python tools\evidencia_tranche6.py   # regresión arena T6/T7/T8/T9 (~40 s, 0 ERROR/0 WARN)
+$env:ARENA_BEVY_EVIDENCIA_SALIDA = (Join-Path (Get-Location).Path 'evidencia\tranche9\plataformas2d')
+python tools\evidencia_tranche8.py   # regresión plataformas 2D (~28 s, 0 ERROR/0 WARN)
 Remove-Item Env:ARENA_BEVY_EVIDENCIA_SALIDA -ErrorAction SilentlyContinue
-python tools\evidencia_tranche8.py   # E2E de plataformas (~28 s, 0 ERROR/0 WARN)
+python tools\evidencia_tranche9.py   # E2E de plataformas 3D (~23 s, 0 ERROR/0 WARN)
 ```
 
 `tools/evidencia_tranche6.py` reutiliza las utilidades Win32 de `evidencia_tranche2.py`/`evidencia_tranche3.py` (mensajes dirigidos a la ventana y capturas `PrintWindow`, sin depender del foco). Hace dos ejecuciones del mismo binario:
@@ -148,6 +150,8 @@ Debe terminar con `"error": null`, `errores_log` y `avisos_log` vacíos en las d
 
 `tools/evidencia_tranche8.py` hace una ejecución del mismo binario para el mini juego de plataformas: menú → `P` → nivel → salto/gravedad y **5/5 monedas** → meta → **NIVEL COMPLETADO** → botón **REINTENTAR** → pausa congelada → `P` reanuda → segundo recorrido 5/5 → fin → `R` reintenta → caída y reaparición → intento rápido → botón **VOLVER AL MENU** → pausa con **REANUDAR** → pausa con **VOLVER AL MENU** → pausa con `M` → menú. El recorrido lee la posición real del jugador en la captura (franja cian) para ajustar cuándo soltar `D`; no depende de tiempos fijos. El cursor se retira de los botones antes de pausar y la congelación se mide solo en la franja superior del HUD (tiempo/monedas/mejor), para no confundir el realce *hover* con movimiento. Debe dejar en `evidencia/tranche8/`: `resumen.json`, `consola_plataformas.log`, `consola_limpia.log`, `01_menu.png` … `09_menu_tras_fin.png`, `plataformas.gif`, `record_arena.json` (centinela 777) y `record_plataformas.json` (mejor tiempo). Resultado T8: debug 28,3 s y release 27,5 s, **0 ERROR/0 WARN**, código 0, `pausa_plataformas_congela=true`, `diferencia_hud_pausa_pct=0.0`, `caida_reaparece_e2e=true`, tres finalizaciones 5/5 y récord final 5.283 ms (debug) / 5.284 ms (release). El récord de arena permanece en 777.
 
+`tools/evidencia_tranche9.py` es la E2E del nivel 3D: menú → `4` → nivel con cámara inclinada y 6 bloques/5 monedas → recorrido adaptativo **5/5** usando la proyección en pantalla del jugador → meta → **NIVEL 3D COMPLETADO** → botón **VOLVER AL MENU** → pausa congelada → **REANUDAR** → pausa → **VOLVER AL MENU** → `4` → caída real al foso y reaparición → intento rápido → fin → `R` → pausa → `M` → menú. Deja en `evidencia/tranche9/`: `resumen.json`, `consola_plataformas3d.log`, `consola_limpia.log`, `01_menu.png` … `08_fin_rapido.png`, `plataformas3d.gif`, `record_arena.json`, `record_plataformas.json` y `record_plataformas_3d.json`. Resultado T9: debug 23,4 s y release 22,5 s, **0 ERROR/0 WARN**, código 0; dos finalizaciones 5/5 por pasada, récord 5.322 ms (debug) / 5.318 ms (release), `pausa_plataformas3d_congela=true`, `diferencia_hud_pausa_pct=0.0`, `caida_3d_reaparece_e2e=true`, botones y `R` OK. Los récords centinela de arena (777) y plataformas 2D (4321) permanecen intactos.
+
 ### Paquete release de Windows
 
 ```powershell
@@ -161,14 +165,16 @@ El paquete debe poder ejecutarse **sin `CARGO_MANIFEST_DIR`** y **sin `BEVY_ASSE
 
 ```powershell
 $env:ARENA_BEVY_EVIDENCIA_EXE = (Resolve-Path 'dist\arena-bevy-windows\arena-bevy.exe').Path
-$env:ARENA_BEVY_EVIDENCIA_SALIDA = (Join-Path (Get-Location).Path 'evidencia\tranche8\arena\release')
+$env:ARENA_BEVY_EVIDENCIA_SALIDA = (Join-Path (Get-Location).Path 'evidencia\tranche9\arena\release')
 $env:ARENA_BEVY_EVIDENCIA_SIN_MANIFEST = '1'
 python tools\evidencia_tranche6.py
-$env:ARENA_BEVY_EVIDENCIA_SALIDA = (Join-Path (Get-Location).Path 'evidencia\tranche8\release')
+$env:ARENA_BEVY_EVIDENCIA_SALIDA = (Join-Path (Get-Location).Path 'evidencia\tranche9\plataformas2d\release')
 python tools\evidencia_tranche8.py
+$env:ARENA_BEVY_EVIDENCIA_SALIDA = (Join-Path (Get-Location).Path 'evidencia\tranche9\release')
+python tools\evidencia_tranche9.py
 ```
 
-Deben volver a dar `"error": null`, consola limpia y salida 0. Las pasadas release T8: arena 39,1 s y plataformas 27,5 s, con 60,0 FPS de media en 2D, 3D y plataformas. El paquete T8 pesa **187,72 MiB** (ZIP **45,89 MiB**). `dist/` está ignorado por Git: el paquete se regenera, no se versiona.
+Deben volver a dar `"error": null`, consola limpia y salida 0. Las pasadas release T9: arena 39,1 s, plataformas 2D 27,5 s y plataformas 3D 22,5 s; 60,0 FPS de media en 2D, plataformas 2D y 3D, y 59,9 en la pasada principal de arena 3D (60,0 en la segunda). El paquete T9 pesa **188,09 MiB** (ZIP **45,96 MiB**). `dist/` está ignorado por Git: el paquete se regenera, no se versiona.
 
 ### Prueba Wasm
 
@@ -188,6 +194,19 @@ python -m http.server 8000 --directory dist/arena-bevy-wasm
 ```
 
 **Límites Wasm:** usa la configuración por defecto embebida (no lee el TOML), el récord queda en 0 y no se guarda, el audio necesita un clic/gesto del usuario y el sitio debe servirse por HTTP(S), no abrirse con `file://`. Los FPS de la prueba headless (4–6) son con SwiftShader por software y **no** representan el rendimiento con GPU; no se probó en Edge/Firefox/Safari/móviles.
+
+### Evidencia del Tranche 9 (plataformas 3D)
+
+El Tranche 9 añade `src/plataformas3d.rs` (492 líneas): nivel de una pantalla con la cámara fija inclinada de la arena 3D, 6 plataformas-caja a distintas alturas/profundidades, 5 monedas, meta visible, jugador 3D (cubo + visor), luces y sombras del rig compartido. Se entra con `4`; `WASD`/flechas mueven en XZ y `Espacio` salta. El foso reaparece en el inicio y el récord de mejor tiempo se guarda en `record_plataformas_3d.json`, separado de arena y plataformas 2D.
+
+- **Extracción a compartido:** `mundo3d.rs` (45 líneas) reúne cámara inclinada, luces/sombras, cubo y escala para arena 3D y plataformas 3D; `plataformas_comun.rs` (219 líneas) reúne cuerpo AABB (x, y, z), gravedad, salto, aterrizaje, monedas, meta, tiempo y formato para plataformas 2D y 3D. `arena3d.rs` baja a 724 líneas (-23) y `plataformas.rs` a 408 (-119). **0 líneas extraídas a `comun.rs`**; `arena2d.rs` y `audio.rs` no cambian.
+- **Reuso:** `config.rs` +224 (sección opcional `[plataformas_3d]` con `#[serde(default)]`), `hud.rs` +79, `record.rs` +86, `main.rs` +27, `inicio.rs` +3; `audio.rs` reutiliza tal cual `salto/moneda/meta`. `Cargo.toml`/`Cargo.lock` intactos.
+- **Pruebas:** 30/30 en verde (25 previas + 4 de física 3D + 1 de récord 3D); `fmt --check` y `clippy --all-targets` limpios; 5.433 líneas / 190.865 bytes en 13 archivos.
+- **E2E de plataformas 3D:** debug 23,4 s y release 22,5 s, 0 ERROR/0 WARN, dos finalizaciones 5/5 por pasada, récord 5.322/5.318 ms; pausa congelada, botones, caída real con reaparición, `R`, `M` y botón VOLVER AL MENU; centinelas de arena y plataformas 2D intactos.
+- **Regresiones:** arena debug 40,3 s y release 39,1 s; plataformas 2D debug 28,1 s y release 27,5 s; 0 ERROR/0 WARN y código 0 en todas. Los scripts T6/T8 solo cambiaron sus comprobaciones de versión del menú.
+- **FPS:** arena 2D/3D ~60,0 de media (3D release principal 59,9, mín. 59,1; segunda pasada 60,0); plataformas 2D ~60,0; plataformas 3D debug 59,9 (13 muestras, mín. 59,6) y release 60,0 (16 muestras, mín. 59,8). No se optimizó a ciegas; se reportan los números.
+- **Release T9:** 197.226.135 B (188,09 MiB), +387.871 B (+0,20 %) sobre T8; ZIP 45,96 MiB. Wasm compiló y se empaquetó con 0 avisos; `.wasm` 122,23 MiB y sitio 122,45 MiB; no se repitió la prueba de navegador.
+- Detalle completo, tabla de reuso, decisiones, capturas, GIF (`plataformas3d.gif`), logs y manifiestos en [`evidencia/tranche9/RESULTADOS.md`](evidencia/tranche9/RESULTADOS.md).
 
 ### Evidencia del Tranche 8 (mini juego de plataformas)
 
@@ -215,7 +234,7 @@ Resultados de la pasada T7: debug 40,6 s y release 39,3 s, 0 `ERROR`/0 `WARN`, c
 
 ### Reproducir tranches anteriores (histórico)
 
-- **Tranche 5 (commit `5b61626`):** demo 3D, release y Wasm originales. `tools/evidencia_tranche5.py` asume el menú/botón ESCENA 3D y el flujo de demo; **no aplica al código T6/T7/T8**. Su evidencia está en `evidencia/tranche5/` y su prueba Wasm se conserva allí.
+- **Tranche 5 (commit `5b61626`):** demo 3D, release y Wasm originales. `tools/evidencia_tranche5.py` asume el menú/botón ESCENA 3D y el flujo de demo; **no aplica al código T6/T7/T8/T9**. Su evidencia está en `evidencia/tranche5/` y su prueba Wasm se conserva allí.
 - **Tranche 4 (commit `ee5ea80`):** `python tools/evidencia_tranche4.py` en un worktree de ese commit (mismo exe con 3 configuraciones sin recompilar, 15 pruebas).
 - **Tranche 3 (commit `6d44412`), 2 (`95a923a`) y 1 (`8c93745`):** sus scripts y assets están en sus commits; no ejecutarlos contra el árbol actual. Crear un worktree de cada commit (`git worktree add ..\motorGame-tranche5 5b61626`, etc.), compilar allí y ejecutar su script.
 
@@ -232,21 +251,24 @@ Measure-Command { cargo build }
 
 ```
 motorGame/
-├── Cargo.toml / Cargo.lock   # bevy = "0.20.1" + serde y toml directos desde T4; sin cambios en T5/T6/T7/T8
-├── assets/datos/partidas.toml # configuración 2D/3D y nivel de plataformas (sección opcional [plataformas])
+├── Cargo.toml / Cargo.lock   # bevy = "0.20.1" + serde y toml directos desde T4; sin cambios en T5/T6/T7/T8/T9
+├── assets/datos/partidas.toml # configuración 2D/3D y niveles de plataformas ([plataformas] y [plataformas_3d])
 ├── assets/sprites/           # jugador.png, enemigo.png, proyectil.png, particula.png
 ├── assets/audio/             # musica.ogg, disparo.ogg, impacto.ogg, salto.ogg, moneda.ogg, meta.ogg
-├── src/                      # T8: 4.398 líneas en 10 módulos; main.rs = 160 líneas
+├── src/                      # T9: 5.433 líneas en 13 módulos; main.rs = 187 líneas
 │   ├── main.rs               # módulos, recursos, plugins, estados y registro de sistemas
 │   ├── inicio.rs             # arranque, cámara/fondo, UI/audio/sprites, limpieza y plugin_assets
-│   ├── config.rs             # TOML (incluida [plataformas]), validación, carga y valores por defecto + 7 pruebas
+│   ├── config.rs             # TOML ([plataformas] y [plataformas_3d]), validación, carga y valores por defecto + 7 pruebas
 │   ├── comun.rs              # estados, componentes/recursos compartidos, geometría y cámaras + 1 prueba
+│   ├── mundo3d.rs            # cámara fija inclinada, luces/sombras y cubo 3D compartidos con la arena 3D
+│   ├── plataformas_comun.rs  # cuerpo AABB 3D, gravedad, salto, aterrizaje, monedas, meta y tiempo (2D/3D)
+│   ├── plataformas.rs        # nivel de plataformas 2D sobre la lógica compartida + 7 pruebas
+│   ├── plataformas3d.rs      # T9: nivel 3D, cajas, monedas, meta, fin y récord propio + 4 pruebas
 │   ├── arena2d.rs            # jugador, enemigos, disparo, oleadas, colisiones y partículas 2D + 2 pruebas
-│   ├── arena3d.rs            # escena/arena 3D, cámara, combate y oleadas 3D + 2 pruebas
+│   ├── arena3d.rs            # escena/arena 3D y combate; usa mundo3d.rs + 2 pruebas
 │   ├── hud.rs                # HUD, menú, pausa, derrota, fin de plataformas, botones, entrada global y FPS
 │   ├── audio.rs              # música/SFX, volúmenes y RecursosAudio + 1 prueba
-│   ├── record.rs             # récord de arena y récord de plataformas separado + 5 pruebas
-│   └── plataformas.rs        # T8: nivel, física AABB propia, monedas, meta, fin y récord de mejor tiempo + 7 pruebas
+│   └── record.rs             # récord de arena y récords separados de mejor tiempo 2D/3D + 6 pruebas
 ├── wasm/index.html           # plantilla de la página que carga wasm-bindgen
 ├── tools/generar_sprites.py  # regenera los PNG de assets/sprites (Pillow)
 ├── tools/generar_audio.py    # síntesis reproducible de los OGG (Python + ffmpeg)
@@ -257,9 +279,10 @@ motorGame/
 ├── tools/evidencia_tranche3.py
 ├── tools/evidencia_tranche4.py
 ├── tools/evidencia_tranche5.py   # histórica: demo 3D T5
-├── tools/evidencia_tranche6.py   # E2E de regresión (T6/T7/T8)
-├── tools/evidencia_tranche8.py   # E2E actual de plataformas (recorrido adaptativo, pausa, récords)
-├── tools/evidencia_wasm.py       # prueba Chrome/Edge headless (T6/T7; no repetida en T8)
+├── tools/evidencia_tranche6.py   # E2E de regresión (T6/T7/T8/T9)
+├── tools/evidencia_tranche8.py   # E2E de regresión de plataformas 2D (recorrido adaptativo, pausa, récords)
+├── tools/evidencia_tranche9.py   # E2E actual de plataformas 3D (proyección del jugador, pausa, caída, récord)
+├── tools/evidencia_wasm.py       # prueba Chrome/Edge headless (T6/T7; no repetida en T8/T9)
 ├── evidencia/tranche1/       # RESULTADOS.md, capturas, GIF, logs (histórico, commit 8c93745)
 ├── evidencia/tranche2/       # RESULTADOS.md, capturas, GIFs, logs (histórico, commit 95a923a)
 ├── evidencia/tranche3/       # RESULTADOS.md, capturas, GIF, logs (histórico, commit 6d44412)
@@ -267,7 +290,8 @@ motorGame/
 ├── evidencia/tranche5/       # RESULTADOS.md histórico, capturas, release/, wasm/, logs (commit 5b61626)
 ├── evidencia/tranche6/       # RESULTADOS.md histórico, capturas 01..14, arena3d.gif, release/, wasm/, logs y config
 ├── evidencia/tranche7/       # RESULTADOS.md histórico, E2E, release/, logs, formato, manifiestos y arbol_src.txt
-├── evidencia/tranche8/       # RESULTADOS.md actual, plataformas/, arena/, release/, capturas, GIF, logs y manifiestos
+├── evidencia/tranche8/       # RESULTADOS.md histórico: plataformas 2D, regresiones, capturas, GIF, logs y manifiestos
+├── evidencia/tranche9/       # RESULTADOS.md actual, plataformas3D, release/, plataformas2d/, arena/, capturas, GIF, logs y manifiestos
 ├── dist/                     # GENERADO y no versionado: arena-bevy-windows/, ZIP y arena-bevy-wasm/
 ├── PLAN.md                   # plan de tranches y riesgos
 ├── README.md                 # resumen, versiones y estado
@@ -347,5 +371,12 @@ motorGame/
   - **25/25 pruebas** (17 previas + 7 de plataformas + 1 de récord), `fmt`/`clippy` limpios; 4.398 líneas / 155.716 bytes en 10 archivos.
   - E2E plataformas debug 28,3 s y release 27,5 s: tres finalizaciones 5/5, récord 5.283/5.284 ms, pausa congelada, caída/reaparición, botones y récord de arena centinela 777 intacto; **0 ERROR/0 WARN**, código 0. Regresión arena debug 40,5 s y release 39,1 s, 0 ERROR/0 WARN, ~60 FPS de media.
   - Release T8 **196.838.264 B (187,72 MiB)**, +305.144 B (+0,16 %) sobre T7; ZIP 45,89 MiB. Wasm compilado/empaquetado con 0 avisos (122,27 MiB de sitio); no se repitió la prueba de navegador.
-- **Siguiente:** no hay tranche 9 definido. El Tranche 8 está pendiente del visto bueno de Dani. Esperar indicaciones antes de abrir otra fase. Ideas posibles en [`README.md`](README.md): ampliar plataformas, pulir arena 3D, récord Wasm en `localStorage`, reducir el sitio Wasm, assets embebidos y CI.
+- **Tranche 9 · Plataformas 3D: terminado y medido** (29-dic-2026). Resultados en [`evidencia/tranche9/RESULTADOS.md`](evidencia/tranche9/RESULTADOS.md).
+  - Nuevo `src/plataformas3d.rs` (492 líneas) con cámara fija inclinada, luces/sombras, 6 cajas, 5 monedas, meta visible, jugador 3D, caída con reaparición y récord de mejor tiempo propio. Entrada con `4`; `WASD`/flechas en el plano y `Espacio` para saltar.
+  - Extracción a compartido: `mundo3d.rs` (45 líneas; cámara, luces/sombras, cubo y escala) y `plataformas_comun.rs` (219 líneas; física AABB x/y/z, salto, monedas, meta, tiempo y formato) usados por arena 3D y plataformas 2D/3D. `arena3d.rs` queda en 724 líneas y `plataformas.rs` en 408; **0 líneas a `comun.rs`**; `audio.rs`/`arena2d.rs` intactos. `config.rs` +224, `hud.rs` +79, `record.rs` +86. Sin dependencias nuevas.
+  - **30/30 pruebas** (25 previas + 4 de física 3D + 1 de récord 3D), `fmt`/`clippy` limpios; 5.433 líneas / 190.865 bytes en 13 archivos.
+  - E2E 3D debug 23,4 s y release 22,5 s: dos finalizaciones 5/5, récord 5.322/5.318 ms, pausa congelada, botones, caída real con reaparición, `R`/`M`; **0 ERROR/0 WARN**, código 0. Regresiones arena debug 40,3 s / release 39,1 s y plataformas 2D debug 28,1 s / release 27,5 s, todas limpias.
+  - FPS VSync: arena 2D/3D ~60,0 de media (3D release principal 59,9, mín. 59,1; segunda pasada 60,0); plataformas 2D ~60,0; plataformas 3D debug 59,9 (13 muestras, mín. 59,6) y release 60,0 (16 muestras, mín. 59,8). No se optimizó a ciegas; se reportan los números.
+  - Release T9 **197.226.135 B (188,09 MiB)**, +387.871 B (+0,20 %) sobre T8; ZIP 45,96 MiB. Wasm compilado/empaquetado con 0 avisos (sitio 122,45 MiB); no se repitió la prueba de navegador.
+- **Siguiente:** no hay tranche 10 definido. El Tranche 9 está pendiente del visto bueno de Dani. Esperar indicaciones antes de abrir otra fase. Ideas posibles en [`README.md`](README.md): ampliar plataformas 2D/3D, pulir arena 3D, récord Wasm en `localStorage`, reducir el sitio Wasm, assets embebidos y CI.
 - Revisa `git log --oneline -5` para ver los últimos commits.
